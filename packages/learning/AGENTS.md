@@ -35,6 +35,8 @@ Turns evidence from consented sessions into guidance. It distills, reconciles, a
 - Triage uses one model call per pending scope within the shared budget. Deferred decisions include the guidance fingerprint. Unprocessed candidates remain eligible.
 - A triggering session model reaches learning only when the session also names its engine.
 
+The pull request smoke case in `src/learning/triage/smoke.ts` checks triage on synthetic guidance.
+
 ## Tests
 
 Run `bun test` in this folder, or `bun test packages/learning` from the root. The `./testing` export gives `conflictFixture` and `preferenceEditFixture`. The tests use mock runners, so they make no model call.

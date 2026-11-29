@@ -18,6 +18,10 @@
       "entry": ["src/**/*.test.ts"],
       "project": ["src/**/*.ts"]
     },
+    "packages/learning": {
+      "entry": ["src/**/*.test.ts", "src/learning/triage/smoke.ts"],
+      "project": ["src/**/*.ts"]
+    },
     "packages/cli": {
       "entry": ["scripts/*.ts", "src/**/*.test.ts", "scripts/**/*.test.ts"],
       "project": ["src/**/*.ts", "scripts/**/*.ts", "bin/*.mjs"],
