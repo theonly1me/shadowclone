@@ -2,6 +2,8 @@
 
 Open Projects from the skill editor or run `shadowclone project open`. A project keeps one conversation with your lead. The lead can give your worker a step and report the result. Both sessions run on this machine.
 
+![A completed worker thread, the owner decision, and the accepted plan revision](../assets/local-projects.png)
+
 ## Start a project
 
 1. Install the shadowclone MCP plugin in Claude Code and Codex.

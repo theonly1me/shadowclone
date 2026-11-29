@@ -38,6 +38,9 @@ powers = ["exec"]
 [code."packages/live"]
 powers = ["exec"]
 
+[code."packages/projects"]
+powers = ["exec"]
+
 [code."packages/review"]
 powers = [
     "exec",
