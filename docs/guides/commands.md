@@ -105,3 +105,7 @@ shadowclone init --learn --skill-maintenance --background-learning
 ```
 
 Each flag has a `--no-` form. If you pass one consent flag, you must pass all three. Background learning needs session learning. An incomplete command exits and writes no configuration.
+
+## Project commands
+
+Use `shadowclone project open [id]` for the local board. Use `shadowclone project tui [id]` for the terminal. Use `project list` or `project status <id> --json` for a snapshot. See the [Projects guide](projects.md).

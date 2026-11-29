@@ -1,13 +1,14 @@
 import path from "node:path";
 
 export function browserAssetRoutes(options: {
+  readonly entryRoute?: string;
   readonly page: Bun.HTMLBundle;
   readonly directory: string;
 }): Record<string, Bun.HTMLBundle | Response> {
   const { page, directory } = options;
 
   if (!page.files) {
-    return { "/": page };
+    return { [options.entryRoute ?? "/"]: page };
   }
 
   const routes: Record<string, Response> = {};
@@ -15,9 +16,8 @@ export function browserAssetRoutes(options: {
   for (const file of page.files) {
     const route =
       file.path === page.index
-        ? "/"
-        : new URL(file.path.replaceAll(path.sep, "/"), "http://localhost/")
-            .pathname;
+        ? (options.entryRoute ?? "/")
+        : new URL(file.path.replaceAll(path.sep, "/"), "http://localhost/").pathname;
 
     routes[route] = new Response(Bun.file(path.resolve(directory, file.path)), {
       headers: {

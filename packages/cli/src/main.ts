@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import product from "@shadowclone/core/product.json";
+import { projectCommand, projectsUsage } from "./projects";
 import { doctor } from "./doctor";
 import { forgetAll } from "./forget";
 import { handleSetupCommand } from "./setup";
@@ -41,6 +42,7 @@ function printUsage(): void {
   console.log(cloneUsage);
   console.log(hubUsage);
   console.log(liveUsage);
+  console.log(projectsUsage);
   console.log(
     "Pull request review: review <pr-number> [--cloud] [--no-checks] [--offline] [--no-lenses] [--max-cost <usd>] [--repo owner/repository] [--output file.md] [--model <id>] [--effort <level>]; workflow stages: review prepare|checks|analyze|publish",
   );
@@ -145,6 +147,11 @@ async function main(arguments_: readonly string[]): Promise<void> {
   if (command === "clone") {
     await cloneCommand(rest);
 
+    return;
+  }
+
+  if (command === "project") {
+    await projectCommand(rest);
     return;
   }
 

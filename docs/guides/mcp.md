@@ -107,3 +107,7 @@ A session can have one open question. A second call returns an error that names 
 `shadowclone_peer` takes `operation` (`send`), `key`, and `text`. The key comes from the pairing note that a session gets after the owner pairs it. The answer says whether shadowclone typed or queued the note, and how many notes the pair has left. A wrong key, a pair with no notes left, and an ended session return an error.
 
 Only the hub serves `shadowclone_pair`. It takes `operation`: `pair` with two `live-` ids in `sessions`, `unpair` with `pair`, or `list`. See [the hub](hub.md#let-two-sessions-talk).
+
+## Local project tools
+
+An enrolled agent uses `shadowclone_project` to join, receive and acknowledge work. It uses `shadowclone_project_work` to read threads, assign steps, report results, ask questions and publish files. The local server handles both tools when connected to a hub. See the [Projects guide](projects.md).

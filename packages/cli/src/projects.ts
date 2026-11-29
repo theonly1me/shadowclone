@@ -1,0 +1,92 @@
+import {
+  createLocalProject,
+  indexProjects,
+  localProjects,
+  ownerProject,
+} from "@shadowclone/projects";
+import { projectEngine } from "@shadowclone/projects/browser";
+import { z } from "zod";
+import { runWebWizard } from "./webWizard";
+import { projectTerminal } from "./projectTerminal";
+
+export const projectsUsage =
+  "Projects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex] [--worker claude|codex] [--allow-start] | status <id> --json | action <id> <json>";
+export async function projectCommand(args: readonly string[]) {
+  const [operation = "open", id, value, ...argsLeft] = args;
+  const context = localProjects();
+  switch (operation) {
+    case "open": {
+      const positional = args.slice(1).filter((arg) => arg !== "--no-open");
+      if (positional.length > 1) throw new Error(projectsUsage);
+      const projectId = positional[0] ? z.uuid().parse(positional[0]) : undefined;
+      return runWebWizard({ projects: true, projectId, open: !args.includes("--no-open") });
+    }
+    case "tui":
+      return projectTerminal(id);
+    case "list":
+      console.log(
+        JSON.stringify(await indexProjects({ ...context, root: process.cwd() }), null, 2),
+      );
+      return;
+    case "create": {
+      if (!id || !value) throw new Error(projectsUsage);
+      const flags = new Map<string, string>();
+      let allowStart = false;
+      for (let i = 0; i < argsLeft.length; i++) {
+        const flag = argsLeft[i];
+        if (flag === "--allow-start") {
+          allowStart = true;
+          continue;
+        }
+        const next = argsLeft[++i];
+        if (
+          !flag ||
+          !["--root", "--lead", "--worker"].includes(flag) ||
+          !next ||
+          next.startsWith("--")
+        )
+          throw new Error(projectsUsage);
+        flags.set(flag, next);
+      }
+      const lead = projectEngine.parse(flags.get("--lead") ?? "claude");
+      const worker = projectEngine.parse(
+        flags.get("--worker") ?? (lead === "claude" ? "codex" : "claude"),
+      );
+      console.log(
+        JSON.stringify(
+          createLocalProject({
+            ...context,
+            input: {
+              name: id,
+              goal: value,
+              root: flags.get("--root") ?? process.cwd(),
+              lead,
+              worker,
+              allowStart,
+            },
+          }),
+          null,
+          2,
+        ),
+      );
+      return;
+    }
+    case "status":
+    case "show":
+    case "action": {
+      if (
+        !id ||
+        (operation === "status" && value && value !== "--json") ||
+        argsLeft.length ||
+        (operation === "action" && !value)
+      )
+        throw new Error(projectsUsage);
+      const input: unknown =
+        operation !== "action" ? { operation: "read" } : JSON.parse(value ?? "");
+      console.log(JSON.stringify(await ownerProject({ ...context, id, input }), null, 2));
+      return;
+    }
+    default:
+      throw new Error(projectsUsage);
+  }
+}

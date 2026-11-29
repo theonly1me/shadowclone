@@ -4,16 +4,20 @@ import { serveBuildWizard } from "@shadowclone/web";
 export async function runWebWizard(
   options: {
     readonly repository?: boolean;
+    readonly projects?: boolean;
+    readonly projectId?: string;
     readonly open?: boolean;
   } = {},
 ): Promise<void> {
   const wizard = serveBuildWizard({
     paths: projectPaths,
     cwd: canonicalPath(process.cwd()),
+    projects: options.projects,
+    projectId: options.projectId,
     scope: options.repository ? "private" : "global",
   });
 
-  console.log(`Open your local skill tree: ${wizard.url}`);
+  console.log(`Open your local ${options.projects ? "projects" : "skill tree"}: ${wizard.url}`);
   console.log("Keep this terminal open. Press Ctrl+C to close the editor.");
 
   const stop = () => {

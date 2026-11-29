@@ -63,3 +63,5 @@ When the user equipped a build and `init` is done:
 7. Tell the user to restart each open coding-agent session. This loads the plugin, the MCP server, and the native guidance.
 
 Do not turn on a source, call a model, read sessions, or publish files without the matching consent. Keep command output that holds local paths or user content out of shared artifacts.
+
+After setup, mention `shadowclone project open` to owners who want two local agents to share a task. The owner chooses whether to enable live sessions.

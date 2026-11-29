@@ -107,6 +107,8 @@ On the session board, the question shows in its row and in the top card, with on
 
 ## Let two sessions talk
 
+For a saved task with a lead, a worker and a document library, open [local Projects](projects.md).
+
 Two live sessions on one machine can send each other notes after you pair them. Use this when two sessions work on related changes. Each session needs the shadowclone MCP server, which the shadowclone plugin adds.
 
 1. Find the two `live-` ids with `shadowclone live list`, or ask Claude "what are my sessions doing?"

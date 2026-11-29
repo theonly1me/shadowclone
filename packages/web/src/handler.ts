@@ -1,3 +1,4 @@
+import { projectApi } from "./projectApi";
 import { z } from "zod";
 import { applyBuild, type BuildPlan, lastBuildRevision, previewBuild } from "@shadowclone/builds";
 import { buildView } from "./view";
@@ -41,6 +42,8 @@ export function createBrowserHandler(
     const url = new URL(request.url);
 
     try {
+      const project = await projectApi({ context, request, pathname: url.pathname });
+      if (project) return project;
       if (request.method === "GET" && url.pathname === "/api/learning-models") {
         return browserJson({ body: await learningModelCatalog(context.paths) });
       }
@@ -143,7 +146,9 @@ export function createBrowserHandler(
     } catch (error) {
       const message =
         error instanceof z.ZodError
-          ? "The editor input is invalid; reload and review the selected skills"
+          ? url.pathname.startsWith("/api/projects")
+            ? "Review the project fields and try again."
+            : "The editor input is invalid; reload and review the selected skills"
           : error instanceof Error
             ? error.message
             : "The editor action failed";

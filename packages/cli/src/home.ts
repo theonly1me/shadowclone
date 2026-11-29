@@ -45,4 +45,5 @@ export async function showHome(options: {
         : integrations.length === 0
           ? "Next: shadowclone install --agent claude-code|codex --global"
           : "Next: start a new agent session to load active guidance. Run shadowclone learning status for the latest attempt.");
+  writeLine("Projects: run shadowclone project open to work with two local agents.");
 }

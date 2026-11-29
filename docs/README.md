@@ -4,6 +4,7 @@ Start with the [README](../README.md) to install shadowclone and pick your first
 
 ## Guides
 
+- [Projects](guides/projects.md) connects a lead and a worker on this machine.
 - [Agent builds](guides/agent-builds.md): pick skills and a build scope.
 - [Learning](guides/learning.md): run deep or background learning, or record a rule.
 - [Skill maintenance](guides/skills.md): review updates and conflicts, and undo a change.

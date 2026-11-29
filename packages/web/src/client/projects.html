@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Projects · shadowclone</title>
+    <link rel="icon" href="./assets/shadowclone-mark.svg" />
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./controls.css" />
+    <link rel="stylesheet" href="./projects.css" />
+    <script type="module" src="./projects.ts"></script>
+  </head>
+  <body>
+    <div class="frame">
+      <header class="masthead">
+        <a class="brand" href="/"
+          ><img class="brand-mark" src="./assets/shadowclone-mark.svg" alt="" />shadowclone</a
+        ><a href="/projects">Projects</a
+        ><span class="local-badge"><span></span> LOCAL WORKSPACE</span>
+      </header>
+      <main>
+        <div id="error" class="notice" role="alert" hidden></div>
+        <section id="landing">
+          <h1>Projects</h1>
+          <p class="subtitle">Give a lead and a worker one task on this machine.</p>
+          <div id="project-list"></div>
+          <details class="card" id="new-project">
+            <summary>New project</summary>
+            <form id="create">
+              <label>Project name<input name="name" maxlength="160" required /></label
+              ><label
+                >What should the lead accomplish?<textarea
+                  name="goal"
+                  required
+                  maxlength="8000"
+                ></textarea></label
+              ><label>Working directory<input id="root" name="root" required /></label>
+              <div class="roles">
+                <label
+                  >Lead<select name="lead">
+                    <option value="claude">Claude Code</option>
+                    <option value="codex">Codex</option>
+                  </select></label
+                ><label
+                  >Worker<select name="worker">
+                    <option value="codex">Codex</option>
+                    <option value="claude">Claude Code</option>
+                  </select></label
+                >
+              </div>
+              <label class="inline"
+                ><input type="checkbox" name="allowStart" /> Allow local agent launches in this
+                directory</label
+              ><button class="primary-button">Create project</button>
+            </form>
+          </details>
+        </section>
+        <section id="workspace" hidden>
+          <h1 id="name"></h1>
+          <p class="subtitle" id="goal"></p>
+          <p id="directory" class="location"></p>
+          <div class="board">
+            <aside>
+              <section class="card">
+                <h2>Sessions</h2>
+                <div id="seats"></div>
+              </section>
+              <nav class="card" aria-label="Threads">
+                <h2>Conversations</h2>
+                <div id="threads" class="thread-tree"></div>
+                <form id="new-thread">
+                  <label
+                    >Talk to the worker<input
+                      name="title"
+                      required
+                      maxlength="160"
+                      placeholder="New thread title" /></label
+                  ><button class="quiet-button">Open thread</button>
+                </form>
+              </nav>
+            </aside>
+            <section class="card conversation">
+              <div class="heading">
+                <div>
+                  <p class="eyebrow" id="recipient"></p>
+                  <h2 id="topic">Project chat</h2>
+                </div>
+                <span id="task-state"></span>
+              </div>
+              <div id="older"></div>
+              <div id="events" role="log"></div>
+              <form id="compose">
+                <label id="compose-label" for="message">Message the lead</label
+                ><textarea id="message" name="message" rows="3" required maxlength="8000"></textarea
+                ><button class="primary-button">Send message</button>
+              </form>
+            </section>
+            <aside>
+              <section class="card">
+                <h2>Decisions</h2>
+                <div id="decisions"></div>
+              </section>
+              <section class="card">
+                <h2>Project files</h2>
+                <div id="files"></div>
+                <details>
+                  <summary>Add a document</summary>
+                  <form id="publish">
+                    <label>Title<input required name="title" maxlength="160" /></label
+                    ><label
+                      >Folder<select name="kind">
+                        <option>plans</option>
+                        <option>designs</option>
+                        <option>decisions</option>
+                        <option>evidence</option>
+                      </select></label
+                    ><label>Content<textarea required name="content"></textarea></label
+                    ><button class="quiet-button">Save revision</button>
+                  </form>
+                </details>
+                <div id="document" hidden></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

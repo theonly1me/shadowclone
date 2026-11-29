@@ -43,6 +43,10 @@ To add the plugin, run `/plugin install shadowclone@shadowclone` after `/plugin 
 
 </details>
 
+## Work with two local agents
+
+Run `shadowclone project open`. Choose a lead and a worker, then attach Claude Code or Codex. Ask the lead to investigate a checkout delay and have the worker test the fix. Open the worker thread to speak directly. [Projects guide](docs/guides/projects.md).
+
 ## What shadowclone offers
 
 ### Your clone works while you are away

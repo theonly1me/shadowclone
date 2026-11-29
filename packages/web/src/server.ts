@@ -1,3 +1,4 @@
+import projects from "./client/projects.html";
 import page from "./client/index.html";
 import { createBrowserHandler } from "./handler";
 import { browserAssetRoutes } from "./assets";
@@ -6,6 +7,8 @@ import type { BuildContext, BuildScope } from "@shadowclone/environment";
 export function serveBuildWizard(
   options: BuildContext & {
     readonly scope?: BuildScope;
+    readonly projects?: boolean;
+    readonly projectId?: string;
     readonly port?: number;
   },
 ) {
@@ -23,7 +26,14 @@ export function serveBuildWizard(
     development: false,
     maxRequestBodySize: 2_000_000,
     idleTimeout: 90,
-    routes: browserAssetRoutes({ page, directory: import.meta.dir }),
+    routes: {
+      ...browserAssetRoutes({ page, directory: import.meta.dir }),
+      ...browserAssetRoutes({
+        page: projects,
+        entryRoute: "/projects",
+        directory: import.meta.dir,
+      }),
+    },
     fetch: handler,
   });
 
@@ -31,7 +41,9 @@ export function serveBuildWizard(
 
   const parameters = new URLSearchParams({ scope: options.scope ?? "global" });
 
-  const url = `${origin}/?${parameters}#${token}`;
+  const url = options.projects
+    ? `${origin}/projects${options.projectId ? "?" + new URLSearchParams({ id: options.projectId }) : ""}#${token}`
+    : `${origin}/?${parameters}#${token}`;
 
   return { url, origin, token, stop: () => server.stop(true) };
 }
