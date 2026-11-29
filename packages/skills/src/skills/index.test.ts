@@ -22,6 +22,7 @@ const skillIds = [
   "research-primary-sources",
   "resolve-conflicts-by-intent",
   "scope-confirmed-changes",
+  "shadowclone-projects",
   "shadowclone-review",
   "shadowclone-work",
   "tests-that-catch-bugs",
@@ -48,14 +49,14 @@ test("loads preferences and Agent Skills into honest groups", async () => {
 
   expect(library.preferences.map((entry) => entry.id)).toEqual(preferenceIds);
   expect(library.skills.map((entry) => entry.id)).toEqual(skillIds);
-  expect(library.guidance).toHaveLength(23);
+  expect(library.guidance).toHaveLength(preferenceIds.length + skillIds.length);
   expect(library.axes.map((axis) => [axis.id, axis.guidance.length])).toEqual([
     ["dependency-posture", 2],
     ["planning-threshold", 2],
     ["question-frequency", 2],
     ["refactor-tolerance", 2],
   ]);
-  expect(library.independentSkills).toHaveLength(15);
+  expect(library.independentSkills).toHaveLength(skillIds.length);
   expect(library.guidance.some((entry) => entry.id.startsWith("comments-"))).toBeFalse();
 });
 
