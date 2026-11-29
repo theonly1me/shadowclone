@@ -22,14 +22,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ matrix.revision == 'base' && github.event.pull_request.base.sha || github.event.pull_request.head.sha }}
+          ref: ${{ matrix.revision == 'base' && github.event.pull_request.base.sha || github.sha }}
           persist-credentials: false
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: 1.4.2
       - if: hashFiles('packages/learning/src/learning/triage/smoke.ts') != ''
         run: bun install --frozen-lockfile
-      - uses: theonly1me/agent-evals/smoke/render@a11c1a30b69b15e9e510fa2d0558e5407f8b4984
+      - uses: theonly1me/agent-evals/smoke/render@114156bf640972ed1cc12e9351c46c052bc13aef
         id: suite
         with:
           suite: packages/learning/src/learning/triage/smoke.ts
@@ -54,7 +54,7 @@ jobs:
         with:
           pattern: prompt-smoke-*
           path: suites
-      - uses: theonly1me/agent-evals/smoke@a11c1a30b69b15e9e510fa2d0558e5407f8b4984
+      - uses: theonly1me/agent-evals/smoke@114156bf640972ed1cc12e9351c46c052bc13aef
         if: ${{ !cancelled() }}
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
