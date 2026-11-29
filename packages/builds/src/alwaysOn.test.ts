@@ -23,7 +23,7 @@ test("a build that turns write-plain-english off still selects it", async () => 
     catalog,
   });
 
-  expect(selected.map((item) => item.id)).toEqual(["write-plain-english"]);
+  expect(selected.map((item) => item.id)).toEqual(["shadowclone-projects", "write-plain-english"]);
 });
 
 test("a build with no choices publishes write-plain-english and routes it", async () => {

@@ -34,7 +34,13 @@ export function button(options: { label: string; run: () => Promise<void> }) {
 }
 type Index = z.infer<typeof projectIndex>;
 type Mutate = (action: Action) => Promise<void>;
-export function sessionCard(options: { seat: Seat; index: Index; view: Snapshot; mutate: Mutate }) {
+export function sessionCard(options: {
+  seat: Seat;
+  index: Index;
+  view: Snapshot;
+  mutate: Mutate;
+  invite: (role: Seat["role"]) => Promise<void>;
+}) {
   const { seat, index, view, mutate } = options;
   const row = element("div");
   row.className = "seat";
@@ -43,7 +49,7 @@ export function sessionCard(options: { seat: Seat; index: Index; view: Snapshot;
       "strong",
       (seat.role === "lead" ? "Lead" : "Worker") +
         " · " +
-        (seat.engine === "claude" ? "Claude Code" : "Codex"),
+        { claude: "Claude Code", codex: "Codex", mcp: "IDE agent" }[seat.engine],
     ),
   );
   const info = element(
@@ -70,6 +76,24 @@ export function sessionCard(options: { seat: Seat; index: Index; view: Snapshot;
     row.append(facts);
   }
   if (view.project.archived) return row;
+  if (seat.engine === "mcp") {
+    if (seat.state !== "connected") {
+      row.append(
+        element("small", "Open your agent in its IDE with the local shadowclone MCP server."),
+      );
+      row.append(
+        button({
+          label: seat.state === "invited" ? "Replace join code" : "Get join code",
+          run: () => options.invite(seat.role),
+        }),
+      );
+    }
+    if (seat.state !== "empty")
+      row.append(
+        button({ label: "Detach", run: () => mutate({ operation: "detach", role: seat.role }) }),
+      );
+    return row;
+  }
   if (!index.enabled) {
     row.append(
       element(

@@ -1,5 +1,5 @@
 import { projectText } from "./content";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import {
   fstatSync,
   closeSync,
@@ -13,8 +13,8 @@ import {
 import path from "node:path";
 import { documentView, type Action, type Document } from "./browser";
 import { type Workspace, privateDirectory, projectIdSchema } from "./database";
+import { digest } from "./digest";
 
-export const digest = (value: string) => createHash("sha256").update(value).digest("hex");
 type Revision = Document & { hash: string };
 function revision(options: { work: Workspace; id: string; revision?: number }): Revision | null {
   return options.work.db
@@ -36,20 +36,25 @@ function documentPath(options: { work: Workspace; document: Document }): string 
     String(document.revision) + (document.kind === "evidence" ? ".txt" : ".md"),
   );
 }
-export function readDocument(options: { work: Workspace; id: string; revision?: number }) {
-  const document = revision(options);
-  if (!document) throw new Error("No such project document revision.");
-  const file = documentPath({ work: options.work, document });
+function readLibraryFile(file: string): Buffer {
   const fd = openSync(file, constants.O_RDONLY | constants.O_NOFOLLOW);
   try {
     const stat = fstatSync(fd);
     if (!stat.isFile() || stat.nlink !== 1 || stat.size > 1_048_576)
       throw new Error("The local project file changed. Inspect it in the library.");
-    const content = readFileSync(fd, "utf8");
-    return { document, content, modified: digest(content) !== document.hash };
+    return readFileSync(fd);
   } finally {
     closeSync(fd);
   }
+}
+export function readDocument(options: { work: Workspace; id: string; revision?: number }) {
+  const record = revision(options);
+  if (!record) throw new Error("No such project document revision.");
+  const document = documentView.parse(record);
+  const bytes = readLibraryFile(documentPath({ work: options.work, document }));
+  const modified = digest(bytes) !== record.hash;
+  const text = bytes.toString("utf8");
+  return { document, modified, content: modified ? projectText(text) : text };
 }
 export function publishDocument(options: {
   work: Workspace;
@@ -79,14 +84,19 @@ export function publishDocument(options: {
   const file = documentPath({ work, document });
   document.file = path.relative(work.folder, file);
   const temporary = path.join(path.dirname(file), randomUUID() + ".tmp");
-  writeFileSync(temporary, action.content, { flag: "wx", mode: 0o600 });
+  const intended = Buffer.from(action.content, "utf8");
+  let checksum: string;
+  writeFileSync(temporary, intended, { flag: "wx", mode: 0o600 });
   try {
+    const saved = readLibraryFile(temporary);
+    if (!saved.equals(intended)) throw new Error("The project file changed while saving.");
+    checksum = digest(saved);
     linkSync(temporary, file);
   } finally {
     unlinkSync(temporary);
   }
   work.db
     .query("INSERT INTO work.documents VALUES(?,?,?,?,?,?)")
-    .run(id, action.kind, action.title, version, document.file, digest(action.content));
+    .run(id, action.kind, action.title, version, document.file, checksum);
   return document;
 }

@@ -6,7 +6,7 @@ export function updateHookMarker(options: { db: Database; directory: string }) {
   const marker = path.join(options.directory, "active");
   const needed = options.db
     .query(
-      "SELECT 1 FROM seats WHERE state IN ('starting','attached','invited','connected') LIMIT 1",
+      "SELECT 1 FROM seats WHERE engine!='mcp' AND state IN ('starting','attached','invited','connected') LIMIT 1",
     )
     .get();
   if (needed && !existsSync(marker))

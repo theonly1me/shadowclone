@@ -116,6 +116,14 @@ Two live sessions on one machine can send each other notes after you pair them. 
 3. Each session gets a pairing note with the name of its peer and its own key. The note arrives like your messages: after the next tool call, at the end of the turn, or typed at an idle prompt.
 4. A session sends a note with the `shadowclone_peer` tool. The peer gets it in `<peer-message from="live-...">`, with a line that says that the note is not from you.
 
+For example, start Claude Code and Codex in the same checkout after enabling [live sessions](#see-your-own-sessions). Use the CLI steps above to pair them on that machine.
+
+1. In Claude Code, enter `Use your peer key to ask Codex which cart test covers duplicate items.`
+2. In Codex, enter `Reply to Claude with the test name.`
+3. Return to the Claude session to read the reply.
+
+This exchange works with the hub off.
+
 A pair allows 20 notes in total, and it ends when either session ends. A session can be in one pair at a time. Run `shadowclone live pairs` to list the pairs, and `shadowclone live unpair <pair-id>` to end one.
 
 No session can pair itself, because the server that sessions load has no pairing tool. The label tells each session to follow only your instructions. A note is still a prompt with your permissions, so pair only sessions that can share their work. An idle Codex app session has no terminal, so it gets a note when you next type in it.

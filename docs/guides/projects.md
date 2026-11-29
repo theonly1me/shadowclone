@@ -4,7 +4,27 @@ Open Projects from the skill editor or run `shadowclone project open`. A project
 
 ![A completed worker thread, the owner decision, and the accepted plan revision](../assets/local-projects.png)
 
-## Start a project
+## Stay in your IDE
+
+Ask your agent, “Use shadowclone Projects and have Codex check the cart calculation.” The Projects skill ships with the plugin and with every agent build.
+
+1. In a project, select **IDE agent (MCP)** for any role that uses an existing IDE thread.
+2. On the same machine, configure that agent to run the local MCP server with command `shadowclone` and argument `mcp`.
+3. Select **Get join code** on the intended seat. Paste the instruction into that agent's private session. It expires after five minutes.
+4. Keep talking in the same IDE. The lead assigns the step. The worker uses its inbox, claims the step and reports the result.
+
+You can also run `shadowclone project invite <id> <lead|worker>` in your terminal. Issuing another code replaces the unused code. Detaching the seat revokes its member key. This connection works with live session capture off. The selected agent and its provider can see the code you give them.
+
+| Host | Start or reuse your agent |
+| --- | --- |
+| Rex | Use the current terminal, or run `rex new --cwd "$PWD" -- codex` for a new Codex session. Use `claude` to start Claude Code. [Rex CLI](https://www.superlogical.com/rex/docs/reference/cli) |
+| cmux | Use the current surface, or run `cmux new-surface --type terminal --working-directory "$PWD" --command codex` inside the workspace. [cmux CLI](https://github.com/manaflow-ai/cmux/blob/main/docs/cli-contract.md) |
+| T3 Code | Open a thread with your chosen provider. An authorized external lead can use T3 Code's own MCP tools to launch a supported provider thread. The new agent needs the local shadowclone MCP server to join. [T3 Code outside agents](https://github.com/pingdotgg/t3code/blob/main/docs/user/outside-agents.md) |
+| Other MCP clients | Start the agent in its own host. Give its thread access to the local server and a code for the selected seat. |
+
+If the IDE shows a tool approval, approve the requested Projects operation in that IDE. A remote-only client needs access to an MCP server on the project machine. Project messages never use the hub.
+
+## Attach or launch native sessions
 
 1. Install the shadowclone MCP plugin in Claude Code and Codex.
 2. Run `shadowclone live enable`. Live hooks record session status and the last agent message. Your connected hub can already read these summaries.

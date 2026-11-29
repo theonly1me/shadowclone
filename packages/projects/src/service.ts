@@ -7,7 +7,7 @@ import { ownerAction, type CreateInput } from "./browser";
 import { createProject, listProjects, readProject, snapshot } from "./catalog";
 import { withWorkspace, type Store, type Workspace } from "./database";
 import { startSession, launchLocal, type Launcher } from "./launcher";
-import { disconnect } from "./membership";
+import { disconnect, inviteIde } from "./membership";
 import { runWork } from "./work";
 import { projectText } from "./content";
 import { removeProject } from "./remove";
@@ -65,6 +65,17 @@ export async function ownerProject(
 ): Promise<unknown> {
   const action = ownerAction.parse(options.input);
   switch (action.operation) {
+    case "invite":
+      return withWorkspace({
+        ...options,
+        run: (work) =>
+          work.db
+            .transaction(() => {
+              requireActive(work);
+              return inviteIde(work, action.role);
+            })
+            .immediate(),
+      });
     case "attach":
       return attachSessions({ ...options, selection: [action] });
     case "pair":

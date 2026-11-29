@@ -219,6 +219,9 @@
       "8eb18f10d932c672d2989f8df7e6abc0b9bdc9b854d62fe84bcb121711d1ba79"
     ]
   },
+  "shadowclone-projects": {
+    "SKILL.md": ["dff468a8faa1ce362f3a9e3d750a7a672fb54a08b65e9fa491b7bbde60a7b54b"]
+  },
   "shadowclone-review": {
     "SKILL.md": [
       "32c41e1db66c621a65964409ae506d3d8147c0ca1c18e025f0b7ac8dd6d186d5",

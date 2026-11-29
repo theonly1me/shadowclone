@@ -4,13 +4,13 @@ import {
   localProjects,
   ownerProject,
 } from "@shadowclone/projects";
-import { projectEngine } from "@shadowclone/projects/browser";
+import { projectEngine, projectRole } from "@shadowclone/projects/browser";
 import { z } from "zod";
 import { runWebWizard } from "./webWizard";
 import { projectTerminal } from "./projectTerminal";
 
 export const projectsUsage =
-  "Projects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex] [--worker claude|codex] [--allow-start] | status <id> --json | action <id> <json>";
+  "Projects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] | invite <id> <lead|worker> | status <id> --json | action <id> <json>";
 export async function projectCommand(args: readonly string[]) {
   const [operation = "open", id, value, ...argsLeft] = args;
   const context = localProjects();
@@ -67,6 +67,19 @@ export async function projectCommand(args: readonly string[]) {
           }),
           null,
           2,
+        ),
+      );
+      return;
+    }
+    case "invite": {
+      if (!id || argsLeft.length) throw new Error(projectsUsage);
+      console.log(
+        JSON.stringify(
+          await ownerProject({
+            ...context,
+            id,
+            input: { operation: "invite", role: projectRole.parse(value) },
+          }),
         ),
       );
       return;

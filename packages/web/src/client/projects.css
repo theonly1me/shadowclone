@@ -168,3 +168,20 @@ pre {
 .thread-tree .thread[aria-current="true"]::before {
   box-shadow: 0 0 9px var(--accent);
 }
+
+.project-page dialog,
+dialog:modal {
+  max-width: min(32rem, 90vw);
+  background: var(--panel, #20212b);
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+dialog textarea {
+  min-height: 7rem;
+  width: 100%;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+}

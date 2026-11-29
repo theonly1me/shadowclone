@@ -19,7 +19,7 @@ The map shows every local skill. Skills group by source (bundled, working prefer
 
 A plugin manages some skills, and you cannot equip them. Their details offer a local companion skill. **Create a skill** adds your own skill, and **Use AI** can draft its instructions. **Review your build** shows the files that will change. After you apply the build, open a new coding-agent session.
 
-`write-plain-english` is always on. The wizard locks it on, and `shadowclone sync` adds it to existing builds.
+Every build includes `write-plain-english` and `shadowclone-projects`. The wizard locks both on. Run `shadowclone sync` to add them to existing builds.
 
 ## Choose a build scope
 

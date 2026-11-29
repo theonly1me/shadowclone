@@ -1,4 +1,4 @@
-import { digest } from "./library";
+import { digest } from "./digest";
 import { z } from "zod";
 import { withWorkspace } from "./database";
 import { acknowledge, authenticate, join, nextEvent } from "./membership";
@@ -35,7 +35,7 @@ export const memberInput = z.discriminatedUnion("operation", [
 export const participantWork = z.strictObject({ ...member, action: workAction });
 export async function projectWork(options: ProjectContext & { input: unknown }) {
   const input = participantWork.parse(options.input);
-  await requireLive(options);
+  const liveEnabled = await options.live.enabled();
   return withWorkspace({
     ...options,
     id: input.projectId,
@@ -43,7 +43,7 @@ export async function projectWork(options: ProjectContext & { input: unknown }) 
       work.db
         .transaction(() => {
           requireActive(work);
-          const identity = authenticate({ work, key: input.key });
+          const identity = authenticate({ work, key: input.key, liveEnabled });
           return runWork({ work: { ...work, ...identity }, action: input.action });
         })
         .immediate(),
@@ -56,11 +56,12 @@ export async function projectSession(
   if (input.operation === "open")
     return {
       instructions:
-        "Open Projects with shadowclone project open or shadowclone project tui. The owner selects the native sessions. Follow the invitation from your session hook.",
+        "Open Projects with shadowclone project open or shadowclone project tui. Attach Claude Code or Codex by its session hook. For another local MCP client, select an IDE agent seat and ask the owner for its one-time join code.",
     };
-  await requireLive(options);
+  let liveEnabled = await options.live.enabled();
   const id = input.projectId;
-  if (input.operation === "start")
+  if (input.operation === "start") {
+    await requireLive(options);
     return startSession({
       ...options,
       id,
@@ -68,23 +69,27 @@ export async function projectSession(
       requestId: input.requestId,
       authorize: (work) => {
         requireActive(work);
-        if (authenticate({ work, key: input.key }).actor !== "lead")
+        if (authenticate({ work, key: input.key, liveEnabled }).actor !== "lead")
           throw new Error("Only the project lead can start its worker.");
       },
     });
+  }
   if (input.operation === "join") {
     const valid = withWorkspace({
       ...options,
       id,
       run: (work) =>
         work.db
-          .query(
-            "SELECT 1 FROM seats WHERE projectId=? AND invitation=? AND expires>=? AND state='invited'",
+          .query<{ engine: string }, [string, string, number]>(
+            "SELECT engine FROM seats WHERE projectId=? AND invitation=? AND expires>=? AND state='invited'",
           )
           .get(id, digest(input.invitation), Date.now()),
     });
     if (!valid) throw new Error("Invalid or expired project invitation.");
-    await synchronizePair({ ...options, id });
+    if (valid.engine !== "mcp") {
+      await requireLive(options);
+      await synchronizePair({ ...options, id });
+    }
   }
   const deadline = Date.now() + (input.operation === "wait" ? input.seconds * 1000 : 0);
   for (;;) {
@@ -96,7 +101,7 @@ export async function projectSession(
           .transaction(() => {
             requireActive(work);
             if (input.operation === "join") return join({ work, invitation: input.invitation });
-            const { actor: role, generation } = authenticate({ work, key: input.key });
+            const { actor: role, generation } = authenticate({ work, key: input.key, liveEnabled });
             return input.operation === "ack"
               ? acknowledge({ work, role, generation, id: input.eventId })
               : nextEvent({ work, role, generation });
@@ -105,6 +110,6 @@ export async function projectSession(
     });
     if (result !== null || input.operation !== "wait" || Date.now() >= deadline) return result;
     await Bun.sleep(Math.min(500, Math.max(0, deadline - Date.now())));
-    await requireLive(options);
+    liveEnabled = await options.live.enabled();
   }
 }

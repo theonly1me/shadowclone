@@ -1,10 +1,16 @@
-import { digest } from "./library";
+import { digest } from "./digest";
 import type { Engine, Role } from "./browser";
 import { newKey } from "./membership";
 import { type Workspace, withWorkspace, type Store } from "./database";
 import { readProject } from "./catalog";
 
-type Launch = { engine: Engine; root: string; terminal: string; nonce: string; role: Role };
+type Launch = {
+  engine: Exclude<Engine, "mcp">;
+  root: string;
+  terminal: string;
+  nonce: string;
+  role: Role;
+};
 export type Launcher = (launch: Launch) => Promise<void>;
 export const launchLocal: Launcher = async (options) => {
   const tmux = Bun.which("tmux"),
@@ -44,6 +50,8 @@ function reserve(options: { work: Workspace; role: Role }): Launch | null {
     )
     .get(work.projectId, role);
   if (!seat) throw new Error("Unknown role.");
+  if (seat.engine === "mcp")
+    throw new Error("Start this agent in its IDE and issue a join code for its seat.");
   if (seat.state !== "empty") return null;
   const nonce = newKey();
   const terminal = "shadowclone-" + digest(nonce).slice(0, 16);

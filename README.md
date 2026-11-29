@@ -47,6 +47,10 @@ To add the plugin, run `/plugin install shadowclone@shadowclone` after `/plugin 
 
 Run `shadowclone project open`. Choose a lead and a worker, then attach Claude Code or Codex. Ask the lead to investigate a checkout delay and have the worker test the fix. Open the worker thread to speak directly. [Projects guide](docs/guides/projects.md).
 
+In Rex, cmux, T3 Code or another local MCP client, keep the conversation in your IDE. Select **IDE agent (MCP)** and give that agent its one-time join code.
+
+For a quick exchange between two open sessions, follow the [local pairing example](docs/guides/hub.md#let-two-sessions-talk).
+
 ## What shadowclone offers
 
 ### Your clone works while you are away

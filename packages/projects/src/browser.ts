@@ -73,6 +73,7 @@ const operations = [
 export const workAction = z.discriminatedUnion("operation", operations);
 export const ownerAction = z.discriminatedUnion("operation", [
   ...operations,
+  z.strictObject({ operation: z.literal("invite"), role: projectRole }),
   z.strictObject({
     operation: z.literal("accept"),
     documentId: id,

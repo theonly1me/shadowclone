@@ -17,9 +17,7 @@ test("lists every preference and Agent Skill exactly once", async () => {
   expect(lines).toContain("Always on skills");
 
   for (const entry of library.guidance) {
-    expect(
-      lines.filter((line) => line.endsWith(`${entry.id}: ${entry.title}`)),
-    ).toHaveLength(1);
+    expect(lines.filter((line) => line.endsWith(`${entry.id}: ${entry.title}`))).toHaveLength(1);
   }
 });
 
@@ -30,5 +28,9 @@ test("lists write-plain-english as always on and not as optional", async () => {
   const entry = "  write-plain-english: Write Plain English";
 
   expect(lines.slice(optionalStart, alwaysOnStart)).not.toContain(entry);
-  expect(lines.slice(alwaysOnStart)).toEqual(["Always on skills", entry]);
+  expect(lines.slice(alwaysOnStart)).toEqual([
+    "Always on skills",
+    "  shadowclone-projects: Shadowclone Projects",
+    entry,
+  ]);
 });

@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
 import type { Event, Role, Engine } from "./browser";
-import { digest } from "./library";
+import { digest } from "./digest";
 import { withCatalog, withWorkspace, type Store, type Workspace } from "./database";
 
 type Grant = {
@@ -37,17 +37,33 @@ export function revokeBindings(store: Store): void {
       ),
   });
 }
-export function authenticate(options: { work: Workspace; key: string }): {
+export function authenticate(options: { work: Workspace; key: string; liveEnabled: boolean }): {
   actor: Role;
   generation: number;
 } {
   const seat = options.work.db
-    .query<{ actor: Role; generation: number }, [string, string]>(
-      "SELECT role AS actor,generation FROM seats WHERE projectId=? AND member=? AND state='connected'",
+    .query<{ actor: Role; generation: number; engine: Engine }, [string, string]>(
+      "SELECT role AS actor,generation,engine FROM seats WHERE projectId=? AND member=? AND state='connected'",
     )
     .get(options.work.projectId, digest(options.key));
   if (!seat) throw new Error("Invalid project membership. Reconnect the session from the project.");
-  return seat;
+  if (seat.engine !== "mcp" && !options.liveEnabled)
+    throw new Error("Enable live sessions before using this native seat.");
+  return { actor: seat.actor, generation: seat.generation };
+}
+export function inviteIde(work: Workspace, role: Role) {
+  const invitation = newKey();
+  const expires = Date.now() + 300_000;
+  const changed = work.db
+    .query(
+      "UPDATE seats SET invitation=?,expires=?,generation=generation+CASE WHEN state='empty' THEN 1 ELSE 0 END,state='invited' WHERE projectId=? AND role=? AND engine='mcp' AND state IN ('empty','invited') AND member IS NULL",
+    )
+    .run(digest(invitation), expires, work.projectId, role);
+  if (!changed.changes)
+    throw new Error(
+      "Select an available IDE agent seat. Detach its current member before replacing it.",
+    );
+  return { projectId: work.projectId, role, invitation, expires };
 }
 export function join(options: { work: Workspace; invitation: string }) {
   const key = newKey();

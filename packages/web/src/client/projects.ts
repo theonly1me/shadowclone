@@ -1,3 +1,4 @@
+import { showProjectInvite } from "./projectInvite";
 import { filePanel } from "./projectFiles";
 import { z } from "zod";
 import {
@@ -180,7 +181,16 @@ async function refresh() {
   changed({
     slot: "seats",
     data: [view.seats, index.enabled, index.sessions, view.project.archived],
-    render: () => view.seats.map((seat) => sessionCard({ seat, index, view, mutate })),
+    render: () =>
+      view.seats.map((seat) =>
+        sessionCard({
+          seat,
+          index,
+          view,
+          mutate,
+          invite: (role) => showProjectInvite(view.project.id, role),
+        }),
+      ),
   });
   changed({
     slot: "threads",

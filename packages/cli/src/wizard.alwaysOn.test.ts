@@ -35,6 +35,8 @@ test("the terminal wizard does not offer write-plain-english, prints it as alway
   expect(skillsQuestion).not.toContain("Write Plain English");
   expect(output).toContain("Always included:");
   expect(output).toContain("  Write Plain English");
+  expect(output).toContain("  Shadowclone Projects");
+  expect(await Bun.file(path.join(homeDirectory, ".agents/skills/shadowclone-projects/SKILL.md")).exists()).toBeTrue();
   expect(result.selectedGuidanceIds).not.toContain("write-plain-english");
   expect(
     await Bun.file(

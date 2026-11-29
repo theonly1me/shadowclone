@@ -33,9 +33,7 @@ test("preview is read-only and applying publishes preferences immediately", asyn
     "- when adding, changing, or proving a test: tests-that-catch-bugs\n",
   );
   expect(compilation?.markdown).not.toContain(homeDirectory);
-  expect(
-    (await previewBuild({ ...context, input: buildInput() })).updates,
-  ).toHaveLength(0);
+  expect((await previewBuild({ ...context, input: buildInput() })).updates).toHaveLength(0);
 });
 
 test("undo restores an applied build and its native integrations", async () => {
@@ -78,9 +76,7 @@ test("an intervening skill edit invalidates the preview without partial writes",
 
   await Bun.write(skillPath, edited);
 
-  await expect(applyBuild({ ...context, plan: next })).rejects.toThrow(
-    "conflicts",
-  );
+  await expect(applyBuild({ ...context, plan: next })).rejects.toThrow("conflicts");
 
   expect(await Bun.file(skillPath).text()).toBe(edited);
 });
@@ -98,6 +94,7 @@ test("a deselected skill that left the library does not block the build, and a s
   ).toEqual({
     "retired-skill": false,
     "verify-and-review": true,
+    "shadowclone-projects": true,
     "write-plain-english": true,
   });
   await expect(

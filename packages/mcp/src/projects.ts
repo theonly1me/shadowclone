@@ -12,7 +12,7 @@ export const projectTools = [
   {
     name: "shadowclone_project",
     description:
-      "Connect this native session to a local project. Use open for setup. Redeem the hook invitation with join. Read inbox, acknowledge by eventId, and wait for more work. A lead can start the authorized worker. Keep membership keys private.",
+      "Connect this native session to a local project. Use open for setup. Use join with the native hook invitation or the one-time code the owner gave this IDE session. Read inbox, acknowledge by eventId, and wait for more work. A lead can start the authorized worker. Keep membership keys private.",
     inputSchema: z.toJSONSchema(memberToolSchema, { io: "input" }),
   },
   {

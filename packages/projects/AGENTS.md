@@ -15,7 +15,7 @@ Owns local projects, participant bindings, task threads, decisions and the docum
 
 ## Rules
 
-Only the owner can bind a session or answer a project decision. A participant reads project work after redeeming its own invitation. Keep secrets out of snapshots. A project document contains only material submitted for that project. Never read native transcripts.
+Only the owner can bind a session or answer a project decision. A participant reads project work after redeeming its own invitation. Keep secrets out of snapshots. A project document contains only material submitted for that project. The owner can issue a five-minute join code for an IDE seat. That seat can operate through local MCP with live capture off. Never read native transcripts.
 
 ## Tests
 

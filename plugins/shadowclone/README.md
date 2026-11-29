@@ -1,6 +1,6 @@
 # shadowclone plugin
 
-This plugin gives an agent one workflow to install and set up [shadowclone](https://shadowclone.co). It turns on no bundled skill until you choose a build.
+This plugin includes setup, clones and local Projects. Ask “Use shadowclone Projects and have Codex check my work.” The Projects skill uses the agent in your current IDE. [Projects guide](https://github.com/theonly1me/shadowclone/blob/main/docs/guides/projects.md).
 
 ## Use
 

@@ -9,7 +9,7 @@ import { projectSession, projectWork } from "./member";
 import { projectHook } from "./membership";
 import type { Engine, Role } from "./browser";
 
-export function projectFixture(lead: Engine = "claude") {
+export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
   const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), "projects-fixture-")));
   const paths = livePaths(root);
   const context = {

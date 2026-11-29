@@ -23,9 +23,11 @@ export async function projectTerminal(initial?: string) {
         const name = await ask("Project name:"),
           goal = await ask("Task for the lead:");
         const root = (await ask("Working directory (Enter for current):")) || process.cwd();
-        const lead = projectEngine.parse((await ask("Lead engine (claude or codex):")) || "claude");
+        const lead = projectEngine.parse(
+          (await ask("Lead engine (claude, codex or mcp):")) || "claude",
+        );
         const worker = projectEngine.parse(
-          (await ask("Worker engine (claude or codex):")) ||
+          (await ask("Worker engine (claude, codex or mcp):")) ||
             (lead === "claude" ? "codex" : "claude"),
         );
         const allowStart = await ask("Allow local agent launches in this directory? (yes/no)");
@@ -60,7 +62,7 @@ export async function projectTerminal(initial?: string) {
       const open = view.decisions.filter((d) => d.answer === null);
       for (const [i, d] of open.entries()) console.log("Question", i + 1, d.question);
       console.log(
-        "message | threads | new | assign | attach | start | detach | answer | pair | files | accept | publish | reassign | refresh | quit",
+        "message | threads | new | assign | attach | invite | start | detach | answer | pair | files | accept | publish | reassign | refresh | quit",
       );
       const command = await ask("Project>");
       const requestId = crypto.randomUUID();
@@ -84,6 +86,13 @@ export async function projectTerminal(initial?: string) {
             command === "new"
               ? { operation: "thread", recipient: "worker", requestId, title }
               : { operation: "assign", requestId, title, text: await ask("Worker objective:") },
+          );
+        }
+        if (command === "invite") {
+          const role = projectRole.parse(await ask("IDE seat (lead or worker):"));
+          console.log(
+            "Give this one-time invitation only to the selected agent:",
+            JSON.stringify(await run({ operation: "invite", role })),
           );
         }
         if (command === "attach") {

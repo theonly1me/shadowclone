@@ -3,12 +3,13 @@ import { projectText } from "./content";
 import { updateAssignment } from "./assignment";
 import { event, getThread, type WorkContext } from "./events";
 import type { Action, Event } from "./browser";
-import { digest, publishDocument, readDocument } from "./library";
+import { publishDocument, readDocument } from "./library";
+import { digest } from "./digest";
 import { readProject, snapshot } from "./catalog";
 
 type WorkAction = Exclude<
   Action,
-  { operation: "pair" | "start" | "attach" | "detach" | "archive" | "remove" | "rename" }
+  { operation: "invite" | "pair" | "start" | "attach" | "detach" | "archive" | "remove" | "rename" }
 >;
 
 function apply(options: { work: WorkContext; action: WorkAction }): unknown {
