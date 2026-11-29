@@ -15,6 +15,11 @@ export type RedactionRule = {
 
 export const redactionRules: readonly RedactionRule[] = [
   {
+    label: "project-credential",
+    pattern: /\bscproject_[a-f0-9]{64}\b/g,
+    replace: sliced("project-credential", 0),
+  },
+  {
     label: "pem-block",
     pattern: /-----BEGIN [^-]+-----[\s\S]*?-----END [^-]+-----/g,
     replace: sliced("pem-block", 0),

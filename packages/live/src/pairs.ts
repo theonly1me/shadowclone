@@ -14,6 +14,7 @@ const pairSideSchema = z.object({
 
 const pairSchema = z.object({
   id: z.string().regex(pairIdPattern),
+  project:z.uuid().optional(),
   sides: z.tuple([pairSideSchema, pairSideSchema]),
   createdAt: z.string(),
   sent: z.number().int().nonnegative(),

@@ -1,3 +1,6 @@
+import { listProjects } from "@shadowclone/projects";
+import path from "node:path";
+import { existsSync } from "node:fs";
 import { readdir, rm } from "node:fs/promises";
 import { projectPaths } from "@shadowclone/core";
 import type { ProjectPaths } from "@shadowclone/core";
@@ -11,11 +14,19 @@ import {
 } from "@shadowclone/environment";
 import { removeSkillMaintenance } from "@shadowclone/skills";
 
-export async function forgetAll(
-  options: { readonly paths?: ProjectPaths } = {},
-): Promise<void> {
+export async function forgetAll(options: { readonly paths?: ProjectPaths } = {}): Promise<void> {
   const paths = options.paths ?? projectPaths;
 
+  const projects = path.join(paths.shadowcloneDirectory, "projects");
+  if (
+    existsSync(projects) &&
+    ((await readdir(projects)).some((entry) => entry !== "catalog.sqlite") ||
+      listProjects({ directory: projects }).length > 0)
+  ) {
+    throw new Error(
+      "Archive and remove your projects, or move the projects directory to a safe location before forgetting data.",
+    );
+  }
   if ((await readdir(paths.worktreesDirectory).catch(() => [])).length > 0) {
     throw new Error(
       `Worktrees from earlier delegated tasks remain in ${paths.worktreesDirectory}. Move or remove them yourself before forgetting shadowclone data`,
@@ -46,7 +57,5 @@ export async function forgetAll(
   }
 
   await rm(paths.shadowcloneDirectory, { recursive: true, force: true });
-  console.log(
-    `Removed all shadowclone data and ${repositories} repository install(s).`,
-  );
+  console.log(`Removed all shadowclone data and ${repositories} repository install(s).`);
 }

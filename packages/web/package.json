@@ -15,6 +15,7 @@
     "@shadowclone/core": "workspace:*",
     "@shadowclone/environment": "workspace:*",
     "@shadowclone/learning": "workspace:*",
+    "@shadowclone/projects": "workspace:*",
     "@shadowclone/redact": "workspace:*",
     "@shadowclone/skills": "workspace:*",
     "zod": "^4.6.7"

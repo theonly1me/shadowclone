@@ -1,3 +1,4 @@
+import {projectTools} from "./projects";
 import { expect, test } from "bun:test";
 import product from "@shadowclone/core/product.json";
 import { handleMcpRequest } from "./server";
@@ -40,6 +41,7 @@ test("advertises the context, preference, bot, session, peer, and ask tools with
         ...botTools,
         ...cloneSetupTools,
         ...sessionsTools,
+        ...projectTools,
         peerTool,
         askTool,
         {

@@ -15,6 +15,7 @@ export const packageNames = [
   "clones",
   "live",
   "briefs",
+  "projects",
   "web",
   "mcp",
   "hub",
@@ -54,8 +55,10 @@ export const packageLayout: PackageLayout = {
     clones: ["core", "redact", "bot"],
     live: ["core", "redact"],
     briefs: ["core", "redact", "agents", "live"],
-    web: ["core", "redact", "agents", "skills", "environment", "builds", "learning"],
+    projects: ["core", "redact", "live"],
+    web: ["projects", "core", "redact", "agents", "skills", "environment", "builds", "learning"],
     mcp: [
+      "projects",
       "core",
       "sessions",
       "changes",
@@ -68,6 +71,7 @@ export const packageLayout: PackageLayout = {
     ],
     hub: ["core", "redact", "clones", "live", "mcp"],
     cli: [
+      "projects",
       "core",
       "redact",
       "agents",

@@ -1,14 +1,43 @@
+import { withPairLock } from "./pairing/lock";
 import path from "node:path";
 import { noop } from "@shadowclone/core";
 import { changeFor, hookInputSchema, type HookContext, type HookInput } from "./hookChange";
 import { activePairs } from "./pairs";
 import { withOpenQuestion } from "./questionHook";
 import { liveId, surfaceFrom, type LiveRecord } from "./record";
-import { readRecord, writeRecord } from "./store";
+import { liveInboxText } from "./messages";
+import { readRecord, writeRecord, takeInbox } from "./store";
 import { recordPrompt } from "./task";
 import { typeInbox } from "./typing";
 
 export type { HookContext };
+
+function appendProjectNotice(options: {
+  output: Readonly<Record<string, unknown>> | null;
+  event: string;
+  notice: string;
+}) {
+  const { output, event, notice } = options;
+  if (event === "Stop") {
+    return {
+      ...output,
+      decision: "block",
+      reason: [output?.reason, notice].filter(Boolean).join("\n\n"),
+    };
+  }
+  const previous = output?.hookSpecificOutput;
+  const prior =
+    typeof previous === "object" && previous !== null && "additionalContext" in previous
+      ? previous.additionalContext
+      : null;
+  return {
+    ...output,
+    hookSpecificOutput: {
+      hookEventName: event,
+      additionalContext: [prior, notice].filter(Boolean).join("\n\n"),
+    },
+  };
+}
 
 type TaskEvent = {
   readonly context: HookContext;
@@ -104,7 +133,7 @@ export async function handleLiveHook(options: {
   await followTask({ context, input: input.data, record });
 
   if (record.state === "ended") {
-    await activePairs(context.paths);
+    await withPairLock({ paths: context.paths, run: () => activePairs(context.paths) });
   }
 
   if (change.typeWaiting === true && record.surface !== null) {
@@ -117,7 +146,22 @@ export async function handleLiveHook(options: {
     });
   }
 
-  return change.output;
+  let output = change.output;
+  const event = input.data.hook_event_name;
+  if (input.data.agent_id === undefined) {
+    if (["SessionStart", "UserPromptSubmit", "PostToolUse", "Stop"].includes(event)) {
+      const notes = await takeInbox({ paths: context.paths, id, hookOnly: true });
+      if (notes.length)
+        output = appendProjectNotice({ output, event, notice: liveInboxText(notes) });
+    }
+    try {
+      const notice = context.projectNotice?.({ record, event, cwd });
+      if (notice) output = appendProjectNotice({ output, event, notice });
+    } catch {
+      return output;
+    }
+  }
+  return output;
 }
 
 export async function runLiveHook(options: {

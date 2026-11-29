@@ -1,3 +1,4 @@
+import { withPairLock } from "./lock";
 import { liveOffReason } from "../messages";
 import { activePairs, removePair, type LivePair } from "../pairs";
 import { createPair } from "./create";
@@ -36,16 +37,30 @@ export function localPairing(context: PairingContext): LivePairing {
 
   return {
     pair: ({ first, second }) =>
-      whenEnabled({ enabled, run: () => createPair({ context, first, second }) }),
+      whenEnabled({
+        enabled,
+        run: () => withPairLock({ paths, run: () => createPair({ context, first, second }) }),
+      }),
     unpair: (pair) =>
       whenEnabled({
         enabled,
-        run: async () =>
-          (await removePair({ paths, id: pair }))
-            ? { kind: "unpaired" as const, pair }
-            : refused(`No pair ${pair} exists on this machine.`),
+        run: () =>
+          withPairLock({
+            paths,
+            run: async () =>
+              (await removePair({ paths, id: pair }))
+                ? { kind: "unpaired" as const, pair }
+                : refused(`No pair ${pair} exists on this machine.`),
+          }),
       }),
-    pairs: async () => ((await enabled()) ? (await activePairs(paths)).map(viewOf) : []),
-    peerSend: ({ key, text }) => whenEnabled({ enabled, run: () => sendNote({ context, key, text }) }),
+    pairs: async () =>
+      (await enabled())
+        ? (await withPairLock({ paths, run: () => activePairs(paths) })).map(viewOf)
+        : [],
+    peerSend: ({ key, text }) =>
+      whenEnabled({
+        enabled,
+        run: () => withPairLock({ paths, run: () => sendNote({ context, key, text }) }),
+      }),
   };
 }

@@ -1,3 +1,5 @@
+import { localProjects } from "@shadowclone/projects";
+import { isProjectCall, runProjectTool } from "./projects";
 import { createAskTool, isAskCall } from "./ask";
 import { handleMcpRequest, isRecord, parseRequest } from "./protocol";
 import { runPreferenceTool } from "./preferences";
@@ -57,6 +59,7 @@ export async function serveMcp(
   const sessions =
     options.sessionTools ??
     createSessionsTools({ node: localNode({ paths: clonesPaths() }), live });
+  const projects = localProjects(paths);
   const peer = createPeerTool({ live });
   const ask = createAskTool({ live, environment: process.env });
   let writing = Promise.resolve();
@@ -86,9 +89,14 @@ export async function serveMcp(
               id: null,
               error: { code: -32600, message: "Invalid request" },
             });
-          } else if (request.method === "tools/call" && isAskCall(request.params)) {
-            ask
-              .run(request.params)
+          } else if (
+            request.method === "tools/call" &&
+            (isAskCall(request.params) || isProjectCall(request.params))
+          ) {
+            const pending = isAskCall(request.params)
+              ? ask.run(request.params)
+              : runProjectTool({ context: projects, params: request.params });
+            pending
               .then((toolResult) => handleMcpRequest({ request, context: "", toolResult }))
               .then((response) => (response === null ? undefined : send(response)))
               .catch(noop);

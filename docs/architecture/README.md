@@ -22,6 +22,7 @@ The repository is a Bun workspace. Each package is `@shadowclone/<name>` and has
 | [`harness`](../../packages/harness/AGENTS.md)         | Repository harness for `init --repo` and `check`     |
 | [`bot`](../../packages/bot/AGENTS.md)                 | GitHub Actions bot setup and workflows               |
 | [`clones`](../../packages/clones/AGENTS.md)           | Clones on a machine that the owner owns              |
+| [`projects`](../../packages/projects/AGENTS.md) | Local project history, participant identity and delivery |
 | [`web`](../../packages/web/AGENTS.md)                 | Wizard, voice capture, and skill drafts              |
 | [`mcp`](../../packages/mcp/AGENTS.md)                 | MCP server                                           |
 | [`hub`](../../packages/hub/AGENTS.md)                 | Remote MCP server with OAuth and the session board   |
@@ -65,6 +66,10 @@ graph BT
   briefs --> agents
   cli --> briefs
   cli --> hub
+  cli --> projects
+  web --> projects
+  mcp --> projects
+  projects --> live
   cli --> web
   cli --> harness
   cli --> review
@@ -91,6 +96,9 @@ flowchart LR
     Delivery --> Catalog["Scoped task catalogs"]
     Catalog -- "required lookup" --> Agents
     Agents --> Sources
+    LocalOwner["Owner CLI or loopback Projects board"] --> Projects["projects: local threads, tasks and documents"]
+    Agents -- "session-bound local MCP" --> Projects
+    Projects -- "owner-authorized tmux launch" --> Agents
     Diff["Pull request diff and base standards"] --> Judge["review: rules, checks, model"]
     Diff --> Sandbox["Toolchain sandbox: worktree and isolated state"]
     Runtime["Read-only tool runtimes"] --> Sandbox

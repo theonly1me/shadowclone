@@ -45,7 +45,11 @@ export function liveHookEntries(options: {
       {
         matcher: "*",
         hooks: [
-          { type: "command", command: `[ -e ${pendingFile} ] && ${command} || true`, timeout: 10 },
+          {
+            type: "command",
+            command: `{ [ -e ${pendingFile} ] || [ -e "$HOME/.shadowclone/projects/active" ]; } && ${command} || true`,
+            timeout: 10,
+          },
         ],
       },
     ],

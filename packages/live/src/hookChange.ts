@@ -36,6 +36,11 @@ export type HookContext = {
   readonly gitFacts: (cwd: string) => Promise<GitFacts>;
   readonly typeText: TypeText;
   readonly taskBriefs?: LiveTaskBriefs;
+  readonly projectNotice?: (input: {
+    record: LiveRecord;
+    event: string;
+    cwd: string;
+  }) => string | null;
 };
 
 export type Change = {

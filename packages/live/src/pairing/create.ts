@@ -7,6 +7,7 @@ import type { LivePairOutcome, PairingContext } from "./types";
 
 export async function createPair(options: {
   readonly context: PairingContext;
+  readonly project?: string;
   readonly first: string;
   readonly second: string;
 }): Promise<LivePairOutcome> {
@@ -53,6 +54,7 @@ export async function createPair(options: {
       ...pairs,
       {
         id,
+        project: options.project,
         sides: [
           { session: first, keyHash: peerKeyHash(firstKey) },
           { session: second, keyHash: peerKeyHash(secondKey) },
@@ -71,6 +73,7 @@ export async function createPair(options: {
     deliver({
       paths,
       record: side.record,
+      hookOnly: options.project !== undefined,
       message: { kind: "pairing", pair: id, text: pairingNote({ pair: id, ...side }) },
       typeText: context.typeText,
       now,
@@ -85,4 +88,3 @@ export async function createPair(options: {
     ],
   };
 }
-

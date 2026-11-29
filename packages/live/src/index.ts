@@ -68,3 +68,5 @@ export {
 } from "./consent";
 
 export { machineLive } from "./machine";
+
+export { reconcileProjectPair } from "./pairing/project";

@@ -1,7 +1,13 @@
 import { readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { ensureDirectory, liveFile, parseJson, removeSessionFiles, writePrivateJson } from "./files";
+import {
+  ensureDirectory,
+  liveFile,
+  parseJson,
+  removeSessionFiles,
+  writePrivateJson,
+} from "./files";
 import type { LivePaths } from "./paths";
 import { liveIdPattern, pairIdPattern } from "./board";
 import { liveRecordSchema, type LiveRecord } from "./record";
@@ -64,8 +70,12 @@ function recordFile(options: { readonly paths: LivePaths; readonly id: string })
   return liveFile({ ...options, kind: "record" });
 }
 
-function inboxFile(options: { readonly paths: LivePaths; readonly id: string }): string {
-  return liveFile({ ...options, kind: "inbox" });
+function inboxFile(options: {
+  readonly paths: LivePaths;
+  readonly id: string;
+  readonly hookOnly?: boolean;
+}): string {
+  return liveFile({ ...options, kind: options.hookOnly ? "hookInbox" : "inbox" });
 }
 
 export async function readRecord(options: {
@@ -128,6 +138,7 @@ export async function refreshPending(paths: LivePaths): Promise<void> {
 }
 
 export async function appendInbox(options: {
+  readonly hookOnly?: boolean;
   readonly paths: LivePaths;
   readonly id: string;
   readonly message: InboxMessage;
@@ -143,6 +154,7 @@ export async function appendInbox(options: {
 }
 
 export async function takeInbox(options: {
+  readonly hookOnly?: boolean;
   readonly paths: LivePaths;
   readonly id: string;
 }): Promise<readonly InboxMessage[]> {

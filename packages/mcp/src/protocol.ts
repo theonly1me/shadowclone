@@ -1,3 +1,4 @@
+import { projectTools } from "./projects";
 import product from "@shadowclone/core/product.json";
 import { askTool } from "./ask/tool";
 import { preferenceTools } from "./preferences";
@@ -60,6 +61,7 @@ export function handleMcpRequest(options: {
           ...botTools,
           ...cloneSetupTools,
           ...(options.sessionToolList ?? sessionsTools),
+          ...projectTools,
           peerTool,
           askTool,
           {

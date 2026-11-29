@@ -60,6 +60,7 @@
     "@shadowclone/live": "workspace:*",
     "@shadowclone/mcp": "workspace:*",
     "@shadowclone/profile": "workspace:*",
+    "@shadowclone/projects": "workspace:*",
     "@shadowclone/redact": "workspace:*",
     "@shadowclone/review": "workspace:*",
     "@shadowclone/sessions": "workspace:*",

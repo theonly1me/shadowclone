@@ -1,3 +1,4 @@
+import { projectStore, projectHook, revokeBindings } from "@shadowclone/projects";
 import {
   briefCommand,
   detachedBriefWriter,
@@ -26,6 +27,16 @@ function engineOf(value: string | undefined): LiveEngine | null {
   return value === "claude" || value === "codex" ? value : null;
 }
 
+function projectTerminalName(pane: string): string | undefined {
+  if (!/^%[0-9]+$/.test(pane)) return undefined;
+  const tmux = Bun.which("tmux");
+  if (!tmux) return undefined;
+  const result = Bun.spawnSync([tmux, "display-message", "-p", "-t", pane, "#{session_name}"], {
+    timeout: 1000,
+  });
+  return result.exitCode === 0 ? result.stdout.toString().trim() : undefined;
+}
+
 async function hook(arguments_: readonly string[]): Promise<void> {
   const engine = engineOf(arguments_[0]);
   const consent = await liveConsent().catch(() => null);
@@ -42,6 +53,22 @@ async function hook(arguments_: readonly string[]): Promise<void> {
       environment: process.env,
       gitFacts: readGitFacts,
       typeText: terminalTyper(),
+      projectNotice: ({ record, event, cwd }) =>
+        projectHook({
+          ...projectStore(),
+          liveId: record.id,
+          started: record.startedAt,
+          engine: record.engine,
+          event,
+          cwd,
+          nonce: process.env.SHADOWCLONE_PROJECT_LAUNCH,
+          terminal:
+            process.env.SHADOWCLONE_PROJECT_LAUNCH &&
+            event === "SessionStart" &&
+            record.surface?.kind === "tmux"
+              ? projectTerminalName(record.surface.pane)
+              : undefined,
+        }),
       ...(consent.taskBriefs ? { taskBriefs: detachedBriefWriter } : {}),
     },
     input: await Bun.stdin.text(),
@@ -53,6 +80,7 @@ async function hook(arguments_: readonly string[]): Promise<void> {
 }
 
 async function switchTo(enabled: boolean): Promise<void> {
+  if (!enabled) revokeBindings(projectStore());
   const { changed, skipped } = await switchLiveSessions({ paths: livePaths(), enabled });
 
   console.log(

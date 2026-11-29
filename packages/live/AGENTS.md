@@ -41,6 +41,8 @@ Tracks the Claude Code and Codex sessions that the owner starts, after the owner
 
 ## Rules
 
+- A top-level hook can deliver a project invitation or pending event notice. The CLI supplies this callback.
+
 - Do nothing unless `remote.live-sessions` is on in the effective config.
 - Store only the repository, the branch, the folder name, the state, the times, the terminal, and the redacted last message. Never store a tool input or output, or thinking.
 - Store a prompt only while `remote.task-briefs` is on in the effective config. The CLI then gives the hook a `taskBriefs` writer. Keep only the first and the latest prompt, each through `boundedText` at `promptLimit`. Never store a prompt from a subagent (an input with `agent_id`).

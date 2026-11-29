@@ -8,6 +8,7 @@ export type LiveDelivery = { readonly kind: "typed" | "queued"; readonly detail:
 
 export async function deliver(options: {
   readonly paths: LivePaths;
+  readonly hookOnly?: boolean;
   readonly record: LiveRecord;
   readonly message: InboxMessage;
   readonly typeText: TypeText;
@@ -15,7 +16,15 @@ export async function deliver(options: {
 }): Promise<LiveDelivery> {
   const { paths, record, now } = options;
 
-  await appendInbox({ paths, id: record.id, message: options.message, now });
+  await appendInbox({
+    paths,
+    id: record.id,
+    message: options.message,
+    now,
+    hookOnly: options.hookOnly,
+  });
+  if (options.hookOnly)
+    return { kind: "queued", detail: "Waiting for the next top-level agent hook." };
 
   if (record.state === "needs-you") {
     return {

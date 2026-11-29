@@ -6,6 +6,7 @@ import type { LivePaths } from "./paths";
 const liveFileKinds = [
   "record",
   "inbox",
+  "hookInbox",
   "task",
   "brief",
   "briefCalls",
@@ -18,6 +19,7 @@ export type LiveFileKind = (typeof liveFileKinds)[number];
 const suffixes: Readonly<Record<LiveFileKind, string>> = {
   record: ".json",
   inbox: ".inbox.jsonl",
+  hookInbox: ".hook.inbox.jsonl",
   task: ".task.json",
   brief: ".brief.json",
   briefCalls: ".brief-calls.json",

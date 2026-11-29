@@ -50,6 +50,7 @@ export async function sendNote(options: {
   const delivery = await deliver({
     paths,
     record: open.record,
+    hookOnly: pair.project !== undefined,
     message: { kind: "peer", pair: pair.id, session: sender.session, text },
     typeText: context.typeText,
     now: context.now(),
@@ -57,4 +58,3 @@ export async function sendNote(options: {
 
   return { kind: "sent", to: receiver.session, left: pairNoteLimit - sent, delivery };
 }
-

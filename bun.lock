@@ -96,6 +96,7 @@
         "@shadowclone/live": "workspace:*",
         "@shadowclone/mcp": "workspace:*",
         "@shadowclone/profile": "workspace:*",
+        "@shadowclone/projects": "workspace:*",
         "@shadowclone/redact": "workspace:*",
         "@shadowclone/review": "workspace:*",
         "@shadowclone/sessions": "workspace:*",
@@ -198,6 +199,7 @@
         "@shadowclone/environment": "workspace:*",
         "@shadowclone/learning": "workspace:*",
         "@shadowclone/live": "workspace:*",
+        "@shadowclone/projects": "workspace:*",
         "@shadowclone/sessions": "workspace:*",
         "@shadowclone/skills": "workspace:*",
         "zod": "^4.6.7",
@@ -208,6 +210,15 @@
       "dependencies": {
         "@shadowclone/core": "workspace:*",
         "@shadowclone/sessions": "workspace:*",
+        "zod": "^4.6.7",
+      },
+    },
+    "packages/projects": {
+      "name": "@shadowclone/projects",
+      "dependencies": {
+        "@shadowclone/core": "workspace:*",
+        "@shadowclone/live": "workspace:*",
+        "@shadowclone/redact": "workspace:*",
         "zod": "^4.6.7",
       },
     },
@@ -252,6 +263,7 @@
         "@shadowclone/core": "workspace:*",
         "@shadowclone/environment": "workspace:*",
         "@shadowclone/learning": "workspace:*",
+        "@shadowclone/projects": "workspace:*",
         "@shadowclone/redact": "workspace:*",
         "@shadowclone/skills": "workspace:*",
         "zod": "^4.6.7",
@@ -442,6 +454,8 @@
     "@shadowclone/mcp": ["@shadowclone/mcp@workspace:packages/mcp"],
 
     "@shadowclone/profile": ["@shadowclone/profile@workspace:packages/profile"],
+
+    "@shadowclone/projects": ["@shadowclone/projects@workspace:packages/projects"],
 
     "@shadowclone/redact": ["@shadowclone/redact@workspace:packages/redact"],
 
