@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.53](https://github.com/theonly1me/shadowclone/compare/v0.0.52...v0.0.53) (2026-11-29)
+
+
+### Features
+
+* coordinate local agents in projects ([04d0d90](https://github.com/theonly1me/shadowclone/commit/04d0d90020803ca5bcb0cf6483b3dce0e469b67a))
+
 ## [0.0.52](https://github.com/theonly1me/shadowclone/compare/v0.0.51...v0.0.52) (2026-11-29)
 
 
