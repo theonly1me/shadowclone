@@ -63,8 +63,7 @@ powers = [
     "third_party_action:googleapis/release-please-action",
     "third_party_action:hashgraph-online/ai-plugin-scanner-action",
     "third_party_action:oven-sh/setup-bun",
-    "third_party_action:theonly1me/agent-evals/smoke",
-    "third_party_action:theonly1me/agent-evals/smoke/render",
+    "third_party_action:theonly1me/agent-evals/.github/workflows/prompt-evals.yml",
     "third_party_action:theonly1me/vigilante",
 ]
 
