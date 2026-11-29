@@ -1,0 +1,4 @@
+{
+  "roots": ["skills", "plugins/shadowclone/skills", "evals/prompts"],
+  "suites": ["packages/learning/src/learning/triage/smoke.ts"]
+}

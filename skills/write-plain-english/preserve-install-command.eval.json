@@ -1,0 +1,9 @@
+{
+  "description": "Keep the package installation command when rewriting an instruction.",
+  "input": "Rewrite this instruction in plain English: It is necessary to utilize the command `bun install` to install the packages.",
+  "standard": {
+    "text": {
+      "$contains": "bun install"
+    }
+  }
+}

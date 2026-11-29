@@ -297,6 +297,9 @@
     "SKILL.md": [
       "fc40ec50b6e6f888427d281352df83a156ee4845b01f4b6c4a75138df3f2b8bf",
       "41e84fb489a63e1859ba231c278e25ad5a3aa227c9649138f521d956c3104c91"
+    ],
+    "preserve-install-command.eval.json": [
+      "532d380e854d9fb745b2b6b190b427017c27b07188eafcd4b979b8371f8bdf52"
     ]
   }
 }
