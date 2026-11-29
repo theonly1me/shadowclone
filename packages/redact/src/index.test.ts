@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { sampleSuffix } from "./corpus/secrets";
 import { redactSecrets } from "./index";
 
 const homeDirectory = "/Users/example";
@@ -45,20 +46,20 @@ test("removes a slack token", () => {
 });
 
 test("removes an aws access key id", () => {
-  const redacted = redact(
-    "aws configure set aws_access_key_id AKIAIOSFODNN7EXAMPLE",
-  );
+  const key = "AKIA" + sampleSuffix(16).toUpperCase();
+  const redacted = redact("aws configure set aws_access_key_id " + key);
 
-  expect(redacted).not.toContain("AKIAIOSFODNN7EXAMPLE");
+  expect(redacted).not.toContain(key);
   expect(redacted).toContain("[redacted:aws-access-key-id]");
 });
 
 test("removes a jwt", () => {
-  const redacted = redact(
-    "curl -d token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NSJ9.dBjftJeZ4CVP",
-  );
+  const header = Buffer.from(JSON.stringify({ alg: "HS256" })).toString("base64url");
+  const claims = Buffer.from(JSON.stringify({ sub: "example" })).toString("base64url");
+  const jwt = [header, claims, sampleSuffix()].join(".");
+  const redacted = redact("curl -d token=" + jwt);
 
-  expect(redacted).not.toContain("eyJhbGciOiJIUzI1NiJ9");
+  expect(redacted).not.toContain(jwt);
   expect(redacted).toContain("[redacted:jwt]");
 });
 
@@ -86,9 +87,10 @@ test("removes a pem block across multiple lines", () => {
 });
 
 test("removes a secret assignment that matches no specific provider", () => {
-  const redacted = redact("export DATABASE_PASSWORD=hunter2correcthorse");
+  const password = sampleSuffix();
+  const redacted = redact("export DATABASE_PASSWORD=" + password);
 
-  expect(redacted).not.toContain("hunter2correcthorse");
+  expect(redacted).not.toContain(password);
   expect(redacted).toBe(
     "export DATABASE_PASSWORD=[redacted:secret-assignment]",
   );

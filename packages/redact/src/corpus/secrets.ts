@@ -1,3 +1,9 @@
+import { randomBytes } from "node:crypto";
+
+export function sampleSuffix(length = 24): string {
+  return randomBytes(Math.ceil(length / 2)).toString("hex").slice(0, length);
+}
+
 export type SecretFixture = {
   readonly label: string;
   readonly value: string;
@@ -5,7 +11,7 @@ export type SecretFixture = {
 
 export const secretFixtures: readonly SecretFixture[] = [
   { label: "aws-key", value: ["AKIA", "IOSFODNN7EXAMPLE"].join("") },
-  { label: "aws-session", value: "ASIAT7YUIOPASDFGHJKL" },
+  { label: "aws-session", value: "ASIA" + sampleSuffix(16).toUpperCase() },
   { label: "openai-key", value: ["sk", "proj", "abc123DEF456ghi789JKL012mno345pqr"].join("-") },
   { label: "openai-legacy", value: ["sk", "abcdefghijklmnopqrstuvwxyz012345"].join("-") },
   { label: "anthropic-key", value: ["sk", "ant", "api03", "abc123DEF456ghi789JKL012mno"].join("-") },
@@ -15,13 +21,13 @@ export const secretFixtures: readonly SecretFixture[] = [
   },
   {
     label: "stripe-test",
-    value: "sk_test_51AbcDefGhIjKlMnOpQrStUvWxYz0123456789",
+    value: "sk_test_" + sampleSuffix(36),
   },
   {
     label: "stripe-restricted",
     value: ["rk", "live", "51AbcDefGhIjKlMnOpQrStUvWxYz0123456789"].join("_"),
   },
-  { label: "google-ai", value: "AIzaSyD1234567890abcdefghijklmnopqrstuv" },
+  { label: "google-ai", value: "AIza" + sampleSuffix(35) },
   {
     label: "github-personal",
     value: ["ghp", "1234567890abcdefghijklmnopqrstuvwxyzAB"].join("_"),
@@ -37,7 +43,7 @@ export const secretFixtures: readonly SecretFixture[] = [
   },
   {
     label: "github-refresh",
-    value: "ghr_1234567890abcdefghijklmnopqrstuvwxyzAB",
+    value: "ghr_" + sampleSuffix(38),
   },
   {
     label: "github-fine-grained",
@@ -73,7 +79,7 @@ export const secretFixtures: readonly SecretFixture[] = [
   {
     label: "jwt-token",
     value:
-      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4ifQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+      [Buffer.from(JSON.stringify({ alg: "HS256" })).toString("base64url"), Buffer.from(JSON.stringify({ sub: "fixture" })).toString("base64url"), sampleSuffix()].join("."),
   },
   {
     label: "pem-rsa",
@@ -91,40 +97,40 @@ export const secretFixtures: readonly SecretFixture[] = [
   },
   {
     label: "bearer-auth",
-    value: "Authorization: Bearer secret_bearer_token_123456",
+    value: "Authorization: Bearer " + sampleSuffix(),
   },
   {
     label: "basic-auth",
-    value: "Authorization: Basic dXNlcjpwYXNzd29yZDEyMw==",
+    value: "Authorization: Basic " + Buffer.from("fixture:" + sampleSuffix()).toString("base64"),
   },
   {
     label: "password-assign",
-    value: "PASSWORD=my_super_secret_production_password",
+    value: "PASSWORD=" + sampleSuffix(),
   },
-  { label: "token-assign", value: "TOKEN=ghp_secret_token_value_assignment" },
-  { label: "secret-assign", value: "SECRET=super_sensitive_api_secret_key" },
-  { label: "auth-assign", value: "AUTH=custom_auth_header_credentials_here" },
-  { label: "yaml-password", value: "password: ultra_secret_cluster_pass" },
+  { label: "token-assign", value: "TOKEN=sk-" + sampleSuffix() },
+  { label: "secret-assign", value: "SECRET=" + sampleSuffix() },
+  { label: "auth-assign", value: "AUTH=" + sampleSuffix() },
+  { label: "yaml-password", value: "password: " + sampleSuffix() },
   {
     label: "flag-password",
-    value: "--from-literal=password=cluster_admin_pass",
+    value: "--from-literal=password=" + sampleSuffix(),
   },
   { label: "quoted-token", value: ('API_TOKEN="' + ['quoted', 'api', 'key', 'value', '987654'].join('_') + '"') },
   {
     label: "database-pg",
-    value: "postgres://dbuser:supersecretpass@db.internal:5432/primary",
+    value: `postgres://dbuser:${sampleSuffix()}@db.internal:5432/primary`,
   },
   {
     label: "database-mysql",
-    value: "mysql://admin:dbpassword123@prod-db.corp:3306/users",
+    value: `mysql://admin:${sampleSuffix()}@prod-db.corp:3306/users`,
   },
   {
     label: "database-mongo",
-    value: "mongodb+srv://root:mongopass@cluster0.internal/analytics",
+    value: `mongodb+srv://root:${sampleSuffix()}@cluster0.internal/analytics`,
   },
   {
     label: "database-redis",
-    value: "redis://default:redissecret@cache.local:6379/0",
+    value: `redis://default:${sampleSuffix()}@cache.local:6379/0`,
   },
   {
     label: "git-remote-github",

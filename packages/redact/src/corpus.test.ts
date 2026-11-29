@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { benignFixtures } from "./corpus/benign";
-import { secretFixtures } from "./corpus/secrets";
+import { sampleSuffix, secretFixtures } from "./corpus/secrets";
 import { redactSecrets } from "./index";
 
 const homeDirectory = "/Users/developer";
@@ -33,7 +33,7 @@ test("each rule produces its dedicated redaction label", () => {
       expectedLabel: "stripe-key",
     },
     {
-      value: "AIzaSyD1234567890abcdefghijklmnopqrstuv",
+      value: "AIza" + sampleSuffix(35),
       expectedLabel: "google-api-key",
     },
     {
