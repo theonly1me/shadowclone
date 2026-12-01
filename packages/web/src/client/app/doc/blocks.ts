@@ -81,7 +81,7 @@ export function renderBlock(options: { readonly block: string; readonly index: n
     return decisionMarkup({ decision: parseDecision(code), index: options.index });
   if (code?.kind === "files") return filesMarkup(code);
   if (code?.kind === "mermaid")
-    return `<figure class="diagram-source"><figcaption class="muted small">Diagram</figcaption><pre><code>${escapeHtml(code.body.join("\n"))}</code></pre></figure>`;
+    return `<figure class="diagram-source" data-diagram="${escapeHtml(code.body.join("\n"))}"><pre><code>${escapeHtml(code.body.join("\n"))}</code></pre></figure>`;
   return renderPlainBlock(options.block);
 }
 

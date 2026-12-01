@@ -1,4 +1,5 @@
 import { projectApi } from "./projectApi";
+import { cloneApi } from "./cloneApi";
 import { z } from "zod";
 import { applyBuild, type BuildPlan, lastBuildRevision, previewBuild } from "@shadowclone/builds";
 import { buildView } from "./view";
@@ -44,6 +45,8 @@ export function createBrowserHandler(
     try {
       const project = await projectApi({ context, request, pathname: url.pathname });
       if (project) return project;
+      const clone = await cloneApi({ context, request, pathname: url.pathname });
+      if (clone) return clone;
       if (request.method === "GET" && url.pathname === "/api/learning-models") {
         return browserJson({ body: await learningModelCatalog(context.paths) });
       }

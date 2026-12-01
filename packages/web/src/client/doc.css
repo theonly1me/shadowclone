@@ -179,3 +179,10 @@
 .add-block {
   margin: 6px 20px 16px;
 }
+
+.diagram-source img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  margin: 0 auto;
+}

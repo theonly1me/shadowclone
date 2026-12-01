@@ -1,4 +1,4 @@
-export type ProjectView = "overview" | "plans" | "sessions" | "knowledge";
+export type ProjectView = "overview" | "plans" | "board" | "sessions" | "knowledge";
 export type Route =
   | { readonly kind: "home" }
   | { readonly kind: "project"; readonly id: string; readonly view: ProjectView }
@@ -10,7 +10,7 @@ export type Route =
     }
   | { readonly kind: "settings"; readonly section: string };
 
-const views: readonly ProjectView[] = ["overview", "plans", "sessions", "knowledge"];
+const views: readonly ProjectView[] = ["overview", "plans", "board", "sessions", "knowledge"];
 
 function isView(value: string | null): value is ProjectView {
   return views.some((view) => view === value);

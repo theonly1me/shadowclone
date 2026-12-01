@@ -3,13 +3,15 @@ import { z } from "zod";
 import { request } from "../api";
 import { showError, slot } from "../projectWidgets";
 import { mountDocument } from "./doc/editor";
-import { needsItems, needsMarkup } from "./home";
+import { needsMarkup, projectNeeds } from "./needs";
+import { renderBoard } from "./board";
 import { handoffsMarkup, knowledgeMarkup, overviewMarkup, plansMarkup } from "./projectViews";
 import { type ProjectView, projectLink } from "./route";
 
 const tabs: readonly { readonly view: ProjectView; readonly label: string }[] = [
   { view: "overview", label: "Overview" },
   { view: "plans", label: "Plans" },
+  { view: "board", label: "Board" },
   { view: "sessions", label: "Sessions" },
   { view: "knowledge", label: "Knowledge" },
 ];
@@ -65,9 +67,12 @@ export async function renderProject(options: {
     body.innerHTML = overviewMarkup({
       summary,
       snapshot,
-      needs: needsMarkup(needsItems({ summaries: [summary], decisions })),
+      needs: needsMarkup(
+        projectNeeds({ summary, openQuestions: decisions.get(summary.projectId) ?? 0 }),
+      ),
     });
   if (options.view === "plans") body.innerHTML = plansMarkup(summary);
+  if (options.view === "board") await renderBoard(options.id);
   if (options.view === "knowledge") {
     body.innerHTML = knowledgeMarkup(summary);
     mountDocument({

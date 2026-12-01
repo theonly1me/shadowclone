@@ -1,6 +1,9 @@
 import { contextFile, contextWrite } from "@shadowclone/projects/browser";
 import { request } from "../../api";
 import { escapeHtml } from "../html";
+import { drawDiagrams } from "./diagram";
+
+function noop(): void {}
 import { answerDecision, type Section } from "./blocks";
 import { splitBlocks } from "./markdown";
 import { editorBody, type EditorState, visible } from "./view";
@@ -54,6 +57,7 @@ export function mountDocument(options: DocumentOptions): void {
     const mode = (name: EditorState["mode"], label: string) =>
       `<button class="${state.mode === name ? "is-active" : ""}" data-mode="${name}">${label}</button>`;
     options.container.innerHTML = `<article class="doc"><div class="doc-bar"><p class="doc-path"><code>${escapeHtml(options.file)}</code></p><div class="segmented">${mode("formatted", "Formatted")}${mode("source", "Markdown")}</div></div>${editorBody({ state, section: options.section })}</article>`;
+    drawDiagrams(options.container).catch(noop);
     const field = options.container.querySelector("textarea.block-editor");
     if (field instanceof HTMLTextAreaElement) {
       field.focus();
