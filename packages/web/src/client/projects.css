@@ -1,8 +1,13 @@
 main {
   padding-bottom: 36px;
 }
-a,
 summary {
+  color: var(--accent);
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   color: var(--accent);
 }
 summary {
@@ -22,7 +27,7 @@ form button {
 }
 label {
   font-size: 0.85rem;
-  color: #c3c7d6;
+  color: var(--ink-2);
 }
 .roles,
 .inline,
@@ -44,21 +49,15 @@ label {
   align-items: start;
 }
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px;
   margin: 0 0 1rem;
 }
 .card h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+  margin-bottom: 12px;
 }
 .location,
-.meta,
-.empty {
+.meta {
   font-size: 0.82rem;
-  color: var(--muted);
+  color: var(--ink-2);
   overflow-wrap: anywhere;
 }
 .row,
@@ -71,7 +70,7 @@ label {
 }
 .thread[aria-current="true"] {
   border-left: 2px solid var(--accent);
-  background: #272333;
+  background: var(--raised);
 }
 .seat {
   border-top: 1px solid var(--line);
@@ -82,34 +81,32 @@ label {
   max-width: 100%;
 }
 .conversation {
-  background: linear-gradient(175deg, #242332, #13151e 42%);
+  background: var(--card);
 }
 #events {
   max-height: 55vh;
   overflow: auto;
   min-height: 180px;
 }
-article {
+#events article {
   margin: 1rem 0;
   padding: 0.35rem 0.7rem;
-  border-left: 2px solid #474351;
+  border-left: 2px solid var(--line-strong);
 }
-article.owner {
+#events article.owner {
   border-color: var(--accent);
 }
-article p,
-pre {
+#events article p,
+#workspace pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-pre {
+#workspace pre {
   max-height: 40vh;
   overflow: auto;
 }
-#new-project,
-#project-list {
+#new-project {
   max-width: 560px;
-  margin-top: 1.3rem;
 }
 #compose {
   border-top: 1px solid var(--line);
@@ -172,7 +169,7 @@ pre {
 .project-page dialog,
 dialog:modal {
   max-width: min(32rem, 90vw);
-  background: var(--panel, #20212b);
+  background: var(--raised);
   color: inherit;
   border: 1px solid currentColor;
   border-radius: 8px;

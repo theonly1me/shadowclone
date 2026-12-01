@@ -11,13 +11,9 @@ import { initializeStarfield } from "./starfield";
 import { initializeCustomGeneration, customStatus } from "./customGeneration";
 import { perform, actionButton } from "./actions";
 import { initializeEditorDialogs } from "./editorDialogs";
-import { initializeLearningModels } from "./models";
-import { initializeVoice } from "./voice";
 import { type BuildScope, buildScopeSchema } from "@shadowclone/environment/browser";
 
 initializeEditorDialogs();
-initializeLearningModels();
-initializeVoice();
 
 function render(): void {
   renderTree({
@@ -65,7 +61,6 @@ async function loadBuildState(scope: BuildScope): Promise<void> {
   };
 
   element("scope-note").textContent = scopeNotes[scope];
-  element("library-note").hidden = view.libraryEnabled;
 
   render();
 }

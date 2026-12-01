@@ -1,0 +1,167 @@
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/montserrat.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --paper: #090a10;
+  --card: rgba(16, 18, 27, 0.86);
+  --card-solid: #10121b;
+  --raised: #171923;
+  --ink: #e5e4ed;
+  --ink-2: #929bb3;
+  --ink-3: #5f6580;
+  --line: #23253a;
+  --line-strong: #303246;
+  --fill: rgba(182, 162, 238, 0.05);
+  --accent: #b6a2ee;
+  --accent-soft: rgba(182, 162, 238, 0.12);
+  --on-accent: #15101f;
+  --ok: #8dd0bd;
+  --block: #ef8f86;
+  --font: "Montserrat", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='%23f2eaff'%3E%3Ccircle cx='18' cy='32' r='.8' opacity='.55'/%3E%3Ccircle cx='96' cy='12' r='.5' opacity='.35'/%3E%3Ccircle cx='170' cy='64' r='1' opacity='.45'/%3E%3Ccircle cx='60' cy='120' r='.6' opacity='.3'/%3E%3Ccircle cx='210' cy='150' r='.7' opacity='.4'/%3E%3Ccircle cx='130' cy='210' r='.5' opacity='.35'/%3E%3Ccircle cx='238' cy='236' r='.9' opacity='.3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.small {
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 32px;
+  background: rgba(9, 10, 16, 0.82);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bar .brand img {
+  width: 24px;
+  height: 24px;
+}
+
+.bar nav {
+  display: flex;
+  gap: 6px;
+}
+
+.bar nav a,
+.tabs a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.bar nav a[aria-current="page"],
+.tabs a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--raised);
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}

@@ -1,0 +1,108 @@
+.conflict {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+
+.versions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.versions > div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.stage-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.stages {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stages li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-3);
+}
+
+.stages li + li::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  margin: 0 10px;
+  background: var(--line-strong);
+}
+
+.stages .dot,
+.waiting-line .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+
+.stages .is-done {
+  color: var(--ink-2);
+}
+
+.stages .is-done .dot {
+  background: var(--ink-2);
+}
+
+.stages .is-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stages .is-current .dot,
+.waiting-line .dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.waiting-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  gap: 10px;
+  margin-left: -20px;
+  list-style: none;
+}
+
+.check {
+  width: 16px;
+  height: 16px;
+  margin-top: 5px;
+  flex-shrink: 0;
+  font-size: 11px;
+  line-height: 14px;
+  text-align: center;
+  color: var(--on-accent);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+
+.task.is-done .check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
