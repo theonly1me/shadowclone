@@ -20,7 +20,8 @@ export {
   readContext,
   readOriginRemote,
   recordHandoff,
-  saveContextFile,
+  saveContextEdit,
+  summarizeContext,
   type ProjectContextView,
 } from "./context";
 export { projectSessionNotice } from "./context/session";

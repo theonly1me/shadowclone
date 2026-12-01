@@ -1,6 +1,6 @@
 import type { z } from "zod";
 import type { contextActions } from "./browser";
-import { changeRemote, openContext, readContext, readOriginRemote, saveContextFile } from "./context";
+import { changeRemote, openContext, readContext, readOriginRemote, saveContextEdit, summarizeContext } from "./context";
 import { withCatalog, type Store } from "./database";
 
 type ContextAction = z.infer<(typeof contextActions)[number]>;
@@ -27,6 +27,8 @@ export function contextOwnerAction(options: Store & { readonly projectId: string
     case "readFile":
       return { file: action.file, text: readContext({ ...options, file: action.file }) };
     case "writeFile":
-      return { file: action.file, commit: saveContextFile({ ...options, file: action.file, text: action.text, author: "The owner" }) };
+      return saveContextEdit({ ...options, file: action.file, text: action.text, base: action.base });
+    case "overview":
+      return summarizeContext(options);
   }
 }

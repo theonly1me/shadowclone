@@ -7,6 +7,8 @@ import { contextPointer } from "./pointer";
 import { readOriginRemote } from "./remote";
 import { linkedRemotes, linkRemote, projectForRemote, unlinkRemote } from "./remotes";
 import { commitContext, contextDirectory, ensureContext } from "./store";
+import { projectState, summarizeHandoff, summarizePlan } from "./summary";
+import type { ContextSummary } from "../contextViews";
 
 export { normalizeRemote, readOriginRemote } from "./remote";
 export { contextPointer } from "./pointer";
@@ -67,14 +69,6 @@ export function checkoutPointer(options: Store & { readonly cwd: string }): stri
   return view ? contextPointer({ name: view.name, directory: view.directory }) : null;
 }
 
-export function saveContextFile(
-  options: Store & { readonly projectId: string; readonly file: string; readonly text: string; readonly author: string },
-): string | null {
-  const view = openContext(options);
-  writeContextFile({ directory: view.directory, file: options.file, text: options.text });
-  return commitContext({ directory: view.directory, message: `${options.author} edited ${options.file}` });
-}
-
 export function readContext(options: Store & { readonly projectId: string; readonly file: string }): string {
   return readContextFile({ directory: openContext(options).directory, file: options.file });
 }
@@ -82,4 +76,34 @@ export function readContext(options: Store & { readonly projectId: string; reado
 export function recordHandoff(options: Store & { readonly cwd: string; readonly session: string }): string | null {
   const view = checkoutProject(options);
   return view ? commitContext({ directory: view.directory, message: `Handoff from ${options.session}` }) : null;
+}
+
+export function summarizeContext(options: Store & { readonly projectId: string }): ContextSummary {
+  const view = openContext(options);
+  const project = withWorkspace({ ...options, id: options.projectId, run: (work) => readProject(work) });
+  const markdown = (folder: string) => view.files.filter((file) => file.startsWith(`${folder}/`) && file.endsWith(".md"));
+  const handoffs = markdown("sessions").map((file) => summarizeHandoff({ directory: view.directory, file }));
+  return {
+    projectId: view.projectId,
+    name: view.name,
+    goal: project.goal,
+    directory: view.directory,
+    state: view.files.includes("project.md") ? projectState(readContextFile({ directory: view.directory, file: "project.md" })) : null,
+    remotes: [...view.remotes],
+    plans: markdown("plans").map((file) => summarizePlan({ directory: view.directory, file })),
+    handoffs: handoffs.sort((left, right) => right.modified.localeCompare(left.modified)).slice(0, 8),
+    files: [...view.files],
+  };
+}
+
+export function saveContextEdit(
+  options: Store & { readonly projectId: string; readonly file: string; readonly text: string; readonly base?: string },
+) {
+  const view = openContext(options);
+  if (options.base !== undefined && view.files.includes(options.file)) {
+    const current = readContextFile({ directory: view.directory, file: options.file });
+    if (current !== options.base) return { file: options.file, conflict: true as const, current };
+  }
+  writeContextFile({ directory: view.directory, file: options.file, text: options.text });
+  return { file: options.file, commit: commitContext({ directory: view.directory, message: `The owner edited ${options.file}` }) };
 }

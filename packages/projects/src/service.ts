@@ -134,6 +134,7 @@ export async function ownerProject(
     case "unlink":
     case "readFile":
     case "writeFile":
+    case "overview":
       return contextOwnerAction({ ...options, projectId: options.id, action });
     default:
       return withWorkspace({
