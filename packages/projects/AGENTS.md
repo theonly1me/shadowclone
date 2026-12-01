@@ -1,6 +1,6 @@
 # @shadowclone/projects
 
-Owns local projects, participant bindings, task threads, decisions, the document library, the Markdown context store of each project, and the links from repository remotes to projects.
+Owns local projects, participant bindings, task threads, decisions and the document library. It also owns the Markdown context store of each project, and the links from repository remotes to projects.
 
 <!-- package-facts:start -->
 

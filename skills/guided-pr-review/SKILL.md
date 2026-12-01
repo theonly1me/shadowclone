@@ -47,6 +47,7 @@ Write in the user's voice. Before you write, read `~/.agents/voice.md`. If it do
 16. Write the input outside the public checkout, then run `node scripts/build.mjs <input.json> <review.html>`.
 17. Run `node scripts/check.mjs <review.html>` and inspect the real document before delivering it.
 18. Verify the overview, the reading order, complete file view, selection comments, and a same-file save and reopen cycle.
+19. If the host can publish an HTML artifact, such as Claude with its Artifact tool, publish the guide as a private artifact. Give the link and the local path. Notes save only to the local file.
 
 The script paths are relative to this skill. Node and Bun can run them.
 Place supporting files after the main behavior. Keep every file expanded, including the complete file view.
@@ -83,10 +84,11 @@ The guide supplies no staging engine. Generating or opening the document does no
 - Do not invent findings, source ownership, ancestry, executed results, or review coverage.
 - Never describe browser recovery storage as a saved HTML file.
 - Do not replace an existing annotated report when rebuilding. Generate a separate review artifact for a new revision.
+- Publish an artifact only as private. Never share it.
 
 ## Completion
 
-- The HTML path, pinned PR revisions, complete file count, and material coverage limits.
+- The HTML path, the private artifact link when the host published one, pinned PR revisions, complete file count, and material coverage limits.
 - Local reviewer findings, each focused check, and the actual result.
 - The save and reopen result, including any unsupported browser or denied permission.
 - The instruction to attach the saved HTML and explicitly request staging through the user's own workflow.

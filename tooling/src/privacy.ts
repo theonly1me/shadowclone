@@ -42,6 +42,8 @@ const allowedUrlPrefixes = [
   "json-schema.org/",
   "example.com/",
   "github.com/theonly1me/shadowclone",
+  "openfontlicense.org",
+  "github.com/JulietaUla/Montserrat",
 ];
 const allowedEmailDomains = ["example.com", "example.org", "example.net"];
 const emailPattern = /\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g;

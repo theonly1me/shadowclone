@@ -7,6 +7,7 @@ import {
   sourceExcerptMarkup,
 } from "../assets/presentation.mjs";
 import { escapeHtml, jsonForHtml, markdown, fileCard, behaviorMarkup } from "./format.mjs";
+import { themeStyle } from "../assets/theme.mjs";
 import { overviewMarkup, overviewRouteMarkup } from "./overview.mjs";
 
 function sourceLinks(options) {
@@ -188,7 +189,7 @@ export async function renderReview(review) {
     .join("\n");
   return (await asset("review.html"))
     .replace("{{TITLE}}", () => escapeHtml(review.title))
-    .replace("{{STYLE}}", () => reviewStyle)
+    .replace("{{STYLE}}", () => reviewStyle + themeStyle)
     .replace("{{BODY}}", () => body)
     .replace("{{DATA}}", () => jsonForHtml(review))
     .replace(
