@@ -72,6 +72,18 @@ The `plan-with-review-page` skill writes the plan file first. Then it shows the 
 
 Both views come from the plan file. When the plan changes, the agent publishes or writes the view again. The plan file stays the record that other agents read, and the owner's answers on the local page go back into it.
 
+### Skill pages
+
+`plan-with-review-page` and `guided-pr-review` both show their page in the same way. If the agent can publish an artifact, the skill publishes a private artifact and gives the owner the link. If it cannot, the skill writes one self-contained HTML page outside the checkout and gives the owner the absolute path. Both views come from the same data, so a guided review looks the same in each place.
+
+Both pages use the visual style of the local pages:
+
+- The colors of the current local pages: background `#090a10`, panels `#10121b` and `#171923`, lines `#303246`, muted text `#929bb3`, and the accent `#b6a2ee`.
+- Montserrat for headings and text. Each page embeds the font, which has the SIL Open Font License, so the page loads nothing from the network.
+- Flat panels with thin lines, a faint starfield, and no gradients.
+- Four button kinds: primary, regular, outline, and text only.
+- A copy button for each command and each prompt.
+
 ### Live work
 
 The live layer keeps the 051 sessions, threads, invitations, and decisions. A live session in a linked checkout can join its project. The owner can send a session a task or a message, and one session can ask another. A lead role is optional. The 051 document library becomes the `files/` folder of the context store.
@@ -92,7 +104,7 @@ A project page has four views. **Overview** shows where the project is, what nee
 2. Add handoffs, `resume`, and the plan file format.
 3. Connect the 051 live layer to the context store.
 4. Rebuild the local pages around projects, and add the plan editor.
-5. Change `plan-with-review-page` to write plan files and to show each plan as an artifact or as a local page. Give `guided-pr-review` the same visual style.
+5. Change `plan-with-review-page` to write plan files. Give it and `guided-pr-review` the artifact or local page delivery and the new visual style.
 
 ## Consequences
 
@@ -111,6 +123,6 @@ Use synthetic repositories and synthetic sessions:
 2. Run `shadowclone resume` and check the pointer text.
 3. Change a plan from an agent while the page has it open. Check that the page shows both versions.
 4. Answer a `decision` block on the page, and check the Markdown that the page saved.
-5. Run `plan-with-review-page` in an agent with an Artifact tool and in one without it. Check for a private artifact link in the first and a local page path in the second, both made from the same plan file.
+5. Run `plan-with-review-page` and `guided-pr-review` in an agent with an Artifact tool and in one without it. Check for a private artifact link in the first and a local page path in the second. Check that each page loads nothing from the network.
 6. Work in a repository that no project links, and check for one suggestion in the queue.
 7. Run the 051 thread and invitation tests unchanged.
