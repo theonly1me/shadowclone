@@ -4,7 +4,7 @@ import { request } from "../api";
 import { showError, slot } from "../projectWidgets";
 import { mountDocument } from "./doc/editor";
 import { needsItems, needsMarkup } from "./home";
-import { knowledgeMarkup, overviewMarkup, plansMarkup } from "./projectViews";
+import { handoffsMarkup, knowledgeMarkup, overviewMarkup, plansMarkup } from "./projectViews";
 import { type ProjectView, projectLink } from "./route";
 
 const tabs: readonly { readonly view: ProjectView; readonly label: string }[] = [
@@ -85,7 +85,7 @@ export async function renderProject(options: {
     bindRemotes(options.id);
   }
   if (options.view === "sessions") {
-    body.innerHTML = "";
+    body.innerHTML = `<section><h2>Handoffs</h2>${handoffsMarkup({ summary, limit: 8 })}</section><h2>Live sessions</h2>`;
     slot("workspace").hidden = false;
     options.startLive(options.id);
   }

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { randomBytes } from "node:crypto";
-import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { z } from "zod";
@@ -103,6 +103,36 @@ test("removal keeps a context that has uncommitted edits", async () => {
     await expect(f.owner({ operation: "remove", confirm: f.project.id })).rejects.toThrow("uncommitted edits");
     Bun.spawnSync(["git", "-C", view.directory, "clean", "-fdq"]);
     expect(await f.owner({ operation: "remove", confirm: f.project.id })).toEqual({ removed: f.project.id });
+  } finally {
+    f.remove();
+  }
+});
+
+test("a link inside the context cannot reach a file outside it", async () => {
+  const f = projectFixture();
+  try {
+    const view = contextView.parse(await f.owner({ operation: "context" }));
+    const outsideFile = path.join(f.root, "outside.md");
+    writeFileSync(outsideFile, "Outside text\n");
+    symlinkSync(outsideFile, path.join(view.directory, "files/link.md"));
+    await expect(f.owner({ operation: "readFile", file: "files/link.md" })).rejects.toThrow("inside the project context");
+    await expect(f.owner({ operation: "writeFile", file: "files/link.md", text: "x" })).rejects.toThrow("inside the project context");
+  } finally {
+    f.remove();
+  }
+});
+
+test("a handoff commit redacts secrets in every text file, not only Markdown", async () => {
+  const f = projectFixture();
+  try {
+    gitRepository({ directory: f.root, origin: "git@github.com:example/shop.git" });
+    await f.owner({ operation: "link", remote: "github.com/example/shop" });
+    const view = contextView.parse(await f.owner({ operation: "context" }));
+    const secret = "sk-" + randomBytes(24).toString("hex");
+    writeFileSync(path.join(view.directory, "files/notes.txt"), `Key ${secret}\n`);
+    recordHandoff({ ...f.context, cwd: f.root, session: "Codex" });
+    const committed = Bun.spawnSync(["git", "-C", view.directory, "show", "HEAD:files/notes.txt"]).stdout.toString();
+    expect(committed).not.toContain(secret);
   } finally {
     f.remove();
   }

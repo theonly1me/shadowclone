@@ -51,7 +51,7 @@ export function projectContextCommand(args: readonly string[]): boolean {
     console.log(JSON.stringify(openContext(store), null, 2));
     return true;
   }
-  const remote = value ?? (operation === "link" ? readOriginRemote(process.cwd()) : null);
+  const remote = value ?? readOriginRemote(process.cwd());
   if (!remote) throw new Error(`Give the remote to ${operation}, or run this inside a checkout that has an origin remote.`);
   const remotes = changeRemote({ ...store, remote, linked: operation === "link" });
   console.log(remotes.length ? `${project.name} links: ${remotes.join(", ")}` : `${project.name} links no repositories.`);

@@ -23,6 +23,7 @@ export const contextSummary = z.object({
   name: z.string(),
   goal: z.string(),
   directory: z.string(),
+  pointer: z.string(),
   state: z.string().nullable(),
   remotes: z.array(z.string()),
   plans: z.array(planSummary),

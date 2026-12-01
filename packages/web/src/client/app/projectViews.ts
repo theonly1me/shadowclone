@@ -9,12 +9,18 @@ function stageLabel(stage: string): string {
 }
 
 export function pointerMarkup(summary: ContextSummary): string {
-  const note = [
-    `This repository is part of the shadowclone project "${summary.name}".`,
-    `Its shared context is in ${summary.directory}.`,
-    "Read project.md first, then only the files that your task needs.",
-  ].join("\n");
+  const note = summary.pointer;
   return `<section class="card pointer"><h2>How agents find this project</h2><p class="muted">An agent that starts in a linked repository gets this note. It reads the files it needs. Nothing goes into its prompt.</p><pre class="pointer-note">${escapeHtml(note)}</pre><p class="muted small">For an agent without the shadowclone plugin, paste this line:</p>${promptLine(`shadowclone resume ${summary.name}`)}</section>`;
+}
+
+export function handoffsMarkup(options: {
+  readonly summary: ContextSummary;
+  readonly limit: number;
+}): string {
+  const handoffs = options.summary.handoffs.slice(0, options.limit);
+  if (!handoffs.length)
+    return `<p class="muted">No handoffs yet. Each agent writes one in <code>sessions/</code> when it stops.</p>`;
+  return `<ul class="rows">${handoffs.map((entry) => `<li><strong>${escapeHtml(entry.title)} <span class="muted small">${escapeHtml(new Date(entry.modified).toLocaleDateString())}</span></strong><span>${escapeHtml(entry.excerpt)}</span></li>`).join("")}</ul>`;
 }
 
 export function overviewMarkup(options: {
@@ -27,11 +33,7 @@ export function overviewMarkup(options: {
   const liveRows = live.length
     ? `<ul class="rows">${live.map((seat) => `<li><a href="${projectLink({ id: summary.projectId, view: "sessions" })}"><span class="live-dot"></span><strong>${seat.engine === "claude" ? "Claude Code" : seat.engine === "codex" ? "Codex" : "IDE agent"}</strong></a><span class="muted">The ${seat.role}. ${escapeHtml(seat.state)}.</span></li>`).join("")}</ul>`
     : `<p class="muted">No live sessions. Open any agent in a linked repository to continue.</p>`;
-  const handoffs = summary.handoffs.slice(0, 3);
-  const handoffRows = handoffs.length
-    ? `<ul class="rows">${handoffs.map((entry) => `<li><strong>${escapeHtml(entry.title)} <span class="muted small">${escapeHtml(entry.modified.slice(0, 10))}</span></strong><span>${escapeHtml(entry.excerpt)}</span></li>`).join("")}</ul>`
-    : `<p class="muted">No handoffs yet. Each agent writes one in <code>sessions/</code> when it stops.</p>`;
-  return `<div class="project-grid"><div class="main-column">${options.needs ? `<section><h2>Needs you</h2><ul class="needs">${options.needs}</ul></section>` : ""}<section><h2>Live now</h2>${liveRows}</section><section><h2>Latest handoffs</h2>${handoffRows}</section></div><aside class="side-column">${pointerMarkup(summary)}</aside></div>`;
+  return `<div class="project-grid"><div class="main-column">${options.needs ? `<section><h2>Needs you</h2><ul class="needs">${options.needs}</ul></section>` : ""}<section><h2>Live now</h2>${liveRows}</section><section><h2>Latest handoffs</h2>${handoffsMarkup({ summary, limit: 3 })}</section></div><aside class="side-column">${pointerMarkup(summary)}</aside></div>`;
 }
 
 export function plansMarkup(summary: ContextSummary): string {

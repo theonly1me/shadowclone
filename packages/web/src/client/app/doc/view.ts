@@ -25,7 +25,7 @@ export function visible(options: {
 }
 
 function blockEditor(options: { readonly index: number; readonly block: string }): string {
-  return `<div class="doc-block is-editing"><textarea class="block-editor" data-block="${options.index}" spellcheck="true">${escapeHtml(options.block)}</textarea><p class="editor-hint">Markdown. Click outside or press Esc to save.</p></div>`;
+  return `<div class="doc-block is-editing"><textarea class="block-editor" data-block="${options.index}" spellcheck="true">${escapeHtml(options.block)}</textarea><p class="editor-hint">Markdown. Click outside to save, or press Esc to cancel.</p></div>`;
 }
 
 export function editorBody(options: {

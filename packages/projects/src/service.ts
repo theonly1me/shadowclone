@@ -60,8 +60,8 @@ export async function indexProjects(options: ProjectContext & { root: string }) 
 }
 export function createLocalProject(options: ProjectContext & { input: CreateInput }) {
   const created = createProject(options);
-  startContext({ ...options, projectId: created.project.id, root: created.project.root });
-  return created;
+  const linkNote = startContext({ ...options, projectId: created.project.id, root: created.project.root });
+  return linkNote ? { ...created, linkNote } : created;
 }
 export async function ownerProject(
   options: ProjectContext & { id: string; input: unknown },

@@ -88,6 +88,7 @@ export function summarizeContext(options: Store & { readonly projectId: string }
     name: view.name,
     goal: project.goal,
     directory: view.directory,
+    pointer: contextPointer({ name: view.name, directory: view.directory }),
     state: view.files.includes("project.md") ? projectState(readContextFile({ directory: view.directory, file: "project.md" })) : null,
     remotes: [...view.remotes],
     plans: markdown("plans").map((file) => summarizePlan({ directory: view.directory, file })),

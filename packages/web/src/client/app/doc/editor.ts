@@ -137,11 +137,14 @@ export function mountDocument(options: DocumentOptions): void {
 
   options.container.addEventListener("keydown", (event) => {
     if (
-      event.key === "Escape" &&
-      event.target instanceof HTMLTextAreaElement &&
-      event.target.classList.contains("block-editor")
+      event.key !== "Escape" ||
+      !(event.target instanceof HTMLTextAreaElement) ||
+      !event.target.classList.contains("block-editor")
     )
-      event.target.blur();
+      return;
+    state.editing = null;
+    state.inserting = false;
+    render();
   });
 
   function showFailure(error: unknown): void {

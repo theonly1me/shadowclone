@@ -5,15 +5,20 @@ import { withCatalog, type Store } from "./database";
 
 type ContextAction = z.infer<(typeof contextActions)[number]>;
 
-export function startContext(options: Store & { readonly projectId: string; readonly root: string }): void {
+export function startContext(options: Store & { readonly projectId: string; readonly root: string }): string | null {
   openContext(options);
   const remote = readOriginRemote(options.root);
-  if (!remote) return;
+  if (!remote) return "This directory has no origin remote. Run shadowclone project link in a checkout to link one.";
   const taken = withCatalog({
     ...options,
-    run: (db) => db.query("SELECT 1 FROM remotes WHERE remote=?").get(remote),
+    run: (db) =>
+      db
+        .query<{ name: string }, [string]>("SELECT projects.name FROM remotes JOIN projects ON projects.id=remotes.projectId WHERE remote=?")
+        .get(remote),
   });
-  if (!taken) changeRemote({ ...options, remote, linked: true });
+  if (taken) return `${remote} stays linked to the project "${taken.name}". Unlink it there to link it here.`;
+  changeRemote({ ...options, remote, linked: true });
+  return null;
 }
 
 export function contextOwnerAction(options: Store & { readonly projectId: string; readonly action: ContextAction }) {

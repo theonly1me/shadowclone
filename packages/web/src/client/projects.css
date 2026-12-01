@@ -54,6 +54,9 @@ label {
 .card h2 {
   margin-bottom: 12px;
 }
+#directory {
+  margin-bottom: 12px;
+}
 .location,
 .meta {
   font-size: 0.82rem;
