@@ -1,6 +1,7 @@
 #!/usr/bin/env bun
 import product from "@shadowclone/core/product.json";
 import { projectCommand, projectsUsage } from "./projects";
+import { resumeCommand } from "./projectContext";
 import { doctor } from "./doctor";
 import { forgetAll } from "./forget";
 import { handleSetupCommand } from "./setup";
@@ -152,6 +153,11 @@ async function main(arguments_: readonly string[]): Promise<void> {
 
   if (command === "project") {
     await projectCommand(rest);
+    return;
+  }
+
+  if (command === "resume") {
+    resumeCommand(rest);
     return;
   }
 

@@ -7,6 +7,7 @@ import {
   type ProjectContext,
 } from "@shadowclone/projects";
 import { isRecord } from "./protocol";
+import { projectContextTool, runProjectContext } from "./projectContext";
 
 export const projectTools = [
   {
@@ -21,6 +22,7 @@ export const projectTools = [
       "Read the project goal and threads. The lead assigns steps within that goal. Ask the owner for scope changes. Claim and report in the assignment thread. Reply using its threadId and replyTo. Use the same requestId when retrying a write.",
     inputSchema: z.toJSONSchema(participantWork, { io: "input" }),
   },
+  projectContextTool,
 ];
 export function isProjectCall(params: unknown): boolean {
   return isRecord(params) && projectTools.some((tool) => tool.name === params.name);
@@ -30,10 +32,13 @@ export async function runProjectTool(options: { params: unknown; context: Projec
   if (!isRecord(params)) throw new Error("Invalid project tool call.");
   try {
     const input = params.arguments;
-    const result = await (params.name === "shadowclone_project" ? projectSession : projectWork)({
-      ...options.context,
-      input,
-    });
+    const result =
+      params.name === projectContextTool.name
+        ? runProjectContext({ context: options.context, input, cwd: process.cwd() })
+        : await (params.name === "shadowclone_project" ? projectSession : projectWork)({
+            ...options.context,
+            input,
+          });
     return { content: [{ type: "text", text: JSON.stringify(result) }], isError: false };
   } catch (error) {
     return {

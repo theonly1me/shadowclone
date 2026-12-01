@@ -8,11 +8,13 @@ import { projectEngine, projectRole } from "@shadowclone/projects/browser";
 import { z } from "zod";
 import { runWebWizard } from "./webWizard";
 import { projectTerminal } from "./projectTerminal";
+import { contextUsage, projectContextCommand } from "./projectContext";
 
 export const projectsUsage =
-  "Projects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] | invite <id> <lead|worker> | status <id> --json | action <id> <json>";
+  `${contextUsage}\nProjects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] | invite <id> <lead|worker> | status <id> --json | action <id> <json>`;
 export async function projectCommand(args: readonly string[]) {
   const [operation = "open", id, value, ...argsLeft] = args;
+  if (projectContextCommand(args)) return;
   const context = localProjects();
   switch (operation) {
     case "open": {

@@ -23,3 +23,4 @@ export {
   saveContextFile,
   type ProjectContextView,
 } from "./context";
+export { projectSessionNotice } from "./context/session";
