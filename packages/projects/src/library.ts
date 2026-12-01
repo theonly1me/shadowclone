@@ -1,6 +1,8 @@
 import { projectText } from "./content";
 import { randomUUID } from "node:crypto";
 import {
+  existsSync,
+  renameSync,
   fstatSync,
   closeSync,
   constants,
@@ -23,11 +25,21 @@ function revision(options: { work: Workspace; id: string; revision?: number }): 
     )
     .get(options.id, options.revision ?? null, options.revision ?? null);
 }
+function moveLegacyLibrary(work: Workspace): void {
+  const legacy = path.join(work.folder, "library");
+  const target = path.join(work.folder, "context", "files", "library");
+  if (!existsSync(legacy) || existsSync(target)) return;
+  privateDirectory(path.join(work.folder, "context"));
+  privateDirectory(path.join(work.folder, "context", "files"));
+  renameSync(legacy, target);
+  work.db.query("UPDATE work.documents SET file='context/files/' || file WHERE file LIKE 'library/%'").run();
+}
 function documentPath(options: { work: Workspace; document: Document }): string {
   const { work } = options;
   const document = documentView.parse(options.document);
+  moveLegacyLibrary(work);
   let directory = work.folder;
-  for (const part of ["library", document.kind, projectIdSchema.parse(document.id)]) {
+  for (const part of ["context", "files", "library", document.kind, projectIdSchema.parse(document.id)]) {
     directory = path.join(directory, part);
     privateDirectory(directory);
   }

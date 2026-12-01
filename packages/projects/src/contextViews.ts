@@ -37,6 +37,16 @@ export const contextWrite = z.union([
   z.object({ file: z.string(), conflict: z.literal(true), current: z.string() }),
 ]);
 
+export const boardItem = z.object({
+  plan: z.string(),
+  planTitle: z.string(),
+  step: z.string(),
+  done: z.boolean(),
+  claim: z.object({ session: z.string(), claimed: z.string() }).nullable(),
+});
+export const claimResult = z.object({ claimed: z.boolean(), plan: z.string(), step: z.string(), by: z.string() });
+
+export type BoardItem = z.infer<typeof boardItem>;
 export type PlanSummary = z.infer<typeof planSummary>;
 export type HandoffSummary = z.infer<typeof handoffSummary>;
 export type ContextSummary = z.infer<typeof contextSummary>;

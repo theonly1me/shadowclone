@@ -25,3 +25,5 @@ export {
   type ProjectContextView,
 } from "./context";
 export { projectSessionNotice } from "./context/session";
+export { claimStep, projectBoard, releaseStep } from "./context/board";
+export { dismissSighting, openSightings, recordSighting } from "./context/sightings";

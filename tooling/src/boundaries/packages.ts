@@ -56,7 +56,7 @@ export const packageLayout: PackageLayout = {
     live: ["core", "redact"],
     briefs: ["core", "redact", "agents", "live"],
     projects: ["core", "redact", "live"],
-    web: ["projects", "core", "redact", "agents", "skills", "environment", "builds", "learning"],
+    web: ["projects", "core", "redact", "agents", "skills", "environment", "builds", "learning", "clones"],
     mcp: [
       "projects",
       "core",

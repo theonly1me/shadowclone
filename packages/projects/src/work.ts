@@ -6,6 +6,8 @@ import type { Action, Event } from "./browser";
 import { publishDocument, readDocument } from "./library";
 import { digest } from "./digest";
 import { readProject, snapshot } from "./catalog";
+import path from "node:path";
+import { commitContext, ensureContext } from "./context/store";
 
 type WorkAction = Exclude<
   Action,
@@ -201,7 +203,10 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
       return { documentId: document.id, revision: document.revision };
     }
     case "publish": {
+      const directory = path.join(work.folder, "context");
+      ensureContext({ directory, project: readProject(work) });
       const document = publishDocument({ work, action });
+      commitContext({ directory, message: `Published ${document.title}, revision ${document.revision}` });
       event({
         work,
         threadId: projectId,

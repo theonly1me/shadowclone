@@ -60,6 +60,7 @@ export const projectSnapshot = z.object({
   acceptedPlan: documentView.nullable(),
 });
 export const projectIndex = z.object({
+  suggestions: z.array(z.string()).default([]),
   projects: projectView.array(),
   pairs: z.array(z.object({ id: z.string(), sessions: z.tuple([z.string(), z.string()]) })),
   root: z.string(),

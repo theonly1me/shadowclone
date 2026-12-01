@@ -49,3 +49,4 @@ Start a new decision with the [template](template.md), or extend the relevant re
 | [050: Verified merge](050-verified-merge.md)                                   | Delegated work verifies on a running environment, resolves every thread, and merges only behind a gate                  |
 | [051: Local Projects](051-local-projects.md) | Local agent sessions share task threads, decisions and documents |
 | [052: Shared projects](052-shared-projects.md) | A lasting context store for any agent, linked repositories, editable plans, and the 051 live layer |
+| [053: Project board](053-project-board.md) | A board of plan steps with claims, unlinked repository suggestions, clone items, and the hub board |

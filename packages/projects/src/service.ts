@@ -11,6 +11,7 @@ import { disconnect, inviteIde } from "./membership";
 import { runWork } from "./work";
 import { projectText } from "./content";
 import { removeProject } from "./remove";
+import { openSightings } from "./context/sightings";
 import { contextOwnerAction, startContext } from "./contextActions";
 
 export function projectStore(paths: ProjectPaths = projectPaths): Store {
@@ -40,6 +41,7 @@ export async function indexProjects(options: ProjectContext & { root: string }) 
   const sessions = await options.live.list();
   return {
     projects: listProjects(options),
+    suggestions: openSightings(options),
     pairs: await options.live.pairs(),
     root: options.root,
     enabled: await options.live.enabled(),
@@ -135,6 +137,9 @@ export async function ownerProject(
     case "readFile":
     case "writeFile":
     case "overview":
+    case "board":
+    case "claimStep":
+    case "releaseStep":
       return contextOwnerAction({ ...options, projectId: options.id, action });
     default:
       return withWorkspace({

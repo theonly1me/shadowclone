@@ -84,6 +84,9 @@ export const contextActions = [
     base: z.string().max(256_000).optional(),
   }),
   z.strictObject({ operation: z.literal("overview") }),
+  z.strictObject({ operation: z.literal("board") }),
+  z.strictObject({ operation: z.literal("claimStep"), plan: z.string().max(240), step: z.string().min(1).max(400) }),
+  z.strictObject({ operation: z.literal("releaseStep"), plan: z.string().max(240), step: z.string().min(1).max(400) }),
 ] as const;
 export const ownerAction = z.discriminatedUnion("operation", [
   ...operations,

@@ -52,7 +52,7 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
     const version = db
       .query<{ user_version: number }, []>("PRAGMA user_version")
       .get()?.user_version;
-    if (version !== 0 && version !== 1 && version !== 2)
+    if (version !== 0 && version !== 1 && version !== 2 && version !== 3)
       throw new Error("Unsupported Projects catalog version.");
     if (
       version === 0 &&
@@ -72,6 +72,13 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
         db.exec(`
       CREATE TABLE IF NOT EXISTS remotes(remote TEXT PRIMARY KEY, projectId TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE);
       PRAGMA user_version=2;
+    `),
+      ).immediate();
+    if (version !== 3)
+      db.transaction(() =>
+        db.exec(`
+      CREATE TABLE IF NOT EXISTS sightings(remote TEXT PRIMARY KEY, seen TEXT NOT NULL, dismissed INTEGER NOT NULL DEFAULT 0);
+      PRAGMA user_version=3;
     `),
       ).immediate();
     const changes = () => db.query<{ n: number }, []>("SELECT total_changes() AS n").get()?.n;
@@ -120,7 +127,15 @@ export function withWorkspace<T>(
         ).immediate();
       }
       const version = db.query<{ user_version: number }, []>("PRAGMA work.user_version").get();
-      if (version?.user_version !== 1) throw new Error("Unsupported project database version.");
+      if (version?.user_version === 1)
+        db.transaction(() =>
+          db.exec(`
+        CREATE TABLE IF NOT EXISTS work.claims(planFile TEXT NOT NULL, step TEXT NOT NULL, session TEXT NOT NULL, claimed TEXT NOT NULL, PRIMARY KEY(planFile,step));
+        PRAGMA work.user_version=2;
+      `),
+        ).immediate();
+      const current = db.query<{ user_version: number }, []>("PRAGMA work.user_version").get();
+      if (current?.user_version !== 2) throw new Error("Unsupported project database version.");
       return options.run({ db, projectId, folder });
     },
   });

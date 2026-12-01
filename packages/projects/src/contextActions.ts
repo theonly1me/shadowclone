@@ -2,6 +2,7 @@ import type { z } from "zod";
 import type { contextActions } from "./browser";
 import { changeRemote, openContext, readContext, readOriginRemote, saveContextEdit, summarizeContext } from "./context";
 import { withCatalog, type Store } from "./database";
+import { claimStep, projectBoard, releaseStep } from "./context/board";
 
 type ContextAction = z.infer<(typeof contextActions)[number]>;
 
@@ -35,5 +36,11 @@ export function contextOwnerAction(options: Store & { readonly projectId: string
       return saveContextEdit({ ...options, file: action.file, text: action.text, base: action.base });
     case "overview":
       return summarizeContext(options);
+    case "board":
+      return projectBoard(options);
+    case "claimStep":
+      return claimStep({ ...options, plan: action.plan, step: action.step, session: "The owner" });
+    case "releaseStep":
+      return releaseStep({ ...options, plan: action.plan, step: action.step });
   }
 }

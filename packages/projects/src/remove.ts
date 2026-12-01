@@ -1,4 +1,4 @@
-import { readdirSync, renameSync, unlinkSync, rmdirSync, lstatSync, rmSync } from "node:fs";
+import { existsSync, readdirSync, renameSync, unlinkSync, rmdirSync, lstatSync, rmSync } from "node:fs";
 import { changedFiles } from "./context/git";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
@@ -28,6 +28,7 @@ function requireSavedContext(folder: string): void {
   const stat = lstatSync(directory, { throwIfNoEntry: false });
   if (!stat) return;
   if (!stat.isDirectory()) throw new Error("Move the extra project files to a safe location before removal.");
+  if (!existsSync(path.join(directory, ".git"))) return;
   if (changedFiles(directory).length)
     throw new Error("Save or discard the uncommitted edits in the project context before removal.");
 }
@@ -74,7 +75,7 @@ export function removeProject(options: Store & { id: string; confirm: string }) 
   ownedFiles({ folder: trash, relative: "", files: known });
   rmSync(path.join(trash, "context"), { recursive: true, force: true });
   const directories = new Set<string>();
-  for (const file of known) {
+  for (const file of [...known].filter((entry) => !entry.startsWith(`context${path.sep}`))) {
     unlinkSync(path.join(trash, file));
     let parent = path.dirname(file);
     while (parent !== ".") {
