@@ -63,7 +63,14 @@ Three fenced blocks render as interactive parts:
 - `mermaid` shows a diagram.
 - `files` shows the changed files and their diffs.
 
-The local page shows the plan formatted and lets the owner edit it in place. The page saves Markdown. If the file bytes changed after the page loaded, the page shows both versions and the owner keeps one. The `plan-with-review-page` skill writes this file instead of a separate HTML page.
+The local page shows the plan formatted and lets the owner edit it in place. The page saves Markdown. If the file bytes changed after the page loaded, the page shows both versions and the owner keeps one.
+
+The `plan-with-review-page` skill writes the plan file first. Then it shows the plan to the owner in the surface that the agent has:
+
+1. If the agent can publish an artifact, it publishes the plan as a private artifact and gives the owner the link. Claude with its Artifact tool is an example.
+2. If the agent cannot publish an artifact, it writes one self-contained HTML page at `/tmp/agent-artifacts/<repo>/<date>-<slug>/index.html` and gives the owner the absolute path. The page has the same layout as the artifact: the "For you" tab and the "For the next agent" tab.
+
+Both views come from the plan file. When the plan changes, the agent publishes or writes the view again. The plan file stays the record that other agents read, and the owner's answers on the local page go back into it.
 
 ### Live work
 
@@ -85,13 +92,14 @@ A project page has four views. **Overview** shows where the project is, what nee
 2. Add handoffs, `resume`, and the plan file format.
 3. Connect the 051 live layer to the context store.
 4. Rebuild the local pages around projects, and add the plan editor.
-5. Change `plan-with-review-page` to write plan files, and give `guided-pr-review` the same visual style.
+5. Change `plan-with-review-page` to write plan files and to show each plan as an artifact or as a local page. Give `guided-pr-review` the same visual style.
 
 ## Consequences
 
 - An agent that never reads the store works without project context. The pointer and `resume` make the reading easy, but they do not force it.
 - The store is outside each repository, so collaborators on a repository do not see the project unless the owner shares a remote.
 - A private remote holds project text. Redaction runs before each write, so the remote receives redacted files only.
+- A plan artifact goes to the provider that already runs the agent. It starts private, and the skill never shares it. A host that cannot publish an artifact keeps the plan on the local machine.
 - One commit for each handoff and each owner edit keeps the history readable. Agent edits between handoffs land in the handoff commit.
 - Existing 051 projects keep their threads. Their library documents move once into `files/`.
 
@@ -103,5 +111,6 @@ Use synthetic repositories and synthetic sessions:
 2. Run `shadowclone resume` and check the pointer text.
 3. Change a plan from an agent while the page has it open. Check that the page shows both versions.
 4. Answer a `decision` block on the page, and check the Markdown that the page saved.
-5. Work in a repository that no project links, and check for one suggestion in the queue.
-6. Run the 051 thread and invitation tests unchanged.
+5. Run `plan-with-review-page` in an agent with an Artifact tool and in one without it. Check for a private artifact link in the first and a local page path in the second, both made from the same plan file.
+6. Work in a repository that no project links, and check for one suggestion in the queue.
+7. Run the 051 thread and invitation tests unchanged.
