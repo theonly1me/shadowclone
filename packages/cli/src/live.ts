@@ -1,4 +1,4 @@
-import { projectStore, projectHook, revokeBindings } from "@shadowclone/projects";
+import { projectSessionNotice, projectStore, projectHook, revokeBindings } from "@shadowclone/projects";
 import {
   briefCommand,
   detachedBriefWriter,
@@ -68,6 +68,12 @@ async function hook(arguments_: readonly string[]): Promise<void> {
             record.surface?.kind === "tmux"
               ? projectTerminalName(record.surface.pane)
               : undefined,
+        }) ??
+        projectSessionNotice({
+          ...projectStore(),
+          event,
+          cwd,
+          session: `${record.engine === "claude" ? "Claude Code" : "Codex"} session ${record.id}`,
         }),
       ...(consent.taskBriefs ? { taskBriefs: detachedBriefWriter } : {}),
     },

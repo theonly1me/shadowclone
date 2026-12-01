@@ -40,6 +40,10 @@ powers = ["exec"]
 
 [code."packages/projects"]
 powers = ["exec"]
+risks = [
+    "exec:packages/projects/src/context/git.runGit:Bun.spawnSync:untrusted",
+    "exec:packages/projects/src/context/remote.readOriginRemote:Bun.spawnSync:untrusted",
+]
 
 [code."packages/review"]
 powers = [

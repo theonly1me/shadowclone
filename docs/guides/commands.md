@@ -109,3 +109,8 @@ Each flag has a `--no-` form. If you pass one consent flag, you must pass all th
 ## Project commands
 
 Use `shadowclone project open [id]` for the local board. Use `shadowclone project tui [id]` for the terminal. Use `project list` or `project status <id> --json` for a snapshot. See the [Projects guide](projects.md).
+
+- `shadowclone resume [project]`: print the note that tells an agent where the project context is. With no project, it uses the project that links this checkout.
+- `shadowclone project here`: print the note for this checkout, or say that no project links it.
+- `shadowclone project link <project> [remote]` and `project unlink <project> <remote>`: link a repository remote to a project, or remove the link. Without a remote, `link` uses the `origin` of this checkout.
+- `shadowclone project context <project>`: print the context folder, the linked remotes, and the files as JSON.

@@ -1,0 +1,162 @@
+.stage-line {
+  display: flex;
+  flex-wrap: wrap;
+  white-space: nowrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.stages {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stages li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-3);
+}
+
+.stages li + li::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  margin: 0 10px;
+  background: var(--line-strong);
+}
+
+.stages .mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+
+.stages li.is-done {
+  color: var(--ink-2);
+}
+
+.stages li.is-done .mark {
+  background: var(--ink-2);
+  border-color: var(--ink-2);
+}
+
+.stages li.is-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stages li.is-current .mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: -12px;
+}
+
+.decision {
+  margin-top: 20px;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.choice {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  white-space: normal;
+  padding: 14px;
+  border-color: var(--line);
+}
+
+.choice.is-chosen {
+  border: 2px solid var(--ink);
+  padding: 13px;
+}
+
+.choice-label {
+  font-weight: 600;
+}
+
+.answered {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.two-up > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.diagram {
+  margin: 0;
+}
+
+.diagram svg {
+  width: 100%;
+  height: auto;
+}
+
+.diagram rect {
+  fill: var(--card);
+  stroke: var(--ink-3);
+}
+
+.diagram .is-new rect {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.node-title {
+  font: 600 14px system-ui, sans-serif;
+  fill: var(--ink);
+}
+
+.node-detail,
+.edge-label {
+  font: 12px system-ui, sans-serif;
+  fill: var(--ink-2);
+}
+
+.edge-label {
+  text-anchor: middle;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.5;
+}
+
+.edge.reject {
+  stroke-dasharray: 5 5;
+}
+
+marker path {
+  fill: var(--ink-3);
+}

@@ -52,7 +52,8 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
     const version = db
       .query<{ user_version: number }, []>("PRAGMA user_version")
       .get()?.user_version;
-    if (version !== 0 && version !== 1) throw new Error("Unsupported Projects catalog version.");
+    if (version !== 0 && version !== 1 && version !== 2)
+      throw new Error("Unsupported Projects catalog version.");
     if (
       version === 0 &&
       readdirSync(options.directory).some((name) => projectIdSchema.safeParse(name).success)
@@ -64,6 +65,13 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
       CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, name TEXT NOT NULL, goal TEXT NOT NULL, root TEXT NOT NULL, archived INTEGER NOT NULL DEFAULT 0, allowStart INTEGER NOT NULL,revision INTEGER NOT NULL DEFAULT 1);
       CREATE TABLE IF NOT EXISTS seats(projectId TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, role TEXT NOT NULL, engine TEXT NOT NULL, liveId TEXT UNIQUE, started TEXT, generation INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'empty', invitation TEXT, expires INTEGER, member TEXT, nonce TEXT UNIQUE, terminal TEXT, reservedAt INTEGER, notified INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(projectId,role));
       PRAGMA user_version=1;
+    `),
+      ).immediate();
+    if (version === 0 || version === 1)
+      db.transaction(() =>
+        db.exec(`
+      CREATE TABLE IF NOT EXISTS remotes(remote TEXT PRIMARY KEY, projectId TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE);
+      PRAGMA user_version=2;
     `),
       ).immediate();
     const changes = () => db.query<{ n: number }, []>("SELECT total_changes() AS n").get()?.n;

@@ -10,3 +10,18 @@ export { memberToolSchema, participantWork, projectSession, projectWork } from "
 export { projectHook, revokeBindings } from "./membership";
 
 export { listProjects } from "./catalog";
+export {
+  changeRemote,
+  checkoutPointer,
+  checkoutProject,
+  contextPointer,
+  normalizeRemote,
+  openContext,
+  readContext,
+  readOriginRemote,
+  recordHandoff,
+  saveContextEdit,
+  summarizeContext,
+  type ProjectContextView,
+} from "./context";
+export { projectSessionNotice } from "./context/session";

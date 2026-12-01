@@ -1,10 +1,49 @@
-# Work with two agents in one project
+# Projects
 
-Open Projects from the skill editor or run `shadowclone project open`. A project keeps one conversation with your lead. The lead can give your worker a step and report the result. Both sessions run on this machine.
+A project keeps the context of one piece of work for every agent that you use. Start in Claude Code, continue in Codex or Cursor, and the next session starts where the last one stopped. Shadowclone is not a harness. Each agent stays in its own tool.
+
+## Start a project
+
+1. In a checkout of the repository, run `shadowclone project create "<name>" "<goal>"`. Or open `shadowclone project open` and select **Start a project here**.
+2. Shadowclone links the checkout's `origin` remote to the project. To link another repository, run `shadowclone project link "<name>"` in its checkout.
+3. Shadowclone keeps the context in a private Git folder: `~/.shadowclone/projects/<project-id>/context/`.
+
+| File | What it holds |
+| --- | --- |
+| `project.md` | What the project is, and where it is now |
+| `instructions.md` | Rules that every agent follows in this project |
+| `plans/` | One Markdown file for each plan |
+| `decisions.md` | Each decision, with its date and its reason |
+| `sessions/` | One handoff for each session |
+| `files/` | Designs, images, and references |
+
+## How agents use it
+
+An agent gets the path of the context, never its text. It reads only the files that its task needs.
+
+- **With live sessions on:** a Claude Code or Codex session in a linked checkout gets a short note at start. The note names the project and the context path.
+- **With the bundled skill:** the `shadowclone-projects` skill tells any agent to run `shadowclone project here` before task work.
+- **In any other agent:** paste `shadowclone resume "<name>"`. It prints the same note.
+- **In a sandbox:** an agent that cannot read the context folder calls the `shadowclone_project_context` MCP tool.
+
+Before an agent stops, it writes a handoff in `sessions/`. When a live session stops, shadowclone commits the changes in the context folder. Each of your edits is one commit too. Shadowclone redacts recognized secrets before each commit.
+
+## Read and edit on the local page
+
+Run `shadowclone project open`. The start page lists what needs you across all projects, then one card for each project.
+
+- **Overview:** where the project is, what needs you, the live sessions, the latest handoffs, and the note that agents get.
+- **Plans:** each plan file. Open a plan to read the part for you or the part for the next agent. Click any part to edit it as Markdown. Click outside it to save, or press Esc to cancel. Answer a decision with one click. If an agent changed the file while you edited it, the page shows both versions and you keep one.
+- **Sessions:** the handoffs of past sessions, and the live sessions, as the sections below describe.
+- **Knowledge:** the instructions, the decisions, the files, and the linked repositories.
 
 ![A completed worker thread, the owner decision, and the accepted plan revision](../assets/local-projects.png)
 
-## Stay in your IDE
+## Delegate between two live sessions
+
+The **Sessions** view connects a lead and a worker on this machine. The lead can give the worker a step and report the result.
+
+### Stay in your IDE
 
 Ask your agent, “Use shadowclone Projects and have Codex check the cart calculation.” The Projects skill ships with the plugin and with every agent build.
 
@@ -24,12 +63,12 @@ You can also run `shadowclone project invite <id> <lead|worker>` in your termina
 
 If the IDE shows a tool approval, approve the requested Projects operation in that IDE. A remote-only client needs access to an MCP server on the project machine. Project messages never use the hub.
 
-## Attach or launch native sessions
+### Attach or launch native sessions
 
 1. Install the shadowclone MCP plugin in Claude Code and Codex.
 2. Run `shadowclone live enable`. Live hooks record session status and the last agent message. Your connected hub can already read these summaries.
 3. Start or restart the two native sessions in the same directory. If you use Codex, approve the installed hooks.
-4. Run `shadowclone project open` in that directory. Select **New project**. Enter a name and a task, such as “Find the checkout delay and test the fix.”
+4. Run `shadowclone project open` in that directory. Select **Start a project here**. Enter a name and a task, such as “Find the checkout delay and test the fix.”
 5. Choose the lead and worker engines. Either engine can lead. To start a missing session, select **Allow local agent launches**.
 6. Select **Create project**. For each role, choose the intended session and select **Attach session**. Or select **Start here** to run that engine in tmux.
 7. Send “Read my project inbox” in each attached native session. Its next top-level hook gives that agent a private invitation. Keep the invitation in that session.
@@ -37,11 +76,11 @@ If the IDE shows a tool approval, approve the requested Projects operation in th
 
 The lead can assign steps under your goal. A change of scope needs your decision. Native permission and login prompts stay in the original terminal. A project-launched agent uses its own provider account.
 
-## Follow a thread
+### Follow a thread
 
 Select a thread to see its recipient, messages, and assignment state. **Talk to the worker** opens a separate topic with the same worker. A worker report links back to its source from project chat. An idle native session receives queued messages on its next hook or inbox poll. Return to that session to start another turn.
 
-Answer a project decision in **Decisions** or in the terminal view. Opening another view preserves the lead and the conversation. Select a file to read its saved revision. Project files live in `~/.shadowclone/projects/<project-id>/library/`.
+Answer a project decision in **Decisions** or in the terminal view. Opening another view preserves the lead and the conversation. Select a file to read its saved revision. Documents that sessions publish live in `~/.shadowclone/projects/<project-id>/library/`.
 
 ## Use the terminal or native chat
 
@@ -54,6 +93,6 @@ Answer a project decision in **Decisions** or in the terminal view. Opening anot
 
 Archive a project with `shadowclone project action <id> '{"operation":"archive"}'`. Archive keeps history and revokes both memberships. To remove an archived project, use `shadowclone project action <id> '{"operation":"remove","confirm":"<id>"}'`. Replace both placeholders with the project ID.
 
-Copy locally edited documents and extra files to a safe location before removal. The removal command refuses to delete them. The project store stays separate from learning and from the hub.
+Copy locally edited documents and extra files to a safe location before removal. The removal command refuses to delete them, and it refuses a context folder that has uncommitted edits. The project store stays separate from learning and from the hub.
 
 Open a plan in **Project files** and select **Accept this plan**. The project keeps that exact revision until you accept another. Select **Edit revision** to save a correction. The previous revision stays readable.

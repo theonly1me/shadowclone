@@ -1,0 +1,204 @@
+.doc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.doc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9, 10, 16, 0.4);
+}
+
+.doc-path {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.segmented button {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.segmented button.is-active {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.doc-body {
+  padding: 18px 20px 6px;
+  display: grid;
+  gap: 2px;
+}
+
+.doc-block {
+  padding: 8px 12px;
+  margin: 0 -12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: text;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.doc-block > * {
+  margin: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .doc-block:hover {
+    background: var(--fill);
+    border-color: var(--line);
+  }
+}
+
+.doc-block h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.doc-block h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.doc-block h4 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.doc-block p,
+.doc-block li {
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.doc-block .small,
+.doc-block .answered {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.doc-block ul,
+.doc-block ol {
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.doc-block blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+  color: var(--ink-2);
+}
+
+.doc-block code,
+.doc-path code {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 13px;
+}
+
+.decision-question {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.doc-diagram {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.doc-block.is-files {
+  cursor: default;
+  display: grid;
+  gap: 8px;
+}
+
+.block-edit {
+  justify-self: start;
+}
+
+.block-editor,
+.source-editor {
+  width: 100%;
+  display: block;
+  field-sizing: content;
+  min-height: 64px;
+  padding: 12px 14px;
+  font: 13.5px/1.65 ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ink);
+  background: #0c0d14;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  resize: vertical;
+  outline: none;
+}
+
+.source-editor {
+  min-height: 520px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 20px;
+}
+
+.editor-hint {
+  margin: 6px 2px 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.doc > .editor-hint {
+  padding: 0 20px 14px;
+}
+
+.add-block {
+  margin: 6px 20px 16px;
+}
+
+.waiting-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.waiting-line .dot,
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.doc-footnote {
+  margin-top: -20px;
+}

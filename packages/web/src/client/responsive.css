@@ -1,0 +1,20 @@
+@media (max-width: 640px) {
+  .page {
+    padding: 20px 16px 60px;
+  }
+
+  .bar {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 12px 16px;
+  }
+
+  .tabs,
+  .stage-line {
+    overflow-x: auto;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}

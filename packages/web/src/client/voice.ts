@@ -10,7 +10,7 @@ const sampleTitles: Readonly<Record<keyof VoiceDraft["samples"], string>> = {
 };
 const listTitles: Readonly<Record<keyof VoiceProfile, string>> = { traits: "Traits", do: "Do", dont: "Do not" };
 
-export function initializeVoice(): void {
+export function initializeVoice(options: { readonly mount: Element }): void {
   const dialog = create({ tag: "dialog" });
   const title = create({ tag: "h2", text: "Your writing voice" });
   const intro = create({
@@ -181,7 +181,7 @@ export function initializeVoice(): void {
   );
   close.addEventListener("click", () => dialog.close());
 
-  const open = create({ tag: "button", className: "quiet-button", text: "My voice" });
+  const open = create({ tag: "button", className: "quiet-button", text: "Describe my voice" });
 
   open.addEventListener("click", () => {
     dialog.showModal();
@@ -192,5 +192,5 @@ export function initializeVoice(): void {
       },
     }).catch(reportError);
   });
-  document.querySelector(".toolbar")?.append(open);
+  options.mount.append(open);
 }

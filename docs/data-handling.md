@@ -218,4 +218,8 @@ Live session hooks require existing live consent. Attaching a role gives the cho
 
 For an IDE seat, the owner issues a one-time code from the local board or CLI. The code expires in five minutes. The selected agent sees the code when the owner gives it the join instruction. The database stores only its digest. This path needs no live hook or transcript capture.
 
+Each project also has a context folder, a private Git repository at `~/.shadowclone/projects/<project-id>/context/`. It holds Markdown that the owner and the agents write: the project file, the instructions, plans, decisions, handoffs, and reference files. Shadowclone redacts recognized secrets before each commit. It never pushes the folder. An owner who adds a remote pushes it with Git.
+
+The project catalog stores the normalized remote of each linked repository, such as `github.com/owner/repository`, without credentials. A session in a linked checkout receives the path of the context folder, never its text. The agent reads files with its own tools, so its provider sees only the files that it reads. The `shadowclone_project_context` MCP tool reads only files inside the context folder of the project that links the server's repository.
+
 Project events and documents have no hub or learning route. The local CLI and token-protected loopback board provide owner actions. Turning off live sessions revokes project bindings. Archive preserves the library. The [Projects guide](guides/projects.md) describes removal.

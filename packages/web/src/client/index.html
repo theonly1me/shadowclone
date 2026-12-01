@@ -6,7 +6,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://github.com"
+      content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://github.com"
     />
     <title>Your agent build · shadowclone</title>
     <link rel="icon" type="image/svg+xml" href="./assets/shadowclone-mark.svg" />
@@ -21,26 +21,22 @@
     <link rel="stylesheet" href="./library.css" />
     <link rel="stylesheet" href="./starfield.css" />
     <link rel="stylesheet" href="./buildPanel.css" />
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./ui.css" />
+    <link rel="stylesheet" href="./skills.css" />
     <script type="module" src="./main.ts"></script>
   </head>
   <body>
     <div class="frame">
-      <header class="masthead">
-        <a class="brand" href="/" aria-label="shadowclone agent builder">
-          <img class="brand-mark" src="./assets/shadowclone-mark.svg" alt="" />
-          shadowclone
-        </a>
-        <a class="quiet-button" href="/projects">Projects</a>
-        <span class="local-badge"><span></span> LOCAL WORKSPACE</span>
+      <header class="bar">
+        <a class="brand" href="/projects"><img src="./assets/shadowclone-mark.svg" alt="" />shadowclone</a>
+        <nav aria-label="Sections"><a href="/projects">Projects</a><a href="/" aria-current="page">Skills</a><a href="/projects?settings=agents">Settings</a></nav>
       </header>
 
       <main>
         <section class="intro" aria-labelledby="page-title">
-          <p class="eyebrow">YOUR AGENT. YOUR INSTINCTS.</p>
-          <h1 id="page-title">Build the way you think.</h1>
-          <p class="subtitle">
-            Equip a way of working. Every skill shapes how your agent approaches a task.
-          </p>
+                    <h1 id="page-title">Skills</h1>
+          <p class="subtitle">How every agent works for you. Your agents equip these during setup. Select a star to see what it does, or to equip it.</p>
         </section>
 
         <div class="toolbar">
@@ -61,27 +57,8 @@
 
         <div class="scope-meta">
           <p id="scope-note" class="scope-note"></p>
-          <details id="library-note" class="library-note" hidden>
-            <summary>Built-in library · add your own</summary>
-            <p>Include your installed skills by choosing the folders shadowclone can read.</p>
-            <code>shadowclone skills configure</code>
-          </details>
         </div>
         <div id="notice" role="status" class="notice" hidden></div>
-        <details class="requirements">
-          <summary>Learning model</summary>
-          <p>
-            Models and credentials are configured in your coding harness. Session learning follows
-            that session's model.
-          </p>
-          <button id="load-models" class="quiet-button">Refresh available models</button>
-          <label
-            >Saved model
-            <select id="learning-model">
-              <option>Refresh models to choose</option>
-            </select></label
-          >
-        </details>
 
         <div class="workspace">
           <section id="constellation" class="constellation" aria-label="Skill constellation">

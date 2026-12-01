@@ -6,31 +6,41 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Projects · shadowclone</title>
     <link rel="icon" href="./assets/shadowclone-mark.svg" />
-    <link rel="stylesheet" href="./base.css" />
-    <link rel="stylesheet" href="./controls.css" />
+    <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./ui.css" />
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./settings.css" />
+    <link rel="stylesheet" href="./doc.css" />
+    <link rel="stylesheet" href="./plan.css" />
     <link rel="stylesheet" href="./projects.css" />
+    <link rel="stylesheet" href="./responsive.css" />
     <script type="module" src="./projects.ts"></script>
   </head>
   <body>
-    <div class="frame">
-      <header class="masthead">
-        <a class="brand" href="/"
-          ><img class="brand-mark" src="./assets/shadowclone-mark.svg" alt="" />shadowclone</a
-        ><a href="/projects">Projects</a
-        ><span class="local-badge"><span></span> LOCAL WORKSPACE</span>
-      </header>
-      <main>
-        <div id="error" class="notice" role="alert" hidden></div>
-        <section id="landing">
-          <h1>Projects</h1>
-          <p class="subtitle">Give a lead and a worker one task on this machine.</p>
-          <div id="project-list"></div>
+    <header class="bar">
+      <a class="brand" href="/projects"><img src="./assets/shadowclone-mark.svg" alt="" />shadowclone</a>
+      <nav aria-label="Sections">
+        <a id="nav-projects" href="/projects">Projects</a><a href="/">Skills</a><a id="nav-settings" href="/projects?settings=agents">Settings</a>
+      </nav>
+    </header>
+    <main class="page">
+      <div id="error" class="notice error" role="alert" hidden></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="home" hidden>
+        <div class="intro">
+          <h1>Your projects</h1>
+          <p class="muted">Every agent you use reads these projects and writes back to them. Start in Claude Code, continue in Codex or Cursor, and nothing is lost.</p>
+        </div>
+        <section id="needs-section"><h2>Needs you</h2><ul id="needs" class="needs"></ul></section>
+        <section>
+          <div class="section-head"><h2>Projects</h2></div>
+          <ul id="project-list" class="project-list"></ul>
           <details class="card" id="new-project">
-            <summary>New project</summary>
+            <summary>Start a project here</summary>
             <form id="create">
               <label>Project name<input name="name" maxlength="160" required /></label
               ><label
@@ -62,9 +72,17 @@
             </form>
           </details>
         </section>
-        <section id="workspace" hidden>
+      </section>
+      <section id="project" hidden>
+        <p class="crumb"><a href="/projects">Projects</a> / <span id="crumb-name"></span></p>
+        <div class="intro">
           <h1 id="name"></h1>
-          <p class="subtitle" id="goal"></p>
+          <p id="goal"></p>
+          <p id="state" class="muted"></p>
+        </div>
+        <nav id="project-tabs" class="tabs" aria-label="Project views"></nav>
+        <div id="project-body"></div>
+        <section id="workspace" hidden>
           <p id="directory" class="location"></p>
           <div class="board">
             <aside>
@@ -130,7 +148,9 @@
             </aside>
           </div>
         </section>
-      </main>
-    </div>
+      </section>
+      <section id="plan" hidden></section>
+      <section id="settings" hidden></section>
+    </main>
   </body>
 </html>

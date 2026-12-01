@@ -109,7 +109,8 @@
       "1f5cdffe9862f383efcbcfd0f091b9dea174d3dfd2b0d7de1536fb84cec56d76",
       "4a76aa42528c900a7a6914ff95f98a4e7352f20d386ee4b38776d6cc64861d6f",
       "747b7e9167aa22c044c6acb614e040cfbc153c1db9a2faa4563e61fbb3280bf1",
-      "e586534ab7ee8ef84041f064821de0f42166bc5520de1962fb5483a777ab9501"
+      "e586534ab7ee8ef84041f064821de0f42166bc5520de1962fb5483a777ab9501",
+      "2b92676c1b7db4de5fa52bb3f58f86460e3c87c10902694cd2dd55c6c8cfbb3f"
     ],
     "scripts/validate.mjs": ["3d0d453fdd6dd69b91e89dff7e313945d91553bc0ee5031d68f170278f48c0dc"],
     "SKILL.md": [
@@ -119,7 +120,8 @@
       "484ec4c78eb403c7ac3775bb1d62c712542c3388ac10f84ff8690cedd3f0fa8a",
       "94fa02119fbde784aa9bc9847382ae454ca3311247d3cc01fa268d896b4fff69",
       "68972f0f3ecf54b0fd910c16ccccb7ba2caba79ca48282ae7503fe2f1c46acdb",
-      "e8ecd3fa1d5fb0ad7188e38e3f232f5a5a4d331be533cc194d49db6991edb4ee"
+      "e8ecd3fa1d5fb0ad7188e38e3f232f5a5a4d331be533cc194d49db6991edb4ee",
+      "174c8eea84d4f563ba8d3829ddc5676afe35b99cb47b1434cc221703c8c58e05"
     ],
     "assets/document.mjs": [
       "01124e83de61acd693ece667f2825a47c149cef1a351f64cbb938c4824f00bc5",
@@ -168,7 +170,12 @@
       "983bc8816b4727207485087faae756a1a3dae68def4acc1a9c35f2b95c347b6e",
       "6e5aa7cd4975bce0be82f8a9c04c8e0ee7f9411cbabe9b7fe19f39ac41477376"
     ],
-    "scripts/overview.mjs": ["16e54ba435eec52c910bd02f2fffaf0c911768189e53f4d799429a0dd1422e55"]
+    "scripts/overview.mjs": ["16e54ba435eec52c910bd02f2fffaf0c911768189e53f4d799429a0dd1422e55"],
+    "assets/fonts/montserrat.mjs": [
+      "52b9ebfdb21a9787574c058893f25a931ab82f9171329d2c24b379c7a1cced0b"
+    ],
+    "assets/fonts/OFL.txt": ["7876b22fa9b03f6e2d0fe93ac3cd3ade2da9bc6048f92121e0c560f53e770476"],
+    "assets/theme.mjs": ["d542120663798deaac905310f738c794087e20a33869d27c2babaed2362e4658"]
   },
   "plan-with-review-page": {
     "assets/review-page.html": [
@@ -183,8 +190,17 @@
       "786f6b8ef45eeb97a483b9172d02595d84ce6f6c01f50439d6b9b5689551e4ea",
       "bd0f6c69b21d74a5b3853a4342d025fe2d542d066e50f1b6bbb50edb2ff974f8",
       "076d417928449529368d294703708efce6c07ee7a4f17b501f230434581d0788",
-      "010072a80fb7a8a92a2342b5be0f3f99c2134378e3c8cb1e3a56ba433b4ce5e1"
-    ]
+      "010072a80fb7a8a92a2342b5be0f3f99c2134378e3c8cb1e3a56ba433b4ce5e1",
+      "d5f6f61953fdbe3e31e75c5d498822729b46da35acfb154456fd0110480e0d70"
+    ],
+    "assets/blocks.mjs": ["2e8e1c7d11051d25d9c0dbf676015ecac321aa60a19b4877f69ca656007b0969"],
+    "assets/fonts/montserrat.mjs": [
+      "52b9ebfdb21a9787574c058893f25a931ab82f9171329d2c24b379c7a1cced0b"
+    ],
+    "assets/fonts/OFL.txt": ["7876b22fa9b03f6e2d0fe93ac3cd3ade2da9bc6048f92121e0c560f53e770476"],
+    "assets/markdown.mjs": ["5d81093ad21e822f2cc7cfe18fb1918afb08a653609a6e058e32bf4fe56471c0"],
+    "assets/style.mjs": ["457aba9b5c29759f0f97b4e412f8fb959b5a0e7b8e6f6c31962d1d0bc40fcb93"],
+    "scripts/render.mjs": ["6cb22a2d33a6b17a802f87ba41e3525ea0cc906f30dbfd789cdae367b15d1ba6"]
   },
   "prove-regression-tests": {
     "SKILL.md": [
@@ -220,7 +236,10 @@
     ]
   },
   "shadowclone-projects": {
-    "SKILL.md": ["dff468a8faa1ce362f3a9e3d750a7a672fb54a08b65e9fa491b7bbde60a7b54b"]
+    "SKILL.md": [
+      "dff468a8faa1ce362f3a9e3d750a7a672fb54a08b65e9fa491b7bbde60a7b54b",
+      "600b78c0d909cf32cb31303c1d688963ce219f46d4fc099518a92a310856301e"
+    ]
   },
   "shadowclone-review": {
     "SKILL.md": [

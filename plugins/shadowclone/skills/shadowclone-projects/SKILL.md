@@ -1,54 +1,68 @@
 ---
 name: shadowclone-projects
-description: 'Use when a user wants two local coding sessions to work together. Requests include "ask Codex to check this" and "let me talk to the worker". Use the current IDE, the selected harness and the shadowclone project tools to delegate, read replies and keep project files. Not for taking a change through pull request checks (use `shadowclone-work`).'
+description: 'Use when work starts in a repository that may belong to a shadowclone project. Also use it when local coding sessions must work together. Requests include "continue the project", "pick up where we left off", "ask Codex to check this", and "let me talk to the worker". Reads the project context by path, writes a handoff, and uses the shadowclone project tools to delegate and read replies. Not for taking a change through pull request checks (use `shadowclone-work`).'
 metadata:
   shadowclone-category: workflow
   shadowclone-section: workflow
-  shadowclone-applies-when: when the user asks local agents to share a project or delegate across harnesses
+  shadowclone-applies-when: when work starts in a repository or the user shares work across local agents
   shadowclone-always-on: "true"
 ---
 # Shadowclone Projects
 
 ## Use when
 
-The user wants to keep working in the current IDE and involve another agent. A project holds the goal, worker threads, decisions and files.
+A project holds the shared context and the live work of its sessions. Any agent in a linked repository can continue where the last session stopped. Use this skill when work starts in a repository, and when the user wants to involve another agent.
 
 ## Gates
 
-1. Identify the requested harness, local directory and task.
-2. Check which project tools the current session exposes.
-3. Use the owner's selected role and project. Keep session credentials in the selected session.
+1. Did you check for a project before task work? Run `shadowclone project here`, or call `shadowclone_project_context` with operation `here`.
+2. Did you read only the context files that the task needs?
+3. Before you stop, did you write a handoff in `sessions/`?
+4. For live work, did you use the owner's selected role and project, and keep session credentials in the selected session?
 
 ## Process
 
-1. From native chat, call `shadowclone_project` with operation `open` for setup instructions. Use the names your client gives the two project tools.
-2. For initial setup, direct the owner to `shadowclone project tui` inside their IDE terminal or `shadowclone project open` for the board.
-3. Prefer the session the owner already opened. If the owner requests a new session, use the host’s launcher in the project directory.
+### Shared context
+
+1. Run `shadowclone project here`. If it prints "No shadowclone project links this repository", skip to "Live work".
+2. Read `project.md` in the context folder that it names. Then read only the plans, decisions, and handoffs that the task needs.
+3. If your sandbox blocks the context folder, call `shadowclone_project_context` with operation `read` and the relative file.
+4. Follow `instructions.md`. A rule there applies to every agent in the project.
+5. Keep the current plan in `plans/` up to date at each milestone. Write a decision with its date and reason at the top of `decisions.md`.
+6. Before you stop, write `sessions/<date>-<agent>-<slug>.md`: what changed, what is next, and the files that you read. Shadowclone commits it.
+
+### Live work
+
+1. From native chat, call `shadowclone_project` with operation `open` for setup instructions. Use the names your client gives the project tools.
+2. For setup, direct the owner to `shadowclone project open` for the local page or `shadowclone project tui` in the IDE terminal.
+3. Prefer the session the owner already opened. If the owner requests a new session, use the host's launcher in the project directory.
    - In Rex, use `rex new --cwd "$PWD" -- codex` for Codex.
    - In cmux, use `cmux new-surface --type terminal --working-directory "$PWD" --command codex` in the selected workspace.
    - For Claude Code, use `claude` in the same command. For another harness, verify its installed launcher first.
-4. In T3 Code, use its provider picker or its authorized orchestration tools to open a thread. Keep that thread in T3 Code. Check that the thread has the local shadowclone MCP server.
-5. For a hookless agent, the owner selects **IDE agent (MCP)** and **Get join code**. Use the owner’s code or native hook invitation with operation `join`. Keep the returned member key out of chat replies and project files.
+4. In T3 Code, use its provider picker or its authorized orchestration tools to open a thread. Check that the thread has the local shadowclone MCP server.
+5. For a hookless agent, the owner selects **IDE agent (MCP)** and **Get join code**. Use the owner's code or native hook invitation with operation `join`. Keep the returned member key out of chat replies and project files.
 6. Read the project with `shadowclone_project_work` and action `read`. Use the project ID and member key from the join.
-7. As lead, use session operation `start` for a missing worker when the owner enabled local launch. The built-in launcher starts Claude Code or Codex in tmux.
-8. Give the worker one bounded step with work action `assign`. Use the returned thread ID. Reuse the request ID when retrying the same action.
-9. As worker, read `inbox`, acknowledge the event with `ack`, then `claim` and `report` on its thread. Use the current assignment attempt.
-10. Send direct replies with `message`, the incoming thread ID and `replyTo`. Use `ask` for an owner decision. Use `publish` for a plan or evidence.
-11. Use `wait` for further messages during an active turn. An idle session may need a new native turn to read its inbox.
+7. As lead, use session operation `start` for a missing worker when the owner enabled local launch. Give the worker one bounded step with work action `assign`. Reuse the request ID when you retry the same action.
+8. As worker, read `inbox`, acknowledge the event with `ack`, then `claim` and `report` on its thread.
+9. Send direct replies with `message`, the incoming thread ID, and `replyTo`. Use `ask` for an owner decision. Use `wait` for more messages during an active turn.
 
 ## Example
 
-**Situation:** The user asks Claude in Rex to have Codex check a cart calculation.
-**Easy route:** Open another copy of Codex without checking the project.
-**Hidden cost:** The user can end up with two workers and no report in the intended thread.
-**Best route:** Attach the existing Codex session. Assign the calculation and link the result to the same thread.
-**Evidence:** The worker claims the assignment. The persisted report identifies that thread and appears in the lead conversation.
+**Situation:** The user opens Codex in a repository that Claude Code worked in yesterday, and says "continue the rate limits".
+**Easy route:** Read the code again and guess where the last session stopped.
+**Hidden cost:** The agent repeats research, changes a decision that the user already made, and leaves no record for the next session.
+**Best route:** Run `shadowclone project here`. Read `project.md`, the rate limits plan, and the last handoff. Continue from its next step, and write a handoff before you stop.
+**Evidence:** The new handoff names the plan step that it finished, and the plan shows the same answers to the user's decisions.
 
 ## Guardrails
 
-Use the host's actual provider list and its native permissions. If it cannot launch the requested harness, explain which connection it needs. Shell access alone does not grant a project role. Never use the owner CLI to impersonate a participant.
+- Never paste the context into a commit, a pull request, or a file in the repository. The context stays in its folder.
+- Never write credentials, tokens, or transcripts into context files.
+- Shell access alone does not grant a project role. Never use the owner CLI to impersonate a participant.
+- If the host cannot launch the requested harness, explain which connection it needs.
 
 ## Completion
 
-- Give the worker's result and thread title. Identify any pending decision.
-- To talk directly, open the worker thread in the board or terminal. The native sessions stay in their original application.
+- The project name, or the line that says no project links the repository.
+- The context files that you read, and the path of the handoff that you wrote.
+- For live work, the worker's result, its thread title, and each pending decision.

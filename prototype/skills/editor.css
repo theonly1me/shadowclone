@@ -1,0 +1,75 @@
+#detail details.editor {
+  display: none;
+}
+
+.edit-instructions {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.instructions-dialog {
+  width: min(880px, calc(100vw - 48px));
+  max-height: 86vh;
+  padding: 0;
+  overflow: auto;
+  background: var(--card-solid);
+}
+
+.instructions-dialog .doc {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.instructions-dialog .doc-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--card-solid);
+}
+
+.instructions-dialog .dialog-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--card-solid);
+}
+
+.instructions-dialog .source-editor {
+  min-height: 60vh;
+}
+
+.front-matter {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(9, 10, 16, 0.5);
+  font-size: 13px;
+}
+
+.front-matter div {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.front-matter dt {
+  color: var(--ink-3);
+}
+
+.front-matter dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.front-matter div {
+  grid-template-columns: 170px minmax(0, 1fr);
+}

@@ -43,11 +43,11 @@ To add the plugin, run `/plugin install shadowclone@shadowclone` after `/plugin 
 
 </details>
 
-## Work with two local agents
+## Keep one project across agents
 
-Run `shadowclone project open`. Choose a lead and a worker, then attach Claude Code or Codex. Ask the lead to investigate a checkout delay and have the worker test the fix. Open the worker thread to speak directly. [Projects guide](docs/guides/projects.md).
+Run `shadowclone project create "<name>" "<goal>"` in a repository. Every agent that starts there gets the path of the project's context: its plans, decisions, and the handoff from the last session. Start in Claude Code, continue in Codex, and nothing is lost. Run `shadowclone project open` to read and edit the plans, and to answer what needs you. [Projects guide](docs/guides/projects.md).
 
-In Rex, cmux, T3 Code or another local MCP client, keep the conversation in your IDE. Select **IDE agent (MCP)** and give that agent its one-time join code.
+In the same project, a lead can delegate steps to a worker on this machine. In Rex, cmux, T3 Code or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code.
 
 For a quick exchange between two open sessions, follow the [local pairing example](docs/guides/hub.md#let-two-sessions-talk).
 
