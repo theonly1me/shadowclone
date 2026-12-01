@@ -66,9 +66,13 @@ function filesMarkup(code: Fence): string {
   return `<ul class="files">${rows}</ul>`;
 }
 
+const fencedKinds = ["decision", "files", "mermaid"] as const;
+
 export function blockKind(block: string): string {
   if (block.startsWith("---\n")) return "front-matter";
-  return fence(block)?.kind || "text";
+  const kind = fence(block)?.kind;
+  if (kind === undefined) return "text";
+  return fencedKinds.find((known) => known === kind) ?? "code";
 }
 
 export function renderBlock(options: { readonly block: string; readonly index: number }): string {
