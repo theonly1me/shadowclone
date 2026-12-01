@@ -6,6 +6,7 @@ import {
   openContext,
   projectStore,
   readOriginRemote,
+  recordSighting,
 } from "@shadowclone/projects";
 
 export const contextUsage =
@@ -40,7 +41,9 @@ export function projectContextCommand(args: readonly string[]): boolean {
   const [operation, query, value, ...extra] = args;
   if (operation === "here") {
     if (query) throw new Error(contextUsage);
-    console.log(checkoutPointer({ ...projectStore(), cwd: process.cwd() }) ?? "No shadowclone project links this repository.");
+    const pointer = checkoutPointer({ ...projectStore(), cwd: process.cwd() });
+    if (!pointer) recordSighting({ ...projectStore(), cwd: process.cwd() });
+    console.log(pointer ?? "No shadowclone project links this repository.");
     return true;
   }
   if (operation !== "link" && operation !== "unlink" && operation !== "context") return false;
