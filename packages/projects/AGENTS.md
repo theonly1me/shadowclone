@@ -1,6 +1,6 @@
 # @shadowclone/projects
 
-Owns local projects, participant bindings, task threads, decisions and the document library.
+Owns local projects, participant bindings, task threads, decisions, the document library, the Markdown context store of each project, and the links from repository remotes to projects.
 
 <!-- package-facts:start -->
 
@@ -15,7 +15,7 @@ Owns local projects, participant bindings, task threads, decisions and the docum
 
 ## Rules
 
-Only the owner can bind a session or answer a project decision. A participant reads project work after redeeming its own invitation. Keep secrets out of snapshots. A project document contains only material submitted for that project. The owner can issue a five-minute join code for an IDE seat. That seat can operate through local MCP with live capture off. Never read native transcripts.
+Only the owner can bind a session or answer a project decision. A participant reads project work after redeeming its own invitation. Keep secrets out of snapshots. A project document contains only material submitted for that project. The owner can issue a five-minute join code for an IDE seat. That seat can operate through local MCP with live capture off. Never read native transcripts. Give an agent the path of the context store, never its text. Commit each owner edit and each handoff in the context store, and redact secrets first.
 
 ## Tests
 

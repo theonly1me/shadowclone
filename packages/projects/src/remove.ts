@@ -1,4 +1,5 @@
-import { readdirSync, renameSync, unlinkSync, rmdirSync, lstatSync } from "node:fs";
+import { readdirSync, renameSync, unlinkSync, rmdirSync, lstatSync, rmSync } from "node:fs";
+import { changedFiles } from "./context/git";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { readDocument } from "./library";
@@ -10,6 +11,7 @@ function ownedFiles(options: { folder: string; files: Set<string>; relative: str
     withFileTypes: true,
   })) {
     const file = path.join(options.relative, item.name);
+    if (options.relative === "" && item.name === "context" && item.isDirectory()) continue;
     if (item.isDirectory() && [...options.files].some((name) => name.startsWith(file + path.sep))) {
       ownedFiles({ ...options, relative: file });
     } else if (
@@ -21,6 +23,15 @@ function ownedFiles(options: { folder: string; files: Set<string>; relative: str
     }
   }
 }
+function requireSavedContext(folder: string): void {
+  const directory = path.join(folder, "context");
+  const stat = lstatSync(directory, { throwIfNoEntry: false });
+  if (!stat) return;
+  if (!stat.isDirectory()) throw new Error("Move the extra project files to a safe location before removal.");
+  if (changedFiles(directory).length)
+    throw new Error("Save or discard the uncommitted edits in the project context before removal.");
+}
+
 export function removeProject(options: Store & { id: string; confirm: string }) {
   if (options.confirm !== options.id) throw new Error("Confirm removal with the full project ID.");
   const trash = path.join(options.directory, "removed-" + randomUUID());
@@ -43,6 +54,7 @@ export function removeProject(options: Store & { id: string; confirm: string }) 
               );
             files.add(document.file);
           }
+          requireSavedContext(work.folder);
           ownedFiles({ folder: work.folder, relative: "", files });
           return files;
         })
@@ -60,6 +72,7 @@ export function removeProject(options: Store & { id: string; confirm: string }) 
         .immediate(),
   });
   ownedFiles({ folder: trash, relative: "", files: known });
+  rmSync(path.join(trash, "context"), { recursive: true, force: true });
   const directories = new Set<string>();
   for (const file of known) {
     unlinkSync(path.join(trash, file));

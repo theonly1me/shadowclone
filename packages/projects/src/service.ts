@@ -11,6 +11,7 @@ import { disconnect, inviteIde } from "./membership";
 import { runWork } from "./work";
 import { projectText } from "./content";
 import { removeProject } from "./remove";
+import { contextOwnerAction, startContext } from "./contextActions";
 
 export function projectStore(paths: ProjectPaths = projectPaths): Store {
   return { directory: path.join(paths.shadowcloneDirectory, "projects") };
@@ -58,7 +59,9 @@ export async function indexProjects(options: ProjectContext & { root: string }) 
   };
 }
 export function createLocalProject(options: ProjectContext & { input: CreateInput }) {
-  return createProject(options);
+  const created = createProject(options);
+  startContext({ ...options, projectId: created.project.id, root: created.project.root });
+  return created;
 }
 export async function ownerProject(
   options: ProjectContext & { id: string; input: unknown },
@@ -126,6 +129,12 @@ export async function ownerProject(
       });
     case "remove":
       return removeProject({ ...options, confirm: action.confirm });
+    case "context":
+    case "link":
+    case "unlink":
+    case "readFile":
+    case "writeFile":
+      return contextOwnerAction({ ...options, projectId: options.id, action });
     default:
       return withWorkspace({
         ...options,
