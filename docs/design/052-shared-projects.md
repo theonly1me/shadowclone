@@ -1,0 +1,107 @@
+# Shared projects
+
+## Problem
+
+A project from [051](051-local-projects.md) coordinates live sessions in one directory. It does not keep lasting context. When the owner moves from one agent to another, the next session does not know the plan, the decisions, or the reasons for them. It finds them again from the code or asks the owner.
+
+Some work spans several repositories, for example an app and its API. No single place holds the context for that work.
+
+The local pages show records that agents need. A person who opens them cannot see what each project is, what changed, or what needs an answer.
+
+## Decision
+
+A project is a lasting context space plus the live work of its sessions. It is like a Claude project, but any coding agent can use it. Shadowclone is not a harness. It does not show a chat or run a model. The owner keeps each agent in its own tool.
+
+### Context store
+
+Each project has one Git repository at `~/.shadowclone/projects/<project-id>/`:
+
+```text
+project.md         what the project is, where it is now, and the linked repositories
+instructions.md    rules that every agent follows in this project
+plans/<slug>.md    one file for each plan
+decisions.md       each decision, with its date and its reason
+sessions/          one handoff for each session, from any agent
+files/             designs, images, and references
+```
+
+The files are plain Markdown, so every agent can read and edit them with its own file tools. Each owner edit and each session handoff is one commit. The commit history is the project history, and a revert is the undo.
+
+The store is local. The owner can add a private remote to use the projects on another computer. Shadowclone pushes only to a remote that the owner configured. Shadowclone redacts recognized secrets before it writes a file.
+
+### Linked repositories
+
+A project lists the repositories that it links, by normalized remote URL. A session in a checkout with a linked remote is project work, with no further step. If two projects link the same remote, the owner selects one project for that checkout.
+
+If the owner works in a repository that no project links, shadowclone suggests a link once in the owner's queue. It never links a repository without the owner.
+
+### Context by reference
+
+Shadowclone does not inject project context into a prompt. At the start of a session in a linked checkout, the hook or the installed skill gives the agent three facts:
+
+1. The project name.
+2. The absolute path of the context store.
+3. One instruction: read the files that the task needs, starting with `project.md`.
+
+`shadowclone resume <project-id>` prints the same pointer for an agent without hooks. The agent decides what to read. Prompts stay small, and the agent never works from a stale copy.
+
+If a sandbox blocks the store path, the agent reads the same files through the local MCP project tools.
+
+### What agents write
+
+1. At each plan milestone, the agent updates the plan file.
+2. When the agent stops, it writes a short handoff in `sessions/`. The handoff states what changed, what is next, and the files it read. Claude Code and Codex write it from the stop hook. Other agents follow the instruction in the installed skill.
+3. When the agent needs an answer from the owner, it adds the question to the plan and to the owner's queue.
+
+### Plans
+
+A plan is one Markdown file with front matter for its title, stage, and repositories. It has two sections. "For you" explains the plan to a person: a summary, diagrams, decisions, trade-offs, and alternatives. "For the next agent" holds the changes for each file, the files already read, and the commands that ran.
+
+Three fenced blocks render as interactive parts:
+
+- `decision` shows the options as buttons and writes the owner's answer back into the block.
+- `mermaid` shows a diagram.
+- `files` shows the changed files and their diffs.
+
+The local page shows the plan formatted and lets the owner edit it in place. The page saves Markdown. If the file bytes changed after the page loaded, the page shows both versions and the owner keeps one. The `plan-with-review-page` skill writes this file instead of a separate HTML page.
+
+### Live work
+
+The live layer keeps the 051 sessions, threads, invitations, and decisions. A live session in a linked checkout can join its project. The owner can send a session a task or a message, and one session can ask another. A lead role is optional. The 051 document library becomes the `files/` folder of the context store.
+
+### Pages for people
+
+The local pages have three sections:
+
+1. **Projects** is the start page. It shows one queue of the items that need the owner across all projects, then one card for each project.
+2. **Skills** keeps the current skill tree.
+3. **Settings** shows what agents configured: agents, clones, phone access, privacy, and history.
+
+A project page has four views. **Overview** shows where the project is, what needs the owner, and the live sessions. **Plans** lists the plans. **Sessions** shows live sessions with their threads and past sessions with their handoffs. **Knowledge** shows the instructions, decisions, files, and linked repositories.
+
+### Sequence
+
+1. Add the context store, the remote links, and the session pointer.
+2. Add handoffs, `resume`, and the plan file format.
+3. Connect the 051 live layer to the context store.
+4. Rebuild the local pages around projects, and add the plan editor.
+5. Change `plan-with-review-page` to write plan files, and give `guided-pr-review` the same visual style.
+
+## Consequences
+
+- An agent that never reads the store works without project context. The pointer and `resume` make the reading easy, but they do not force it.
+- The store is outside each repository, so collaborators on a repository do not see the project unless the owner shares a remote.
+- A private remote holds project text. Redaction runs before each write, so the remote receives redacted files only.
+- One commit for each handoff and each owner edit keeps the history readable. Agent edits between handoffs land in the handoff commit.
+- Existing 051 projects keep their threads. Their library documents move once into `files/`.
+
+## Verification
+
+Use synthetic repositories and synthetic sessions:
+
+1. Create a project that links two repositories. Start a session in each checkout, and check that each session gets the pointer and no injected context.
+2. Run `shadowclone resume` and check the pointer text.
+3. Change a plan from an agent while the page has it open. Check that the page shows both versions.
+4. Answer a `decision` block on the page, and check the Markdown that the page saved.
+5. Work in a repository that no project links, and check for one suggestion in the queue.
+6. Run the 051 thread and invitation tests unchanged.

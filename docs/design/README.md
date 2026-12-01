@@ -48,3 +48,4 @@ Start a new decision with the [template](template.md), or extend the relevant re
 | [049: Clones](049-clones.md)                                                   | Clones start from the CLI and MCP on a machine that the owner owns, with no GitHub comment trigger or cloud sandbox host |
 | [050: Verified merge](050-verified-merge.md)                                   | Delegated work verifies on a running environment, resolves every thread, and merges only behind a gate                  |
 | [051: Local Projects](051-local-projects.md) | Local agent sessions share task threads, decisions and documents |
+| [052: Shared projects](052-shared-projects.md) | A lasting context store for any agent, linked repositories, editable plans, and the 051 live layer |
