@@ -14,10 +14,10 @@ A project is a lasting context space plus the live work of its sessions. It is l
 
 ### Context store
 
-Each project has one Git repository at `~/.shadowclone/projects/<project-id>/`:
+Each project has one Git repository at `~/.shadowclone/projects/<project-id>/context/`. The project folder above it keeps the 051 databases, so the databases stay out of Git:
 
 ```text
-project.md         what the project is, where it is now, and the linked repositories
+project.md         what the project is, and where it is now
 instructions.md    rules that every agent follows in this project
 plans/<slug>.md    one file for each plan
 decisions.md       each decision, with its date and its reason
@@ -31,13 +31,13 @@ The store is local. The owner can add a private remote to use the projects on an
 
 ### Linked repositories
 
-A project lists the repositories that it links, by normalized remote URL. A session in a checkout with a linked remote is project work, with no further step. If two projects link the same remote, the owner selects one project for that checkout.
+A project lists the repositories that it links, by normalized remote URL, in the project catalog. A session in a checkout with a linked remote is project work, with no further step. A remote links to one project at a time. To move it, the owner unlinks it from the first project.
 
 If the owner works in a repository that no project links, shadowclone suggests a link once in the owner's queue. It never links a repository without the owner.
 
 ### Context by reference
 
-Shadowclone does not inject project context into a prompt. At the start of a session in a linked checkout, the hook or the installed skill gives the agent three facts:
+Shadowclone does not inject project context into a prompt. At the start of a session in a linked checkout, the SessionStart hook gives the agent three facts when live sessions are on. Without live sessions, the bundled `shadowclone-projects` skill tells the agent to run `shadowclone project here`, which prints the same facts:
 
 1. The project name.
 2. The absolute path of the context store.
@@ -86,7 +86,7 @@ Both pages use the visual style of the local pages:
 
 ### Live work
 
-The live layer keeps the 051 sessions, threads, invitations, and decisions. A live session in a linked checkout can join its project. The owner can send a session a task or a message, and one session can ask another. A lead role is optional. The 051 document library becomes the `files/` folder of the context store.
+The live layer keeps the 051 sessions, threads, invitations, decisions, and document library. A live session in a linked checkout can join its project. The owner can send a session a task or a message, and one session can ask another. A later change can move the document library into the `files/` folder.
 
 ### Pages for people
 
@@ -113,7 +113,9 @@ A project page has four views. **Overview** shows where the project is, what nee
 - A private remote holds project text. Redaction runs before each write, so the remote receives redacted files only.
 - A plan artifact goes to the provider that already runs the agent. It starts private, and the skill never shares it. A host that cannot publish an artifact keeps the plan on the local machine.
 - One commit for each handoff and each owner edit keeps the history readable. Agent edits between handoffs land in the handoff commit.
-- Existing 051 projects keep their threads. Their library documents move once into `files/`.
+- Existing 051 projects keep their threads and their document library. Each one gets a context folder the next time it opens.
+- The local page shows the source of a `mermaid` block, because its security policy loads no script from the network. The plan artifact and the skill page draw the diagram.
+- Settings shows the command or the agent prompt for each setting that an agent configures. The page changes only the learning model and the writing voice itself.
 
 ## Verification
 

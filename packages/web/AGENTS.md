@@ -1,6 +1,6 @@
 # @shadowclone/web
 
-Serves the local browser wizard: the skill map, build naming, voice capture, and skill drafts. The CLI starts it.
+Serves the local pages: projects with their editable plans and live sessions, the skill tree, and settings. It also serves build naming, voice capture, and skill drafts. The CLI starts it.
 
 <!-- package-facts:start -->
 
