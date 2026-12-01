@@ -31,6 +31,7 @@ Start with the [README](../README.md) to install shadowclone and pick your first
 - [Motivation](motivation.md): why the project exists.
 - [Architecture](architecture/README.md): packages, dependencies, data flow, and trust boundaries.
 - [Design records](design/README.md): the decisions behind current behavior.
+- [Design prototype](../prototype/README.md): a clickable prototype of the local pages, with synthetic data.
 - [Evaluations](../evals/README.md): the suites and paid runs.
 - [Contributing](../CONTRIBUTING.md): setup, checks, new packages, and pull requests.
 

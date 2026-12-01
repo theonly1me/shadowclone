@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --paper: #090a10;
+  --card: rgba(16, 18, 27, 0.86);
+  --card-solid: #10121b;
+  --raised: #171923;
+  --ink: #e5e4ed;
+  --ink-2: #929bb3;
+  --ink-3: #5f6580;
+  --line: #23253a;
+  --line-strong: #303246;
+  --fill: rgba(182, 162, 238, 0.05);
+  --fill-strong: #171923;
+  --accent: #b6a2ee;
+  --accent-soft: rgba(182, 162, 238, 0.12);
+  --on-accent: #15101f;
+  --mark: #b6a2ee;
+  --ok: #8dd0bd;
+  --wait: #e3c27a;
+  --block: #ef8f86;
+  --star: #f2eaff;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+
+[data-type="pair"] {
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+[data-type="original"] {
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  font-family: var(--font-body);
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+}
+
+h1,
+h3,
+.logo,
+.project-card-name,
+.rule-text {
+  font-family: var(--font-display);
+}
+
+h1 {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+h2 .muted {
+  color: var(--ink-3);
+}
+
+h3 {
+  font-weight: 600;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.sky circle {
+  fill: var(--star);
+  animation: twinkle var(--twinkle) ease-in-out var(--delay) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--brightness) * 0.3);
+  }
+
+  50% {
+    opacity: var(--brightness);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky circle {
+    animation: none;
+    opacity: calc(var(--brightness) * 0.6);
+  }
+}

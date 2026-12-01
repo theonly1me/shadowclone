@@ -1,0 +1,149 @@
+.bar {
+  background: rgba(9, 10, 16, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom-color: var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+}
+
+.logo img {
+  width: 24px;
+  height: 24px;
+}
+
+.box,
+.needs,
+.project-card,
+.two-up > div,
+.choice {
+  background: var(--card);
+  border-color: var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.count {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.project-card .count {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+
+.copy-line {
+  background: #0c0d14;
+  border: 1px solid var(--line);
+}
+
+.choice.is-chosen {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.choice.is-chosen .choice-label::before {
+  content: "\2713  ";
+  color: var(--accent);
+}
+
+.learned {
+  border-color: var(--line-strong);
+  background: var(--raised);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--accent);
+}
+
+.switch[aria-checked="true"] span {
+  background: var(--on-accent);
+}
+
+.diagram rect {
+  fill: var(--card-solid);
+  stroke: var(--line-strong);
+}
+
+.diagram .is-new rect {
+  stroke: var(--accent);
+}
+
+.node-title,
+.node-detail,
+.edge-label {
+  font-family: var(--font-body);
+}
+
+.diff {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.sessions li {
+  border-left-color: var(--line-strong);
+}
+
+.toast {
+  background: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.8);
+}
+
+.empty {
+  border-color: var(--line-strong);
+}
+
+.project-card {
+  overflow: hidden;
+  align-content: start;
+}
+
+.project-card-name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: var(--line-strong);
+    background: var(--raised);
+  }
+}
+
+.constellation {
+  display: block;
+  width: calc(100% + 36px);
+  height: 60px;
+  margin: -18px -18px 6px;
+  border-bottom: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.constellation line {
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+}
+
+.constellation circle {
+  fill: var(--ink-2);
+}
+
+.constellation circle.is-lead {
+  fill: var(--mark);
+}

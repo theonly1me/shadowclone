@@ -1,0 +1,61 @@
+export const handoff = {
+  branch: "feat/rate-limits",
+  head: "a41c9e2",
+  next: "Return Retry-After from the limiter, then add the header test.",
+  waiting: "D1 and D2 wait for the owner. Build continues with the recommended options.",
+  changed: [
+    {
+      path: "src/limits/slidingWindow.ts",
+      intent: "New. Counts requests for each key in a 60 s sliding window in Redis.",
+      added: 58,
+      removed: 0,
+      diff: [
+        "+export async function takeToken(options: { key: string; limit: number }) {",
+        "+  const windowStart = Date.now() - 60_000;",
+        "+  const count = await redis.zcount(options.key, windowStart, \"+inf\");",
+        "+  if (count >= options.limit) return { allowed: false, retryAfter: 60 };",
+        "+  await redis.zadd(options.key, Date.now(), crypto.randomUUID());",
+        "+  return { allowed: true };",
+        "+}",
+      ],
+    },
+    {
+      path: "src/routes/partner/middleware.ts",
+      intent: "Calls the limiter before each partner route.",
+      added: 14,
+      removed: 2,
+      diff: [
+        " export const partnerChain = [",
+        "   authenticateKey,",
+        "-  logRequest,",
+        "+  limitByKey({ limit: 600 }),",
+        "+  logRequest,",
+        " ];",
+      ],
+    },
+    {
+      path: "src/limits/slidingWindow.test.ts",
+      intent: "Tests the window edge, a burst of 601 requests, and the Redis timeout.",
+      added: 71,
+      removed: 0,
+      diff: [
+        "+test(\"the 601st request in a minute gets a 429\", async () => {",
+        "+  await sendRequests({ key: \"gym-a\", count: 600 });",
+        "+  const response = await sendRequest({ key: \"gym-a\" });",
+        "+  expect(response.status).toBe(429);",
+        "+});",
+      ],
+    },
+  ],
+  read: [
+    { path: "src/routes/partner/index.ts", note: "The route table. Every partner route uses one middleware chain." },
+    { path: "src/redis/client.ts", note: "A shared client with a 50 ms command timeout. Use it again." },
+    { path: "docs/adr/007-api-keys.md", note: "Keys are per gym and hashed with SHA-256." },
+    { path: "load/partner.js", note: "The k6 script. It already sends traffic from 3 gyms." },
+  ],
+  commands: [
+    { command: "bun test src/limits", result: "14 pass, 0 fail" },
+    { command: "bun run typecheck", result: "0 errors" },
+    { command: "k6 run load/partner.js", result: "p95 118 ms with 3 gyms. A 429 after 600 a minute." },
+  ],
+};
