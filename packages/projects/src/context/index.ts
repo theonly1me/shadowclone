@@ -7,6 +7,7 @@ import { contextPointer } from "./pointer";
 import { readOriginRemote } from "./remote";
 import { linkedRemotes, linkRemote, projectForRemote, unlinkRemote } from "./remotes";
 import { commitContext, contextDirectory, ensureContext } from "./store";
+import { noHandoffYet } from "./plainText";
 import { projectState, summarizeHandoff, summarizePlan } from "./summary";
 import type { ContextSummary } from "../contextViews";
 
@@ -82,17 +83,20 @@ export function summarizeContext(options: Store & { readonly projectId: string }
   const view = openContext(options);
   const project = withWorkspace({ ...options, id: options.projectId, run: (work) => readProject(work) });
   const markdown = (folder: string) => view.files.filter((file) => file.startsWith(`${folder}/`) && file.endsWith(".md"));
-  const handoffs = markdown("sessions").map((file) => summarizeHandoff({ directory: view.directory, file }));
+  const handoffs = markdown("sessions")
+    .map((file) => summarizeHandoff({ directory: view.directory, file }))
+    .sort((left, right) => right.modified.localeCompare(left.modified));
+  const written = view.files.includes("project.md") ? projectState(readContextFile({ directory: view.directory, file: "project.md" })) : null;
   return {
     projectId: view.projectId,
     name: view.name,
     goal: project.goal,
     directory: view.directory,
     pointer: contextPointer({ name: view.name, directory: view.directory }),
-    state: view.files.includes("project.md") ? projectState(readContextFile({ directory: view.directory, file: "project.md" })) : null,
+    state: written ?? handoffs[0]?.excerpt ?? (view.files.includes("project.md") ? noHandoffYet : null),
     remotes: [...view.remotes],
     plans: markdown("plans").map((file) => summarizePlan({ directory: view.directory, file })),
-    handoffs: handoffs.sort((left, right) => right.modified.localeCompare(left.modified)).slice(0, 8),
+    handoffs: handoffs.slice(0, 8),
     files: [...view.files],
   };
 }

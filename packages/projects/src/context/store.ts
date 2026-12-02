@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { projectText } from "../content";
+import { noHandoffYet } from "./plainText";
 import { changedFiles, commitAll, runGit } from "./git";
 import { redactChangedFiles } from "./files";
 
@@ -10,7 +11,7 @@ export function contextDirectory(options: { readonly directory: string; readonly
 
 function seedFiles(project: { readonly name: string; readonly goal: string }): Readonly<Record<string, string>> {
   return {
-    "project.md": `# ${projectText(project.name)}\n\n${projectText(project.goal)}\n\n## Where it is now\n\nNo session has written a handoff yet.\n`,
+    "project.md": `# ${projectText(project.name)}\n\n${projectText(project.goal)}\n\n## Where it is now\n\n${noHandoffYet}\n`,
     "instructions.md": "# Instructions\n\nRules that every agent follows in this project.\n",
     "decisions.md": "# Decisions\n\nNewest first. Each entry has its date and its reason.\n",
     "plans/.gitkeep": "",

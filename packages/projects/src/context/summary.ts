@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import type { HandoffSummary, PlanSummary } from "../contextViews";
+import { noHandoffYet, plainText } from "./plainText";
 
 const decisionFence = /```decision[ \t]+(\S+)[^\n]*\n([^\n]*)\n([\s\S]*?)```/g;
 
@@ -45,7 +46,7 @@ export function summarizeHandoff(options: { readonly directory: string; readonly
   return {
     file: options.file,
     title: firstHeading(text) ?? path.basename(options.file, ".md"),
-    excerpt: (paragraph ?? "").replace(/\s+/g, " ").slice(0, 280),
+    excerpt: plainText(paragraph ?? "").slice(0, 280),
     modified: statSync(full).mtime.toISOString(),
   };
 }
@@ -53,5 +54,6 @@ export function summarizeHandoff(options: { readonly directory: string; readonly
 export function projectState(text: string): string | null {
   const section = /^##\s+Where it is now\s*\n([\s\S]*?)(?=\n##\s|(?![\s\S]))/m.exec(text)?.[1] ?? "";
   const paragraph = section.split(/\n\s*\n/).map((block) => block.trim()).find(Boolean);
-  return paragraph ? paragraph.replace(/\s+/g, " ") : null;
+  const state = paragraph ? plainText(paragraph) : null;
+  return state === noHandoffYet ? null : state;
 }
