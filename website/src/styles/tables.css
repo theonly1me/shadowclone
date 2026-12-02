@@ -1,0 +1,89 @@
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0 10px 10px 0;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dark);
+  background: var(--paper-warm);
+  box-shadow: 8px 8px 0 var(--violet-deep);
+}
+
+.data-table caption {
+  padding-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: left;
+  color: var(--ink-2);
+}
+
+.data-table :is(th, td) {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 2px dashed var(--paper-shade);
+}
+
+.data-table thead th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+  color: var(--paper-warm);
+  background: #000;
+  border-bottom: 0;
+}
+
+.data-table tbody th {
+  font-weight: 700;
+}
+
+.data-table .number {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.data-table tr.is-ours :is(th, td) {
+  font-weight: 700;
+  color: #000;
+  background: var(--violet);
+  border-bottom-color: var(--violet);
+}
+
+html[data-theme="cutout"] .data-table a {
+  color: var(--violet-deep);
+}
+
+html[data-theme="cutout"] .data-table code {
+  font-size: 0.9em;
+}
+
+.compare-table {
+  min-width: 920px;
+  font-size: 14px;
+}
+
+.compare-table tbody th {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .data-table {
+    font-size: 14px;
+  }
+
+  .data-table :is(th, td) {
+    padding: 10px;
+  }
+
+  .data-table:not(.compare-table) {
+    min-width: 560px;
+  }
+}

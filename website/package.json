@@ -1,0 +1,12 @@
+{
+  "name": "@shadowclone/website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun run build/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shadowclone/design": "workspace:*"
+  }
+}

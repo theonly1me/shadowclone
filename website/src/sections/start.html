@@ -1,0 +1,36 @@
+        <section class="section" id="start" aria-labelledby="start-label">
+          <h2 id="start-label">Quick start</h2>
+          <p class="headline">Paste one line. Your agent does the rest.</p>
+          <p class="lead">Paste this prompt into Claude Code, Codex, Cursor, Pi, Antigravity, or OpenCode. The agent installs and configures shadowclone in about 5 minutes.</p>
+          <div class="prompt-line prompt-line-large">
+            <code>Set up shadowclone: https://raw.githubusercontent.com/theonly1me/shadowclone/main/plugins/shadowclone/skills/setup-shadowclone/SKILL.md</code>
+            <button class="button-primary" type="button">Copy prompt</button>
+          </div>
+          <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+          <p>You answer the consent questions and pick skills in the browser:</p>
+          <ol class="steps">
+            <li><span>It installs the CLI, and the plugin in Claude Code or Codex.</span></li>
+            <li><span>It asks if shadowclone can learn from your past sessions, keep skills in sync, and keep learning in the background.</span></li>
+            <li><span>It opens the skill page, where you pick skills and select <strong>Equip</strong>.</span></li>
+            <li><span>It learns from your past sessions while you pick skills, if you agreed.</span></li>
+          </ol>
+          <p>Then start your first project in a repository:</p>
+          <div class="command-stack">
+            <div class="prompt-line">
+              <code>shadowclone project create "Kitebird" "A booking app for small climbing gyms"</code>
+              <button class="button-ghost copy-button" type="button">Copy</button>
+            </div>
+            <div class="prompt-line">
+              <code>shadowclone project open</code>
+              <button class="button-ghost copy-button" type="button">Copy</button>
+            </div>
+          </div>
+          <details class="manual-install">
+            <summary>Install by hand</summary>
+            <pre><code>npm install -g @shadowclone/cli
+shadowclone init
+shadowclone wizard</code></pre>
+            <p>To add the plugin in Claude Code, run <code>/plugin marketplace add theonly1me/shadowclone</code>, then <code>/plugin install shadowclone@shadowclone</code>.</p>
+            <p>In Codex, run <code>codex plugin marketplace add theonly1me/shadowclone</code>, then <code>codex plugin add shadowclone@shadowclone</code>.</p>
+          </details>
+        </section>

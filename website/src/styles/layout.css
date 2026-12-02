@@ -1,0 +1,151 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html[data-theme="cutout"] {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html[data-theme="cutout"] body {
+  margin: 0;
+  min-height: 100vh;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="cutout"] {
+    scroll-behavior: smooth;
+  }
+}
+
+html[data-theme="cutout"] img {
+  max-width: 100%;
+}
+
+html[data-theme="cutout"] a {
+  color: var(--lilac);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="cutout"] :is(a, button, summary, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+html[data-theme="cutout"] :is(a, button):focus:not(:focus-visible) {
+  outline: none;
+}
+
+.wrap {
+  width: min(1120px, 100% - 64px);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 8px 14px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  color: #000;
+  background: var(--paper-warm);
+  transform: translateY(-160%);
+}
+
+html[data-theme="cutout"] .skip-link {
+  color: #000;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+html[data-theme="cutout"] .bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+html[data-theme="cutout"] .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.bar nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+html[data-theme="cutout"] .bar nav a {
+  display: inline-block;
+  padding: 6px 12px;
+  text-decoration: none;
+}
+
+html[data-theme="cutout"] :is(.button, a.button-primary, a.button-outline) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+html[data-theme="cutout"] button {
+  cursor: pointer;
+}
+
+html[data-theme="cutout"] main {
+  display: grid;
+}
+
+html[data-theme="cutout"] :is(.hero, .section, .footer-inner) > * {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  html[data-theme="cutout"] .bar nav .nav-section {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  html[data-theme="cutout"] .bar {
+    padding-inline: 0;
+  }
+
+  html[data-theme="cutout"] body {
+    font-size: 16px;
+  }
+}

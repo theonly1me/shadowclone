@@ -1,0 +1,97 @@
+.hero {
+  display: grid;
+  gap: 22px;
+  padding-block: 56px 72px;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+html[data-theme="cutout"] .hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(46px, 9vw, 104px);
+}
+
+html[data-theme="cutout"] .hero h1.ransom {
+  max-width: 12em;
+  font-size: clamp(40px, 7.4vw, 88px);
+}
+
+.hero-lead {
+  max-width: 34em;
+  margin: 0;
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding-top: 6px;
+}
+
+html[data-theme="cutout"] .hero-actions .button {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 18px;
+}
+
+.hero-note {
+  max-width: 40em;
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #000;
+  box-shadow: 8px 8px 0 var(--violet-deep);
+  transform: rotate(-0.5deg);
+}
+
+.shot:nth-of-type(even) img {
+  transform: rotate(0.5deg);
+}
+
+.shot figcaption {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+html[data-theme="cutout"] .shot-hero {
+  margin-top: 28px;
+}
+
+html[data-theme="cutout"] .shot-hero img {
+  box-shadow: 10px 10px 0 var(--violet), 20px 20px 0 #000;
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 32px 48px;
+  }
+
+  html[data-theme="cutout"] .hero-actions .button {
+    width: 100%;
+  }
+
+  html[data-theme="cutout"] .shot-hero img {
+    box-shadow: 6px 6px 0 var(--violet), 12px 12px 0 #000;
+  }
+}

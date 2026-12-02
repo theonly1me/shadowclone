@@ -1,0 +1,81 @@
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-grid-tight {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+}
+
+.feature-grid-pairs {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+}
+
+.feature-grid li {
+  display: grid;
+  filter: drop-shadow(6px 6px 0 var(--violet-deep));
+}
+
+html[data-theme="cutout"] .feature-grid .project-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 26px 26px 22px;
+  line-height: 1.55;
+}
+
+html[data-theme="cutout"] .feature-grid .project-card-name {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+html[data-theme="cutout"] .project-card p {
+  margin: 0;
+  color: var(--ink-dark);
+}
+
+html[data-theme="cutout"] .project-card code {
+  padding: 1px 5px;
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+  background: rgba(21, 18, 28, 0.08);
+}
+
+html[data-theme="cutout"] .project-card .prompt-line code {
+  flex-basis: 8em;
+  padding: 0;
+  background: transparent;
+}
+
+html[data-theme="cutout"] .project-card a {
+  color: var(--violet-deep);
+}
+
+html[data-theme="cutout"] .project-card :focus-visible {
+  outline-color: var(--violet-deep);
+}
+
+.privacy-list {
+  display: grid;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+html[data-theme="cutout"] .privacy-list .needs-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 4px;
+}
+
+html[data-theme="cutout"] .privacy-list .tag {
+  font-family: var(--font-mono);
+}

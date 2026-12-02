@@ -1,0 +1,40 @@
+        <section class="section" id="reviews" aria-labelledby="reviews-label">
+          <h2 id="reviews-label">Reviews</h2>
+          <p class="headline">Reviews on your machine and on GitHub</p>
+          <p class="lead">Each finding has evidence checked against the source. You choose where the review runs.</p>
+          <ul class="project-list feature-grid">
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Review a pull request</h3>
+                <p>Run a local review with your Claude subscription. The reviewer combines repository standards, mechanical checks, and code analysis. The result stays in a local file.</p>
+                <div class="prompt-line">
+                  <code>shadowclone review 123</code>
+                  <button class="button-ghost copy-button" type="button">Copy</button>
+                </div>
+                <p>Run <code>shadowclone review --base main</code> to review committed branch changes before you open a PR.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Read a guided review</h3>
+                <p>Equip <code>guided-pr-review</code> and <code>shadowclone-review</code>, then ask your agent:</p>
+                <div class="prompt-line">
+                  <code>Use guided-pr-review to review PRs 1, 2, and 3.</code>
+                  <button class="button-ghost copy-button" type="button">Copy</button>
+                </div>
+                <p>The guide has the actual diffs, behavior traces, and a reading order. You form your own review, then you reveal the agent's findings.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Review in the cloud</h3>
+                <p>Comment <code>@&lt;bot&gt; review</code> on a pull request, also on one from a fork. The Actions bot posts its findings on GitHub under its own identity.</p>
+                <p>The bot reads your API key from a GitHub environment, and shadowclone never sees it.</p>
+              </article>
+            </li>
+          </ul>
+          <p class="more">
+            <a href="https://github.com/theonly1me/shadowclone/blob/main/docs/guides/reviews.md">Reviews guide</a>
+            <a href="https://github.com/theonly1me/shadowclone/blob/main/docs/guides/actions-bot.md">Actions bot guide</a>
+          </p>
+        </section>

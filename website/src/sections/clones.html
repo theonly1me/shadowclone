@@ -1,0 +1,44 @@
+        <section class="section" id="clones" aria-labelledby="clones-label">
+          <h2 id="clones-label">Clones</h2>
+          <p class="headline">A clone works while you are away</p>
+          <p class="lead">Ask for a fix, and a clone works as you. It stops when its draft pull request has green CI.</p>
+          <ul class="project-list feature-grid feature-grid-pairs">
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Ask, and it works as you</h3>
+                <p>Tell your agent "start a clone to fix the flaky date parser test". Claude Code or Codex works with your skills, on your Claude or ChatGPT plan or a key.</p>
+                <p>The pull request shows your name.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Runs on your machine</h3>
+                <p>Each clone runs in a fresh Docker container on a machine that you own. Your tokens stay in a file on that machine.</p>
+                <p>Clones never push to the default branch, and each commit names the agent.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Set it up with one sentence</h3>
+                <p>Ask your agent to "set up shadowclone clones for this repository." You approve your skills and paste two tokens.</p>
+              </article>
+            </li>
+            <li>
+              <article class="project-card">
+                <h3 class="project-card-name">Reach your work from your phone</h3>
+                <p>The hub puts your clones and projects behind Tailscale Funnel as an MCP connector. Ask Claude on your phone what your clones are doing.</p>
+              </article>
+            </li>
+          </ul>
+          <figure class="terminal">
+            <pre><code>$ shadowclone clone start --repo you/app "fix the flaky date parser test"
+Queued clone k3x9m2qa for you/app: fix the flaky date parser test
+$ shadowclone clone list
+k3x9m2qa done you/app shadowclone/k3x9m2qa #43 2026-10-18T14:02:11Z fix the flaky date parser test</code></pre>
+            <figcaption>Start a clone, then check it. This one finished with pull request #43.</figcaption>
+          </figure>
+          <p class="more">
+            <a href="https://github.com/theonly1me/shadowclone/blob/main/docs/guides/clones.md">Clones guide</a>
+            <a href="https://github.com/theonly1me/shadowclone/blob/main/docs/guides/hub.md">Hub guide</a>
+          </p>
+        </section>

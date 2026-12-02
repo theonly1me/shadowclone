@@ -1,0 +1,49 @@
+        <section class="section" id="results" aria-labelledby="results-label">
+          <h2 id="results-label">Results</h2>
+          <p class="headline">Learning scored above existing user skills on all four models</p>
+          <p class="lead">Across 24 fixed tasks, shadowclone learning scored above existing user skills on all four models. Scores measure preference adherence on synthetic tasks.</p>
+          <ul class="stats">
+            <li><span class="count">24</span> fixed tasks</li>
+            <li><span class="count">4</span> models</li>
+            <li><span class="count">72</span> sessions for each setup and model</li>
+          </ul>
+          <div class="table-scroll" role="region" aria-labelledby="results-caption" tabindex="0">
+            <table class="data-table">
+              <caption id="results-caption">Preference adherence by setup and model</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Setup</th>
+                  <th scope="col" class="number">GPT 6.1 Sol</th>
+                  <th scope="col" class="number">GPT 6 Luna</th>
+                  <th scope="col" class="number">Claude Sonnet 5.5</th>
+                  <th scope="col" class="number">Claude Opus 5.5</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Agent alone</th>
+                  <td class="number">77.3%</td>
+                  <td class="number">59.0%</td>
+                  <td class="number">56.5%</td>
+                  <td class="number">53.2%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Existing user skills</th>
+                  <td class="number">85.2%</td>
+                  <td class="number">80.6%</td>
+                  <td class="number">76.4%</td>
+                  <td class="number">73.6%</td>
+                </tr>
+                <tr class="is-ours">
+                  <th scope="row">Existing skills + shadowclone learning</th>
+                  <td class="number">89.4%</td>
+                  <td class="number">83.3%</td>
+                  <td class="number">90.0%</td>
+                  <td class="number">82.9%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine-print">These results support a bounded claim about preference delivery on synthetic tasks. They do not measure task success, code quality, or production throughput.</p>
+          <p class="more"><a href="https://github.com/theonly1me/shadowclone/blob/main/evals.md">Read the setups, methods, and limits</a></p>
+        </section>

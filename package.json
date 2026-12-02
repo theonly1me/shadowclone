@@ -6,7 +6,8 @@
   "workspaces": [
     "packages/*",
     "evals",
-    "tooling"
+    "tooling",
+    "website"
   ],
   "scripts": {
     "start": "bun run packages/cli/src/main.ts",
