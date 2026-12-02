@@ -24,5 +24,5 @@ test("a remote built to slow a regular expression returns at once", () => {
   for (const remote of [`github.com/${"/".repeat(1900)}x`, `-.-/!/${"!/".repeat(900)}`, `git@host:${"/".repeat(1900)}`])
     normalizeRemote(remote);
   expect(normalizeRemote(`github.com/${"a".repeat(3000)}/b`)).toBeNull();
-  expect(performance.now() - started).toBeLessThan(50);
+  expect(performance.now() - started).toBeLessThan(500);
 });

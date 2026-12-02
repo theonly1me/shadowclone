@@ -29,7 +29,13 @@ jobs:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-${{ github.job }}-${{ github.sha }}
           restore-keys: turbo-${{ runner.os }}-${{ github.job }}-
-      - run: bun install --frozen-lockfile
+      - id: install
+        run: bun install --frozen-lockfile
+        timeout-minutes: 3
+        continue-on-error: true
+      - if: steps.install.outcome == 'failure'
+        run: bun install --frozen-lockfile
+        timeout-minutes: 5
       - run: bun run typecheck
       - run: bun run lint
       - run: bun run knip
@@ -52,7 +58,13 @@ jobs:
           path: .turbo/cache
           key: turbo-${{ runner.os }}-${{ github.job }}-${{ github.sha }}
           restore-keys: turbo-${{ runner.os }}-${{ github.job }}-
-      - run: bun install --frozen-lockfile
+      - id: install
+        run: bun install --frozen-lockfile
+        timeout-minutes: 3
+        continue-on-error: true
+      - if: steps.install.outcome == 'failure'
+        run: bun install --frozen-lockfile
+        timeout-minutes: 5
       - name: Install Linux sandbox support
         if: runner.os == 'Linux'
         run: |
