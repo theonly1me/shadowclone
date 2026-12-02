@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.56](https://github.com/theonly1me/shadowclone/compare/v0.0.55...v0.0.56) (2026-12-02)
+
+
+### Fixes
+
+* fill the first worker seat, bind step claims to members, and reissue missed invitations ([#315](https://github.com/theonly1me/shadowclone/issues/315)) ([47a83ce](https://github.com/theonly1me/shadowclone/commit/47a83ce358db18a42d468a297477a2c5ba47b559))
+
 ## [0.0.55](https://github.com/theonly1me/shadowclone/compare/v0.0.54...v0.0.55) (2026-12-02)
 
 
