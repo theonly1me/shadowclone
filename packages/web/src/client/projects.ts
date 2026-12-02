@@ -1,3 +1,5 @@
+import { watchHeadings, watchSelects } from "@shadowclone/design/browser";
+import "./cutoutProduct.css";
 import { bindCopyButtons } from "./app/html";
 import { renderHome } from "./app/home";
 import { renderPlan } from "./app/plan";
@@ -18,3 +20,6 @@ async function show(): Promise<void> {
 }
 
 show().catch(showError);
+
+watchHeadings();
+watchSelects();

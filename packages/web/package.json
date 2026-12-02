@@ -14,6 +14,7 @@
     "@shadowclone/builds": "workspace:*",
     "@shadowclone/clones": "workspace:*",
     "@shadowclone/core": "workspace:*",
+    "@shadowclone/design": "workspace:*",
     "@shadowclone/environment": "workspace:*",
     "@shadowclone/learning": "workspace:*",
     "@shadowclone/projects": "workspace:*",

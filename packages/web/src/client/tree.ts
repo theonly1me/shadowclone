@@ -100,7 +100,12 @@ function drawNode(options: { readonly group: SVGGElement; readonly node: Positio
     const gem = svgElement("circle");
 
     gem.setAttribute("r", "26");
-    container.append(gem);
+    const mark = svgElement("image");
+    const markUrl = document.querySelector(".brand img")?.getAttribute("src") ?? "";
+    for (const [name, value] of Object.entries({ href: markUrl, x: "-16", y: "-16", width: "32", height: "32", class: "map-node-mark" })) {
+      mark.setAttribute(name, value);
+    }
+    container.append(gem, mark);
   } else {
     const gem = svgElement("rect");
 

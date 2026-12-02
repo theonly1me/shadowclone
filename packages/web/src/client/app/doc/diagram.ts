@@ -7,17 +7,17 @@ let sequence = 0;
 let loading: Promise<MermaidApi> | null = null;
 
 const themeVariables = {
-  darkMode: true,
-  background: "#10121b",
-  primaryColor: "#171923",
-  primaryBorderColor: "#b6a2ee",
-  primaryTextColor: "#e5e4ed",
-  secondaryColor: "#10121b",
-  tertiaryColor: "#10121b",
-  lineColor: "#929bb3",
-  textColor: "#e5e4ed",
-  fontFamily: "system-ui, sans-serif",
-  fontSize: "14px",
+  darkMode: false,
+  background: "#ece5d8",
+  primaryColor: "#ffffff",
+  primaryBorderColor: "#000000",
+  primaryTextColor: "#15121c",
+  secondaryColor: "#b6a2ee",
+  tertiaryColor: "#ece5d8",
+  lineColor: "#15121c",
+  textColor: "#15121c",
+  fontFamily: "Archivo, system-ui, sans-serif",
+  fontSize: "15px",
 };
 
 function isMermaid(value: unknown): value is MermaidApi {

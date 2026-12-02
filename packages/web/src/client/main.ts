@@ -1,3 +1,5 @@
+import { watchHeadings, watchSelects } from "@shadowclone/design/browser";
+import "./cutoutProduct.css";
 import { buildViewSchema } from "../protocol";
 import { request } from "./api";
 import { openCustomEditor, saveCustomSkill } from "./custom";
@@ -155,3 +157,6 @@ initializeTree();
 initializeIdentity();
 initializeCustomGeneration();
 perform(() => loadBuild(scope.success ? scope.data : "global")).catch(reportError);
+
+watchHeadings();
+watchSelects();
