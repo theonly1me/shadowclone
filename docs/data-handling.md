@@ -216,6 +216,8 @@ Creating a project stores its goal, working directory and chosen roles in a priv
 
 Live session hooks require existing live consent. Attaching a role gives the chosen native session a one-use invitation. Its model can see that invitation and its member key. Stored member keys and invitations use hashes. Member tools need the key on each request. Local project launch needs a separate choice from the owner. The native agent can contact its configured provider.
 
+With live sessions on, a Claude Code or Codex session that starts in a checkout of a linked repository joins the project as a worker. The catalog stores its live session ID, its start time, and the checkout folder. The project database stores a one-line update for the lead when a worker joins, takes, finishes, or gives back a step, or ends its session. An update holds the worker's role or the session name, and the step text.
+
 For an IDE seat, the owner issues a one-time code from the local board or CLI. The code expires in five minutes. The selected agent sees the code when the owner gives it the join instruction. The database stores only its digest. This path needs no live hook or transcript capture.
 
 Each project also has a context folder, a private Git repository at `~/.shadowclone/projects/<project-id>/context/`. It holds Markdown that the owner and the agents write: the project file, the instructions, plans, decisions, handoffs, and reference files. Shadowclone redacts recognized secrets before each commit. It never pushes the folder. An owner who adds a remote pushes it with Git.

@@ -1,6 +1,6 @@
 ---
 name: shadowclone-projects
-description: 'Use when work starts in a repository that may belong to a shadowclone project. Also use it when local coding sessions must work together. Requests include "continue the project", "pick up where we left off", "ask Codex to check this", and "let me talk to the worker". Reads the project context by path, writes a handoff, and uses the shadowclone project tools to delegate and read replies. Not for taking a change through pull request checks (use `shadowclone-work`).'
+description: 'Use when work starts in a repository that may belong to a shadowclone project. Also use it when local coding sessions must work together. Requests include "continue the project", "pick up where we left off", "ask Codex to check this", and "add more workers". Reads the project context by path, writes a handoff, and uses the shadowclone project tools to delegate and read replies. Not for taking a change through pull request checks (use `shadowclone-work`).'
 metadata:
   shadowclone-category: workflow
   shadowclone-section: workflow
@@ -18,7 +18,8 @@ A project holds the shared context and the live work of its sessions. Any agent 
 1. Did you check for a project before task work? Run `shadowclone project here`, or call `shadowclone_project_context` with operation `here`.
 2. Did you read only the context files that the task needs, and take the plan step before you started it?
 3. Before you stop, did you write a handoff in `sessions/`?
-4. For live work, did you use the owner's selected role and project, and keep session credentials in the selected session?
+4. For live work, did you use the role that the project gave you, and keep session credentials in that session?
+5. As a worker, did you send the lead a short update for each step that you took, finished, or gave back?
 
 ## Process
 
@@ -44,9 +45,12 @@ A project holds the shared context and the live work of its sessions. Any agent 
 4. In T3 Code, use its provider picker or its authorized orchestration tools to open a thread. Check that the thread has the local shadowclone MCP server.
 5. For a hookless agent, the owner selects **IDE agent (MCP)** and **Get join code**. Use the owner's code or native hook invitation with operation `join`. Keep the returned member key out of chat replies and project files.
 6. Read the project with `shadowclone_project_work` and action `read`. Use the project ID and member key from the join.
-7. As lead, use session operation `start` for a missing worker when the owner enabled local launch. Give the worker one bounded step with work action `assign`. Reuse the request ID when you retry the same action.
-8. As worker, read `inbox`, acknowledge the event with `ack`, then `claim` and `report` on its thread.
-9. Send direct replies with `message`, the incoming thread ID, and `replyTo`. Use `ask` for an owner decision. Use `wait` for more messages during an active turn.
+7. A project has one lead and any number of workers. A Claude Code or Codex session that starts in a linked repository joins as a worker on its own, such as `worker-3`. Its start note gives the invitation.
+8. As lead, you own the result. The owner talks to you. Pass each worker the context from the owner that its step needs, with work action `thread` or `assign` and the worker's role as `recipient`. Reuse the request ID when you retry the same action.
+9. As lead, read the updates that workers send to the project chat. Do not poll workers unless the owner asks. Use session operation `start` with a worker role only when the owner enabled local launch.
+10. As worker, take steps from the board. Send the lead a short `message` in the project chat when you finish a step or when something blocks you. The board also tells the lead each time that you take, finish, or give back a step.
+11. As worker, read `inbox`, acknowledge the event with `ack`, then `claim` and `report` on its thread. Ask the lead, not the owner, for context.
+12. Send direct replies with `message`, the incoming thread ID, and `replyTo`. Use `ask` for an owner decision. Use `wait` for more messages during an active turn.
 
 ## Example
 
@@ -67,4 +71,4 @@ A project holds the shared context and the live work of its sessions. Any agent 
 
 - The project name, or the line that says no project links the repository.
 - The context files that you read, and the path of the handoff that you wrote.
-- For live work, the worker's result, its thread title, and each pending decision.
+- For live work, your role, each worker's result and thread title, and each pending decision.

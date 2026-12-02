@@ -50,9 +50,19 @@ Run `shadowclone project open`. The start page lists what needs you across all p
 
 ![A completed worker thread, the owner decision, and the accepted plan revision](../assets/local-projects.png)
 
-## Delegate between two live sessions
+## Work with many agents at once
 
-The **Sessions** view connects a lead and a worker on this machine. The lead can give the worker a step and report the result.
+A project has one lead and any number of workers. Each one can be Claude Code, Codex, or an IDE agent such as Cursor.
+
+- **You talk to the lead.** Give the lead your context and goals. The lead passes each worker the context that its step needs, and it owns the result.
+- **Workers join on their own.** Turn on live sessions. Then a Claude Code or Codex session that starts in a checkout of a linked repository joins as a new worker, such as `worker-3`. Its start note gives it the invitation. A worker can use its own checkout or worktree.
+- **Add an IDE agent.** Select **Add an IDE agent worker** on the **Sessions** view, or run `shadowclone project add-worker <id> mcp`. Give the one-time code to the agent.
+- **Workers report on their own.** The lead gets a one-line update in project chat for each change. A change is a worker that joins, takes a step, finishes a step, gives a step back, or ends its session. The lead does not poll the workers unless you ask.
+- **Remove a worker.** Select **Remove** on an added worker. Its threads stay in the history.
+
+shadowclone does not create branches or worktrees for workers. Claims stop two agents from taking the same step, but not from editing the same files. Decide how workers share the repository, and tell the lead.
+
+The live pair from [`shadowclone live pair`](hub.md#let-two-sessions-talk) stays between the lead and the first worker. Other workers use project threads.
 
 ### Stay in your IDE
 
@@ -61,9 +71,9 @@ Ask your agent, “Use shadowclone Projects and have Codex check the cart calcul
 1. In a project, select **IDE agent (MCP)** for any role that uses an existing IDE thread.
 2. On the same machine, configure that agent to run the local MCP server with command `shadowclone` and argument `mcp`.
 3. Select **Get join code** on the intended seat. Paste the instruction into that agent's private session. It expires after five minutes.
-4. Keep talking in the same IDE. The lead assigns the step. The worker uses its inbox, claims the step and reports the result.
+4. Keep talking to the lead. The lead assigns the step. The worker uses its inbox, claims the step and reports the result.
 
-You can also run `shadowclone project invite <id> <lead|worker>` in your terminal. Issuing another code replaces the unused code. Detaching the seat revokes its member key. This connection works with live session capture off. The selected agent and its provider can see the code you give them.
+You can also run `shadowclone project invite <id> <role>` in your terminal, with a role such as `lead`, `worker`, or `worker-2`. Issuing another code replaces the unused code. Detaching the seat revokes its member key. This connection works with live session capture off. The selected agent and its provider can see the code you give them.
 
 | Host | Start or reuse your agent |
 | --- | --- |
@@ -78,24 +88,24 @@ If the IDE shows a tool approval, approve the requested Projects operation in th
 
 1. Install the shadowclone MCP plugin in Claude Code and Codex.
 2. Run `shadowclone live enable`. Live hooks record session status and the last agent message. Your connected hub can already read these summaries.
-3. Start or restart the two native sessions in the same directory. If you use Codex, approve the installed hooks.
+3. Start or restart the native sessions in a checkout of the repository. If you use Codex, approve the installed hooks.
 4. Run `shadowclone project open` in that directory. Select **Start a project here**. Enter a name and a task, such as “Find the checkout delay and test the fix.”
-5. Choose the lead and worker engines. Either engine can lead. To start a missing session, select **Allow local agent launches**.
+5. Choose the lead and first worker engines. Either engine can lead. To start a missing session, select **Allow local agent launches**.
 6. Select **Create project**. For each role, choose the intended session and select **Attach session**. Or select **Start here** to run that engine in tmux.
 7. Send “Read my project inbox” in each attached native session. Its next top-level hook gives that agent a private invitation. Keep the invitation in that session.
-8. Message the lead in **Project chat**. Ask it to investigate the delay and assign the reproduction to the worker. Give each agent separate files if both will edit.
+8. Message the lead in **Project chat**. Ask it to investigate the delay and assign the reproduction to a worker.
 
 The lead can assign steps under your goal. A change of scope needs your decision. Native permission and login prompts stay in the original terminal. A project-launched agent uses its own provider account.
 
 ### Follow a thread
 
-Select a thread to see its recipient, messages, and assignment state. **Talk to the worker** opens a separate topic with the same worker. A worker report links back to its source from project chat. An idle native session receives queued messages on its next hook or inbox poll. Return to that session to start another turn.
+Select a thread to see its recipient, messages, and assignment state. **Talk to the lead** opens a separate topic with the lead. A worker report links back to its source from project chat. An idle native session receives queued messages on its next hook or inbox poll. Return to that session to start another turn.
 
 Answer a project decision in **Decisions** or in the terminal view. Opening another view preserves the lead and the conversation. Select a file to read its saved revision. Documents that sessions publish live in `~/.shadowclone/projects/<project-id>/library/`.
 
 ## Use the terminal or native chat
 
-- Run `shadowclone project tui` to create or choose a project with the keyboard. Enter `refresh` to see new replies. Enter `quit` to leave both agents running.
+- Run `shadowclone project tui` to create or choose a project with the keyboard. Enter `refresh` to see new replies. Enter `quit` to leave the agents running.
 - Run `shadowclone project list` for local projects and available sessions. Run `shadowclone project status <id> --json` for a saved snapshot.
 - Ask your enrolled native agent to read the project, inspect a worker thread, publish a plan, or ask you for a decision. The agent uses the local shadowclone MCP tools.
 - To inspect a launched agent, use the tmux command shown under its role. Detaching from a project revokes the member credential. Reattach a replacement and explicitly reassign its unfinished work.
