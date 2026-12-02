@@ -10,19 +10,24 @@ import { runWebWizard } from "./webWizard";
 import { projectTerminal } from "./projectTerminal";
 import { contextUsage, projectContextCommand } from "./projectContext";
 import { boardUsage, projectBoardCommand } from "./projectBoard";
+import { createdSummary, createFlags } from "./projectCreate";
 
 export const projectsUsage =
-  `${contextUsage}\n${boardUsage}\nProjects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
+  `${contextUsage}\n${boardUsage}\nProjects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] [--json] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
 export async function projectCommand(args: readonly string[]) {
   const [operation = "open", id, value, ...argsLeft] = args;
   if (projectContextCommand(args) || projectBoardCommand(args)) return;
   const context = localProjects();
   switch (operation) {
     case "open": {
+      const unknownFlag = args.slice(1).find((arg) => arg.startsWith("--") && arg !== "--no-open");
+      if (unknownFlag) throw new Error(`Unknown flag ${unknownFlag}. To start the server without a browser, use --no-open.`);
       const positional = args.slice(1).filter((arg) => arg !== "--no-open");
       if (positional.length > 1) throw new Error(projectsUsage);
-      const projectId = positional[0] ? z.uuid().parse(positional[0]) : undefined;
-      return runWebWizard({ projects: true, projectId, open: !args.includes("--no-open") });
+      const [requested] = positional;
+      if (requested && !z.uuid().safeParse(requested).success)
+        throw new Error(`"${requested}" is not a project ID. Run shadowclone project list to see your project IDs.`);
+      return runWebWizard({ projects: true, projectId: requested, open: !args.includes("--no-open") });
     }
     case "tui":
       return projectTerminal(id);
@@ -33,45 +38,10 @@ export async function projectCommand(args: readonly string[]) {
       return;
     case "create": {
       if (!id || !value) throw new Error(projectsUsage);
-      const flags = new Map<string, string>();
-      let allowStart = false;
-      for (let i = 0; i < argsLeft.length; i++) {
-        const flag = argsLeft[i];
-        if (flag === "--allow-start") {
-          allowStart = true;
-          continue;
-        }
-        const next = argsLeft[++i];
-        if (
-          !flag ||
-          !["--root", "--lead", "--worker"].includes(flag) ||
-          !next ||
-          next.startsWith("--")
-        )
-          throw new Error(projectsUsage);
-        flags.set(flag, next);
-      }
-      const lead = projectEngine.parse(flags.get("--lead") ?? "claude");
-      const worker = projectEngine.parse(
-        flags.get("--worker") ?? (lead === "claude" ? "codex" : "claude"),
-      );
-      console.log(
-        JSON.stringify(
-          createLocalProject({
-            ...context,
-            input: {
-              name: id,
-              goal: value,
-              root: flags.get("--root") ?? process.cwd(),
-              lead,
-              worker,
-              allowStart,
-            },
-          }),
-          null,
-          2,
-        ),
-      );
+      const flags = createFlags(argsLeft);
+      if (!flags) throw new Error(projectsUsage);
+      const created = createLocalProject({ ...context, input: { name: id, goal: value, ...flags } });
+      console.log(argsLeft.includes("--json") ? JSON.stringify(created, null, 2) : createdSummary(created));
       return;
     }
     case "invite": {

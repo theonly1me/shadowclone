@@ -4,7 +4,7 @@ A project keeps the context of one piece of work for every agent that you use. O
 
 ## Start a project
 
-1. In a checkout of the repository, run `shadowclone project create "<name>" "<goal>"`. Or open `shadowclone project open` and select **Start a project here**.
+1. In a checkout of the repository, run `shadowclone project create "<name>" "<goal>"`. Or open `shadowclone project open` and select **Start a project here**. The command prints the project ID and the command that opens it. Add `--json` to print the full project record.
 2. Shadowclone links the checkout's `origin` remote to the project. To link another repository, run `shadowclone project link "<name>"` in its checkout.
 3. Shadowclone keeps the context in a private Git folder: `~/.shadowclone/projects/<project-id>/context/`.
 
