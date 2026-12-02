@@ -73,7 +73,13 @@ for (const engine of ["claude", "codex"] as const) {
         text: "Cart is empty.",
         requestId: crypto.randomUUID(),
       };
-      await expect(work(report)).rejects.toThrow("decision");
+      await work(report);
+      const leadView = z
+        .object({ events: z.array(z.object({ kind: z.string(), text: z.string() })) })
+        .parse(await f.work({ key: leadMember.key, action: { operation: "read" } }));
+      expect(leadView.events.filter((e) => e.kind === "question").map((e) => e.text)).toEqual([
+        "Keep current behavior?",
+      ]);
       await expect(
         work({ operation: "answer", ...question, text: "Yes", requestId: crypto.randomUUID() }),
       ).rejects.toThrow();

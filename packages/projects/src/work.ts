@@ -130,22 +130,19 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
     }
     case "ask": {
       const thread = getThread({ work, id: action.threadId });
-      const id = event({ work, threadId: thread.id, kind: "question", text: action.text });
+      const id = event({
+        work,
+        threadId: thread.id,
+        kind: "question",
+        text: action.text,
+        target: isWorker(actor) ? "lead" : undefined,
+      });
       db.query("INSERT INTO work.decisions VALUES(?,?,?,?,NULL)").run(
         id,
         thread.id,
         projectText(action.text),
         JSON.stringify(action.options.map(projectText)),
       );
-      if (thread.id !== projectId)
-        event({
-          work,
-          threadId: projectId,
-          kind: "question",
-          text: action.text,
-          source: id,
-          target: "lead",
-        });
       return { decisionId: id };
     }
     case "answer": {

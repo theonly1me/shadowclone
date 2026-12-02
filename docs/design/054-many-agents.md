@@ -26,6 +26,8 @@ A worker that ends its session leaves the project and gives back the board steps
 - Each worker sends updates to the lead without a request. An update goes when the worker takes a step, gives a step back, finishes a step, or ends its session. Each update is one short line in the project chat.
 - The owner sends context and messages to the lead only. The lead passes to each worker the context that it needs.
 - The lead does not poll the workers unless the owner asks.
+- A question from a worker stays in its own thread and goes to the lead once. The owner answers it on the Sessions page.
+- A worker can report its result while its question is still open. The question stays open for the owner, and the answer goes to the worker and the lead.
 
 ### Live pairing
 

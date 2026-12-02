@@ -111,11 +111,6 @@ export function updateAssignment(options: {
       const claim = action.operation === "claim";
       if (thread.state !== (claim ? "queued" : "working"))
         throw new Error("The assignment is not in the required state.");
-      if (
-        !claim &&
-        db.query("SELECT 1 FROM work.decisions WHERE threadId=? AND answer IS NULL").get(thread.id)
-      )
-        throw new Error("An owner decision is still open.");
       db.query("UPDATE work.threads SET state=? WHERE id=?").run(
         claim ? "working" : action.failed ? "failed" : "completed",
         thread.id,
