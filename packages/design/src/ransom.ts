@@ -15,24 +15,30 @@ export function letterStyle(options: { readonly code: number; readonly index: nu
   };
 }
 
-function escapeLetter(letter: string): string {
-  return letter.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
-}
+export type RansomLetter = { readonly letter: string; readonly style: LetterStyle };
 
-export function ransomMarkup(text: string): string {
+export function ransomWords(text: string): readonly (readonly RansomLetter[])[] {
   let index = 0;
   return text
     .trim()
     .split(/\s+/)
-    .map((word) => {
-      const letters = [...word].map((letter) => {
+    .map((word) =>
+      [...word].map((letter) => {
         const style = letterStyle({ code: letter.charCodeAt(0), index });
         index += 1;
-        return `<span class="r r${style.variant}" style="--tilt:${style.tilt};--lift:${style.lift};--delay:${style.delay}">${escapeLetter(letter)}</span>`;
-      });
-      return `<span class="word" aria-hidden="true">${letters.join("")}</span>`;
-    })
-    .join(" ");
+        return { letter, style };
+      }),
+    );
+}
+
+function letterNode(entry: RansomLetter): HTMLSpanElement {
+  const span = document.createElement("span");
+  span.className = `r r${entry.style.variant}`;
+  span.textContent = entry.letter;
+  span.style.setProperty("--tilt", entry.style.tilt);
+  span.style.setProperty("--lift", entry.style.lift);
+  span.style.setProperty("--delay", entry.style.delay);
+  return span;
 }
 
 function cutHeading(heading: HTMLElement): void {
@@ -41,7 +47,14 @@ function cutHeading(heading: HTMLElement): void {
   heading.dataset.ransom = "done";
   heading.setAttribute("aria-label", text.trim());
   heading.classList.add("ransom");
-  heading.innerHTML = ransomMarkup(text);
+  const words = ransomWords(text).map((letters) => {
+    const word = document.createElement("span");
+    word.className = "word";
+    word.setAttribute("aria-hidden", "true");
+    word.append(...letters.map(letterNode));
+    return word;
+  });
+  heading.replaceChildren(...words.flatMap((word, index) => (index ? [document.createTextNode(" "), word] : [word])));
 }
 
 export function cutHeadings(root: ParentNode = document): void {

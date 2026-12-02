@@ -1,0 +1,52 @@
+html[data-theme="cutout"] button,
+html[data-theme="cutout"] .button,
+html[data-theme="cutout"] .quiet-button,
+html[data-theme="cutout"] .primary-button {
+  height: 36px;
+  padding: 0 16px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--paper-warm);
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--violet);
+  transform: skewX(-10deg);
+  transition: transform 140ms var(--press), box-shadow 140ms var(--press), background-color 140ms ease;
+}
+
+html[data-theme="cutout"] .button-primary,
+html[data-theme="cutout"] .primary-button {
+  color: #000;
+  background: var(--violet);
+  box-shadow: 3px 3px 0 #fff;
+}
+
+html[data-theme="cutout"] .button-outline {
+  color: var(--ink);
+  background: transparent;
+  border-color: currentColor;
+  box-shadow: 3px 3px 0 var(--violet-deep);
+}
+
+html[data-theme="cutout"] .button-ghost {
+  color: var(--lilac);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="cutout"] :is(button, .button, .quiet-button, .primary-button):active {
+  transform: skewX(-10deg) translate(2px, 2px) scale(0.98);
+  box-shadow: 1px 1px 0 var(--violet);
+}
+
+html[data-theme="cutout"] .needs-item .button-outline {
+  color: #000;
+  box-shadow: 3px 3px 0 var(--violet);
+}

@@ -10,54 +10,6 @@
   }
 }
 
-html[data-theme="cutout"] button,
-html[data-theme="cutout"] .button,
-html[data-theme="cutout"] .quiet-button,
-html[data-theme="cutout"] .primary-button {
-  height: 36px;
-  padding: 0 16px;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #000;
-  background: var(--paper-warm);
-  border: 2px solid #000;
-  border-radius: 0;
-  box-shadow: 3px 3px 0 var(--violet);
-  transform: skewX(-10deg);
-  transition: transform 140ms var(--press), box-shadow 140ms var(--press), background-color 140ms ease;
-}
-
-html[data-theme="cutout"] .button-primary,
-html[data-theme="cutout"] .primary-button {
-  color: #000;
-  background: var(--violet);
-  box-shadow: 3px 3px 0 #fff;
-}
-
-html[data-theme="cutout"] .button-outline {
-  color: var(--ink);
-  background: transparent;
-  border-color: currentColor;
-  box-shadow: 3px 3px 0 var(--violet-deep);
-}
-
-html[data-theme="cutout"] .button-ghost {
-  color: var(--lilac);
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  text-decoration: underline 2px;
-  text-underline-offset: 4px;
-}
-
-html[data-theme="cutout"] :is(button, .button, .quiet-button, .primary-button):active {
-  transform: skewX(-10deg) translate(2px, 2px) scale(0.98);
-  box-shadow: 1px 1px 0 var(--violet);
-}
-
 @media (hover: hover) and (pointer: fine) {
   html[data-theme="cutout"] :where(button:not(.switch, .choice, .chip), .button, .quiet-button):hover,
   html[data-theme="cutout"] .button-primary:hover,
@@ -81,11 +33,6 @@ html[data-theme="cutout"] :is(button, .button, .quiet-button, .primary-button):a
     box-shadow: none;
     color: #fff;
   }
-}
-
-html[data-theme="cutout"] .needs-item .button-outline {
-  color: #000;
-  box-shadow: 3px 3px 0 var(--violet);
 }
 
 html[data-theme="cutout"] .tag {
@@ -163,55 +110,6 @@ html[data-theme="cutout"] .stages li.is-done .mark {
   border-color: var(--violet);
 }
 
-html[data-theme="cutout"] .switch,
-html[data-theme="cutout"] .switch:active {
-  width: 50px;
-  height: 26px;
-  padding: 0;
-  background: #000;
-  border: 2px solid var(--paper-warm);
-  border-radius: 0;
-  box-shadow: 3px 3px 0 var(--violet-deep);
-  transform: skewX(-12deg);
-}
-
-html[data-theme="cutout"] .switch span {
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 16px;
-  border-radius: 0;
-  background: var(--paper-warm);
-  transform: none;
-  transition: transform 160ms var(--press), background-color 160ms ease;
-}
-
-html[data-theme="cutout"] .switch[aria-checked="true"] {
-  background: var(--violet);
-  border-color: #000;
-  box-shadow: 3px 3px 0 #fff;
-}
-
-html[data-theme="cutout"] .switch[aria-checked="true"] span {
-  background: #000;
-  transform: translateX(24px);
-}
-
-html[data-theme="cutout"] input,
-html[data-theme="cutout"] select,
-html[data-theme="cutout"] textarea {
-  font-family: var(--font-body);
-  color: var(--ink);
-  background: #000;
-  border: 2px solid var(--line-strong);
-  border-radius: 0;
-}
-
-html[data-theme="cutout"] :is(input, select, textarea):focus-visible {
-  outline: 3px solid var(--violet);
-  outline-offset: 2px;
-}
-
 html[data-theme="cutout"] .toast {
   font-family: var(--font-display);
   letter-spacing: 0.04em;
@@ -262,14 +160,6 @@ html[data-theme="cutout"] .stages {
     background: transparent;
     border-color: transparent;
   }
-}
-
-html[data-theme="cutout"] select.is-skinned {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -10,8 +10,8 @@ html[data-theme="cutout"] {
   --ink-dark: #15121c;
   --ink-soft: #5d5568;
   --paper: var(--night);
-  --card: var(--paper-warm);
-  --card-solid: var(--paper-warm);
+  --card: var(--night-2);
+  --card-solid: var(--night-2);
   --raised: var(--night-2);
   --ink: #f1ebe2;
   --ink-2: #b8b0c6;

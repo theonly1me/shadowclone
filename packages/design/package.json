@@ -4,6 +4,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
     "./cutout.css": "./css/cutout.css",
     "./css/*": "./css/*",
     "./fonts/*": "./fonts/*"

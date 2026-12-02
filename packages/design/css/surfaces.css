@@ -1,0 +1,88 @@
+html[data-theme="cutout"] :where(*, *::before, *::after) {
+  border-radius: 0 !important;
+}
+
+html[data-theme="cutout"] body {
+  background: transparent;
+}
+
+html[data-theme="cutout"] :is(.card, .panel, .detail, dialog) {
+  color: var(--ink);
+  background: var(--night-2);
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--violet-deep), inset 0 0 0 1px var(--line-strong);
+}
+
+html[data-theme="cutout"] dialog::backdrop {
+  background: rgba(5, 4, 8, 0.78);
+}
+
+html[data-theme="cutout"] :is(.badge, .eyebrow) {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--violet);
+  border: 0;
+  border-radius: 0;
+  transform: skewX(-10deg);
+}
+
+html[data-theme="cutout"] .eyebrow {
+  color: var(--lilac);
+  background: transparent;
+  padding: 0;
+  transform: none;
+}
+
+html[data-theme="cutout"] :is(.notice, #error) {
+  font-family: var(--font-mono);
+  color: var(--paper-warm);
+  background: #000;
+  border: 2px solid var(--violet);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--violet-deep);
+}
+
+html[data-theme="cutout"] .notice.error,
+html[data-theme="cutout"] #error {
+  border-color: #ff7a8a;
+  box-shadow: 4px 4px 0 #7a1f2c;
+}
+
+html[data-theme="cutout"] details > summary {
+  font-weight: 600;
+  color: var(--lilac);
+  cursor: pointer;
+}
+
+html[data-theme="cutout"] details > summary::marker {
+  color: var(--violet);
+}
+
+html[data-theme="cutout"] input[type="checkbox"] {
+  accent-color: var(--violet);
+  border-radius: 0;
+}
+
+html[data-theme="cutout"] table th {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="cutout"] :is(.primary-button, .button-primary) {
+  background-image: none;
+}
+
+html[data-theme="cutout"] :focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}

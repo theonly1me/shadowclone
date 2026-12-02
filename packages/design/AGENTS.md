@@ -9,23 +9,28 @@ Holds the Cutout lo-fi look that the product, the prototype, the website, the hu
 - Package name: `@shadowclone/design`
 - Workspace dependencies: none
 - External dependencies: none
-- Export subpaths: `.`, `./cutout.css`, `./css/*`, `./fonts/*`
+- Export subpaths: `.`, `./browser`, `./cutout.css`, `./css/*`, `./fonts/*`
 
 <!-- package-facts:end -->
 
 ## Owns
 
-- `css/cutout.css`: imports every other file in `css/`.
+- `css/cutout.css`: imports every other file in `css/`, in cascade order.
 - `css/fonts.css`: the font faces for the files in `fonts/`.
 - `css/base.css`: the tokens, the page background, the grain, the headings, and the ransom letters.
+- `css/surfaces.css`: square corners, cards, panels, dialogs, badges, notices, and focus rings.
 - `css/chrome.css`: the top bar, the navigation, the tabs, and the phone layout.
-- `css/controls.css`: buttons, switches, inputs, tags, counts, and toasts.
+- `css/buttons.css`: the four button kinds.
+- `css/controls.css`: tags, counts, toasts, copy buttons, and stage marks.
+- `css/forms.css`: switches, inputs, selects, and segmented controls.
 - `css/cards.css`: queue items, project cards, rows, and copy lines.
-- `css/doc.css`: plan paper, decision cards, and diagrams.
+- `css/doc.css`: plan paper, its headings, its editor, and diagrams.
+- `css/decisions.css`: decision cards and their choices.
 - `css/tree.css`: the skill map.
 - `css/pick.css`: the custom dropdown.
-- `src/ransom.ts`: `watchHeadings`, `cutHeadings`, `restoreHeadings`, `ransomMarkup`, and `letterStyle`.
+- `src/ransom.ts`: `watchHeadings`, `cutHeadings`, `restoreHeadings`, `ransomWords`, and `letterStyle`. It sets letter styles through the DOM, so a page with `style-src 'self'` allows them.
 - `src/pick.ts`: `watchSelects` and `skinSelects`.
+- `src/browser.ts`: the `./browser` entry for the product. It loads `cutout.css` and exports the scripts.
 
 ## Rules
 
