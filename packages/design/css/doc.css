@@ -153,3 +153,20 @@ html[data-theme="cutout"] .doc :is(textarea, input:not([type="checkbox"])) {
 html[data-theme="cutout"] .doc :is(textarea, input)::placeholder {
   color: var(--ink-soft);
 }
+
+html[data-theme="cutout"] .doc :is(.files, .code, .conflict pre, .diagram-source pre) {
+  color: var(--ink-dark);
+  background: #fff;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0 #000;
+}
+
+html[data-theme="cutout"] .doc .files :is(span, small, .muted) {
+  color: var(--ink-soft);
+}
+
+html[data-theme="cutout"] .doc .source-editor {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+}

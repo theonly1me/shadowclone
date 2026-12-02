@@ -25,6 +25,8 @@ html[data-theme="cutout"] {
   --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-body: "Archivo", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font: var(--font-body);
+  --mono: var(--font-mono);
   --cut: polygon(0 4px, 6px 0, 100% 2px, calc(100% - 3px) 100%, 3px calc(100% - 4px));
   --cut-card: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
   --press: cubic-bezier(0.23, 1, 0.32, 1);

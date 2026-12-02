@@ -208,3 +208,13 @@ html[data-theme="cutout"] :is(#project-body, .page) {
 html[data-theme="cutout"] #project-body > * {
   min-width: 0;
 }
+
+@media (max-width: 640px) {
+  html[data-theme="cutout"] .footer .primary-button {
+    height: auto;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}

@@ -138,3 +138,13 @@ html[data-theme="cutout"] .project-card-top strong {
   text-transform: uppercase;
   color: #000;
 }
+
+html[data-theme="cutout"] :is(.needs-item, .board-card, .project-card):has([aria-expanded="true"]) {
+  position: relative;
+  z-index: 20;
+  clip-path: none;
+}
+
+html[data-theme="cutout"] .prompt-line :is(.button-ghost, .copy-button) {
+  color: var(--lilac);
+}
