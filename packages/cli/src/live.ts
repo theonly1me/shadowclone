@@ -74,6 +74,7 @@ async function hook(arguments_: readonly string[]): Promise<void> {
           event,
           cwd,
           session: `${record.engine === "claude" ? "Claude Code" : "Codex"} session ${record.id}`,
+          member: { liveId: record.id, started: record.startedAt, engine: record.engine },
         }),
       ...(consent.taskBriefs ? { taskBriefs: detachedBriefWriter } : {}),
     },

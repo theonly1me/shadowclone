@@ -12,7 +12,7 @@ import { contextUsage, projectContextCommand } from "./projectContext";
 import { boardUsage, projectBoardCommand } from "./projectBoard";
 
 export const projectsUsage =
-  `${contextUsage}\n${boardUsage}\nProjects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] | invite <id> <lead|worker> | status <id> --json | action <id> <json>`;
+  `${contextUsage}\n${boardUsage}\nProjects: project open [id] [--no-open] | tui [id] | list | create <name> <goal> [--root <directory>] [--lead claude|codex|mcp] [--worker claude|codex|mcp] [--allow-start] | invite <id> <lead|worker|worker-<n>> | add-worker <id> <claude|codex|mcp> | status <id> --json | action <id> <json>`;
 export async function projectCommand(args: readonly string[]) {
   const [operation = "open", id, value, ...argsLeft] = args;
   if (projectContextCommand(args) || projectBoardCommand(args)) return;
@@ -85,6 +85,22 @@ export async function projectCommand(args: readonly string[]) {
           }),
         ),
       );
+      return;
+    }
+    case "add-worker": {
+      if (!id || !value || argsLeft.length) throw new Error(projectsUsage);
+      const engine = projectEngine.parse(value);
+      const { role } = z
+        .object({ role: projectRole })
+        .parse(await ownerProject({ ...context, id, input: { operation: "addWorker", engine } }));
+      if (engine !== "mcp") {
+        console.log(`Added ${role}. Attach a running ${engine === "claude" ? "Claude Code" : "Codex"} session to it, or start one, on the Sessions page. A new session in a linked repository joins as its own worker without this step.`);
+        return;
+      }
+      const invite = z
+        .object({ invitation: z.string() })
+        .parse(await ownerProject({ ...context, id, input: { operation: "invite", role } }));
+      console.log(`Added ${role}. Give this one-time code to the IDE agent within 5 minutes: ${invite.invitation}`);
       return;
     }
     case "status":

@@ -13,13 +13,13 @@ export const projectTools = [
   {
     name: "shadowclone_project",
     description:
-      "Connect this native session to a local project. Use open for setup. Use join with the native hook invitation or the one-time code the owner gave this IDE session. Read inbox, acknowledge by eventId, and wait for more work. A lead can start the authorized worker. Keep membership keys private.",
+      "Connect this native session to a local project. Use open for setup. Use join with the native hook invitation or the one-time code the owner gave this IDE session. Read inbox, acknowledge by eventId, and wait for more work. A lead can start an added worker by its role, such as worker-2. Keep membership keys private.",
     inputSchema: z.toJSONSchema(memberToolSchema, { io: "input" }),
   },
   {
     name: "shadowclone_project_work",
     description:
-      "Read the project goal and threads. The lead assigns steps within that goal. Ask the owner for scope changes. Claim and report in the assignment thread. Reply using its threadId and replyTo. Use the same requestId when retrying a write.",
+      "Read the project goal and threads. A project has one lead and any number of workers. Workers take steps from the project board and the lead can assign a thread to one worker by its role. The owner talks to the lead, and the lead passes context to the workers. Ask the owner for scope changes. Claim and report in the assignment thread. Reply using its threadId and replyTo. Use the same requestId when retrying a write.",
     inputSchema: z.toJSONSchema(participantWork, { io: "input" }),
   },
   projectContextTool,

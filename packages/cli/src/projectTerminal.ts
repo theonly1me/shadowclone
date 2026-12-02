@@ -84,12 +84,12 @@ export async function projectTerminal(initial?: string) {
           const title = await ask("Thread title:");
           await run(
             command === "new"
-              ? { operation: "thread", recipient: "worker", requestId, title }
-              : { operation: "assign", requestId, title, text: await ask("Worker objective:") },
+              ? { operation: "thread", recipient: "lead", requestId, title }
+              : { operation: "assign", requestId, title, text: await ask("Objective for the lead:") },
           );
         }
         if (command === "invite") {
-          const role = projectRole.parse(await ask("IDE seat (lead or worker):"));
+          const role = projectRole.parse(await ask("IDE seat (lead, worker, or worker-<number>):"));
           console.log(
             "Give this one-time invitation only to the selected agent:",
             JSON.stringify(await run({ operation: "invite", role })),
