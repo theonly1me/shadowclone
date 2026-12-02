@@ -1,9 +1,10 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { newKey } from "./memberKey";
 import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
 import type { Event, Role, Engine } from "./browser";
 import { digest } from "./digest";
 import { withCatalog, withWorkspace, type Store, type Workspace } from "./database";
+import { leaveProject } from "./members";
 
 type Grant = {
   projectId: string;
@@ -20,7 +21,6 @@ type Grant = {
   folder: string | null;
   terminal: string | null;
 };
-export const newKey = () => "scproject_" + randomBytes(32).toString("hex");
 export function disconnect(options: { work: Workspace; role: Role }): void {
   options.work.db
     .query(
@@ -170,12 +170,7 @@ export function projectHook(options: Store & HookMember): string | null {
             return null;
           }
           if (options.event === "SessionEnd") {
-            if (seat.role !== "lead")
-              work.db
-                .query(
-                  "INSERT INTO work.events(id,threadId,author,kind,text,target,created) VALUES(?,?,?,'update',?,'lead',?)",
-                )
-                .run(randomUUID(), work.projectId, seat.role, `${seat.role} ended its session.`, new Date().toISOString());
+            if (seat.role !== "lead") leaveProject({ work, role: seat.role });
             work.db
               .query(
                 "UPDATE seats SET state='disconnected',member=NULL,invitation=NULL,expires=NULL WHERE projectId=? AND role=?",

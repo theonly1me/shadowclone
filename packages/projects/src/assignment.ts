@@ -56,7 +56,19 @@ export function updateAssignment(options: {
           "SELECT generation,state FROM seats WHERE projectId=? AND role=?",
         )
         .get(projectId, recipient);
-      if (!seat || seat.state === "empty") throw new Error("Attach or start the recipient first.");
+      if (!seat || seat.state === "empty") {
+        const ready = db
+          .query<{ role: string }, [string]>(
+            "SELECT role FROM seats WHERE projectId=? AND role!='lead' AND state!='empty' AND state!='disconnected' ORDER BY length(role), role",
+          )
+          .all(projectId)
+          .map((entry) => entry.role);
+        throw new Error(
+          ready.length
+            ? `Attach or start ${recipient} first, or choose a recipient: ${ready.join(", ")}.`
+            : "Attach or start the recipient first.",
+        );
+      }
       const id = randomUUID();
       db.query(
         "INSERT INTO work.threads(id,title,recipient,state,generation) VALUES(?,?,?,?,?)",

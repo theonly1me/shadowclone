@@ -1,6 +1,6 @@
 import { digest } from "./digest";
 import type { Engine, Role } from "./browser";
-import { newKey } from "./membership";
+import { newKey } from "./memberKey";
 import { type Workspace, withWorkspace, type Store } from "./database";
 import { readProject } from "./catalog";
 

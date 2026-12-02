@@ -5,7 +5,7 @@ import type { Engine } from "./browser";
 import { projectText } from "./content";
 import { withCatalog, withWorkspace, type Store, type Workspace } from "./database";
 import { digest } from "./digest";
-import { newKey } from "./membership";
+import { newKey } from "./memberKey";
 import { readOriginRemote } from "./context/remote";
 import { projectForRemote } from "./context/remotes";
 
@@ -31,6 +31,17 @@ export function notifyLead(options: { readonly work: Workspace; readonly author:
       "INSERT INTO work.events(id,threadId,author,kind,text,target,created) VALUES(?,?,?,'update',?,'lead',?)",
     )
     .run(randomUUID(), options.work.projectId, projectText(options.author), projectText(options.text), new Date().toISOString());
+}
+
+export function leaveProject(options: { readonly work: Workspace; readonly role: string }): void {
+  const released = options.work.db
+    .query<{ step: string }, [string]>("DELETE FROM work.claims WHERE session=? RETURNING step")
+    .all(options.role)
+    .map((claim) => `"${claim.step}"`);
+  const text = released.length
+    ? `${options.role} ended its session and gave back ${released.join(", ")}.`
+    : `${options.role} ended its session.`;
+  notifyLead({ work: options.work, author: options.role, text });
 }
 
 export function addWorker(options: { readonly work: Workspace; readonly engine: Engine }): { readonly role: string } {
@@ -69,17 +80,26 @@ export function joinCheckout(
       work.db
         .transaction(() => {
           if (work.db.query("SELECT 1 FROM seats WHERE liveId=?").get(options.liveId)) return null;
-          const role = nextWorker(work);
           const invitation = newKey();
           const folder = realpathSync(options.cwd);
+          const expires = Date.now() + invitationMilliseconds;
+          const lead = work.db
+            .query(
+              "UPDATE seats SET liveId=?,started=?,generation=generation+1,state='invited',invitation=?,expires=?,folder=? WHERE projectId=? AND role='lead' AND engine=? AND state='empty' AND liveId IS NULL",
+            )
+            .run(options.liveId, options.started, digest(invitation), expires, folder, work.projectId, options.engine);
+          const join = `Call shadowclone_project with operation join, projectId ${work.projectId} and invitation ${invitation}. Keep credentials private.`;
+          if (lead.changes)
+            return `This session joined the project as its lead. ${join} The owner talks to you. Pass each worker the context that its step needs, and read the updates that workers send to project chat.`;
+          const role = nextWorker(work);
           work.db
             .query(
               "INSERT INTO seats(projectId,role,engine,liveId,started,generation,state,invitation,expires,folder) VALUES(?,?,?,?,?,1,'invited',?,?,?)",
             )
-            .run(work.projectId, role, options.engine, options.liveId, options.started, digest(invitation), Date.now() + invitationMilliseconds, folder);
+            .run(work.projectId, role, options.engine, options.liveId, options.started, digest(invitation), expires, folder);
           const engineName = options.engine === "claude" ? "Claude Code" : "Codex";
           notifyLead({ work, author: role, text: `${engineName} joined as ${role} in ${path.basename(folder)}.` });
-          return `This session joined the project as ${role}. Call shadowclone_project with operation join, projectId ${work.projectId} and invitation ${invitation}. Keep credentials private. Take an open step from the project board before you start, and send short updates to the lead. The owner talks to the lead, and the lead passes you context.`;
+          return `This session joined the project as ${role}. ${join} Take an open step from the project board with --as ${role} before you start, and send short updates to the lead. The owner talks to the lead, and the lead passes you context.`;
         })
         .immediate(),
   });

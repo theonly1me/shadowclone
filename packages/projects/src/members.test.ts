@@ -7,6 +7,7 @@ import { claimStep, projectBoard, releaseStep } from "./context/board";
 import { contextSummary } from "./contextViews";
 import { projectFixture } from "./fixtures";
 import { joinCheckout } from "./members";
+import { projectHook } from "./membership";
 
 const member = z.object({ key: z.string() });
 const threadResult = z.object({ threadId: z.uuid() });
@@ -35,20 +36,20 @@ async function updates(f: ReturnType<typeof projectFixture>): Promise<string[]> 
   return view.events.filter((entry) => entry.kind === "update").map((entry) => entry.text);
 }
 
-test("three sessions in a linked checkout join as three new workers and the lead hears each one", async () => {
+test("the first session of the lead engine becomes the lead, the others join as workers, and the lead hears each worker", async () => {
   const { f, join } = linkedFixture();
   try {
     await f.owner({ operation: "link", remote: "github.com/example/shop" });
     for (const index of [1, 2, 3]) await join(index);
     const view = projectSnapshot.parse(await f.owner({ operation: "read" }));
     expect(view.seats.map((seat) => [seat.role, seat.state])).toEqual([
-      ["lead", "empty"],
+      ["lead", "connected"],
       ["worker", "empty"],
       ["worker-2", "connected"],
       ["worker-3", "connected"],
-      ["worker-4", "connected"],
     ]);
-    expect(await updates(f)).toHaveLength(3);
+    expect(view.seats.find((seat) => seat.role === "lead")?.liveId).toBe("live-00000002");
+    expect(await updates(f)).toHaveLength(2);
     expect(joinCheckout({ ...f.context, cwd: f.root, liveId: "live-00000001", started: "x", engine: "codex" })).toBeNull();
   } finally {
     f.remove();
@@ -105,6 +106,29 @@ test("the lead gets an update when a worker takes, gives back, and finishes a bo
       'Claude Code in shop gave back "Add tax".',
       'Codex in shop finished "Add totals".',
     ]);
+  } finally {
+    f.remove();
+  }
+});
+
+test("a worker that ends its session gives back its steps, and a lead assign with no recipient names the ready workers", async () => {
+  const { f, join } = linkedFixture();
+  try {
+    await f.owner({ operation: "link", remote: "github.com/example/shop" });
+    const lead = await f.handle("lead").enroll();
+    await join(1);
+    const { directory } = contextSummary.parse(await f.owner({ operation: "overview" }));
+    writeFileSync(path.join(directory, "plans/cart.md"), "- [ ] Add totals\n");
+    claimStep({ ...f.context, projectId: f.project.id, plan: "", step: "Add totals", session: "worker-2" });
+    projectHook({ ...f.context, liveId: "live-00000001", started: "2026-12-02T10:00:00Z", engine: "codex", cwd: f.root, event: "SessionEnd" });
+    expect(projectBoard({ ...f.context, projectId: f.project.id }).map((item) => item.claim)).toEqual([null]);
+    expect((await updates(f)).at(-1)).toBe('worker-2 ended its session and gave back "Add totals".');
+    const assign = { operation: "assign", title: "Tax", text: "Check tax.", requestId: crypto.randomUUID() };
+    await expect(f.work({ key: lead.key, action: assign })).rejects.toThrow("Attach or start the recipient first.");
+    await join(3);
+    await expect(f.work({ key: lead.key, action: { ...assign, requestId: crypto.randomUUID() } })).rejects.toThrow(
+      "choose a recipient: worker-3",
+    );
   } finally {
     f.remove();
   }
