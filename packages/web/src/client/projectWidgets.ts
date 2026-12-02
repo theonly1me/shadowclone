@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import type { Action, Seat, Snapshot } from "@shadowclone/projects/browser";
 import type { projectIndex } from "@shadowclone/projects/browser";
+import { memberLabel } from "./memberLabel";
 
 export function element<Tag extends keyof HTMLElementTagNameMap>(tag: Tag, text?: string) {
   const node = document.createElement(tag);
@@ -47,7 +48,7 @@ export function sessionCard(options: {
   row.append(
     element(
       "strong",
-      (seat.role === "lead" ? "Lead" : "Worker") +
+      memberLabel(seat.role) +
         " · " +
         { claude: "Claude Code", codex: "Codex", mcp: "IDE agent" }[seat.engine],
     ),
@@ -122,7 +123,8 @@ export function sessionCard(options: {
         button({
           label: "Attach session",
           run: () => {
-            const pair = index.pairs.find((p) => p.sessions.includes(select.value));
+            const paired = seat.role === "lead" || seat.role === "worker";
+            const pair = paired ? index.pairs.find((p) => p.sessions.includes(select.value)) : undefined;
             if (!pair)
               return mutate({ operation: "attach", role: seat.role, liveId: select.value });
             const other = pair.sessions.find((session) => session !== select.value);

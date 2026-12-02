@@ -1,4 +1,5 @@
 import { showProjectInvite } from "./projectInvite";
+import { addWorkerRow, withRemove } from "./memberControls";
 import { filePanel } from "./projectFiles";
 import { z } from "zod";
 import {
@@ -157,16 +158,22 @@ async function refresh() {
   changed({
     slot: "seats",
     data: [view.seats, index.enabled, index.sessions, view.project.archived],
-    render: () =>
-      view.seats.map((seat) =>
-        sessionCard({
+    render: () => [
+      ...view.seats.map((seat) =>
+        withRemove({
+          card: sessionCard({
+            seat,
+            index,
+            view,
+            mutate,
+            invite: (role) => showProjectInvite(view.project.id, role),
+          }),
           seat,
-          index,
-          view,
           mutate,
-          invite: (role) => showProjectInvite(view.project.id, role),
         }),
       ),
+      ...(view.project.archived ? [] : [addWorkerRow({ mutate })]),
+    ],
   });
   changed({
     slot: "threads",
@@ -223,7 +230,7 @@ function bindLiveForms() {
         body: {
           operation: "thread",
           title: field({ data, key: "title" }),
-          recipient: "worker",
+          recipient: "lead",
           requestId: crypto.randomUUID(),
         },
         schema: z.object({ threadId: z.uuid() }),
