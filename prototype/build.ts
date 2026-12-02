@@ -34,6 +34,7 @@ const prototypeHead = [
   '<link rel="stylesheet" href="../css/controls.css" />',
   '<link rel="stylesheet" href="../css/doc.css" />',
   '<link rel="stylesheet" href="./editor.css" />',
+  '<link rel="stylesheet" href="../design/css/cutout.css" />',
   '<script type="module" src="./instructions.js"></script>',
   '<script type="module" src="./sky-mount.js"></script>',
 ].join("\n    ");
@@ -43,14 +44,14 @@ const pageReplacements = [
   { name: "head", pattern: /<\/head>/, replacement: `    ${prototypeHead}\n  </head>` },
   {
     name: "brand link",
-    pattern: /<a class="brand" href="\/" aria-label="[^"]*">/,
-    replacement: '<a class="brand" href="/#/" aria-label="shadowclone projects">',
+    pattern: /<a class="brand" href="\/projects">/,
+    replacement: '<a class="brand" href="/#/">',
   },
   {
-    name: "projects link",
-    pattern: /<a class="quiet-button" href="\/projects">Projects<\/a>/,
+    name: "section links",
+    pattern: /<nav aria-label="Sections">.*?<\/nav>/s,
     replacement:
-      '<nav class="prototype-nav"><a href="/#/">Projects</a><a href="/skills/" aria-current="page">Skills</a><a href="/#/settings/agents">Settings</a></nav>',
+      '<nav class="prototype-nav" aria-label="Sections"><a href="/#/">Projects</a><a href="/skills/" aria-current="page">Skills</a><a href="/#/settings/agents">Settings</a></nav>',
   },
   { name: "page title", pattern: /<h1 id="page-title">[^<]*<\/h1>/, replacement: '<h1 id="page-title">Skills</h1>' },
   {
@@ -78,6 +79,23 @@ async function copyStaticFiles(): Promise<void> {
 
   for (const file of handWrittenSkillFiles) {
     await cp(path.join(prototypeDirectory, "skills", file), path.join(skillsDirectory, file));
+  }
+}
+
+async function copyDesignLibrary(): Promise<void> {
+  const designDirectory = path.join(rootDirectory, "packages/design");
+  const target = path.join(outputDirectory, "design");
+  await cp(path.join(designDirectory, "css"), path.join(target, "css"), { recursive: true });
+  await cp(path.join(designDirectory, "fonts"), path.join(target, "fonts"), { recursive: true });
+  const result = await Bun.build({
+    entrypoints: [path.join(designDirectory, "src/index.ts")],
+    outdir: target,
+    naming: "index.js",
+    minify: true,
+  });
+
+  if (!result.success) {
+    throw new Error(`The design library did not build: ${result.logs.map(String).join("\n")}`);
   }
 }
 
@@ -143,6 +161,7 @@ async function captureSkillData(): Promise<void> {
 await clearOutput();
 await bundleSkillsPage();
 await copyStaticFiles();
+await copyDesignLibrary();
 await adaptSkillsPage();
 await captureSkillData();
 console.log(`prototype: built ${path.relative(rootDirectory, outputDirectory)}`);

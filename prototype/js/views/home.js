@@ -31,7 +31,7 @@ export function renderHome() {
     body: `
       <section class="intro">
         <h1>Your projects</h1>
-        <p class="muted">Every agent you use reads these projects and writes back to them. Start in Claude Code, continue in Codex or Cursor, and nothing is lost.</p>
+        <p class="muted">Every agent you use reads these projects and writes back to them. One lead and any number of Claude Code, Codex, and Cursor agents work at the same time, and nothing is lost.</p>
       </section>
       <section>
         <h2>Needs you <span class="muted">(${items.length})</span></h2>
