@@ -9,6 +9,7 @@ import { digest } from "./digest";
 import { readProject, snapshot } from "./catalog";
 import path from "node:path";
 import { commitContext, ensureContext } from "./context/store";
+import { boardWork } from "./context/boardWork";
 
 type WorkAction = Exclude<
   Action,
@@ -94,6 +95,9 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
     case "report":
     case "cancel":
       return updateAssignment({ work, action });
+    case "takeStep":
+    case "giveBackStep":
+      return boardWork({ work, action });
     case "document":
       return readDocument({ work, id: action.documentId, revision: action.revision });
     case "message": {

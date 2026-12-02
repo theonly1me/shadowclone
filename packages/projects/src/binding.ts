@@ -3,6 +3,7 @@ import { reconcileProjectPair, livePaths, type LiveRecord } from "@shadowclone/l
 import type { Role, Seat } from "./browser";
 import { withWorkspace, type Workspace } from "./database";
 import { requireActive, requireLive, type ProjectContext } from "./service";
+import { disconnect } from "./membership";
 
 type Bind = { role: Role; record: LiveRecord };
 function bind(options: {
@@ -12,10 +13,17 @@ function bind(options: {
 }) {
   const { work, bindings, pairs } = options;
   requireActive(work);
-  for (const { record } of bindings)
+  for (const { record, role } of bindings) {
     work.db
       .query("DELETE FROM seats WHERE projectId=? AND liveId=? AND folder IS NOT NULL AND role NOT IN ('lead','worker')")
       .run(work.projectId, record.id);
+    const joined = work.db
+      .query<{ role: Role }, [string, string, Role]>(
+        "SELECT role FROM seats WHERE projectId=? AND liveId=? AND folder IS NOT NULL AND role!=?",
+      )
+      .get(work.projectId, record.id, role);
+    if (joined) disconnect({ work, role: joined.role });
+  }
   const seats = work.db
     .query<Seat, [string]>("SELECT * FROM seats WHERE projectId=?")
     .all(work.projectId);

@@ -24,7 +24,7 @@ type Grant = {
 export function disconnect(options: { work: Workspace; role: Role }): void {
   options.work.db
     .query(
-      "UPDATE seats SET generation=generation+1, liveId=NULL, started=NULL, state='empty', invitation=NULL, expires=NULL, member=NULL, nonce=NULL, terminal=NULL, notified=0 WHERE projectId=? AND role=?",
+      "UPDATE seats SET generation=generation+1, liveId=NULL, started=NULL, state='empty', invitation=NULL, expires=NULL, member=NULL, nonce=NULL, terminal=NULL, notified=0, folder=NULL WHERE projectId=? AND role=?",
     )
     .run(options.work.projectId, options.role);
 }
@@ -34,7 +34,7 @@ export function revokeBindings(store: Store): void {
     ...store,
     run: (db) =>
       db.exec(
-        "UPDATE seats SET generation=generation+1,liveId=NULL,started=NULL,state='empty',invitation=NULL,expires=NULL,member=NULL,nonce=NULL,terminal=NULL,notified=0 WHERE state!='empty'",
+        "UPDATE seats SET generation=generation+1,liveId=NULL,started=NULL,state='empty',invitation=NULL,expires=NULL,member=NULL,nonce=NULL,terminal=NULL,notified=0,folder=NULL WHERE state!='empty'",
       ),
   });
 }
@@ -183,14 +183,15 @@ export function projectHook(options: Store & HookMember): string | null {
           if (seat.state === "disconnected" || realpathSync(options.cwd) !== (seat.folder ?? found.root))
             return null;
           if (seat.member === null) {
-            if (seat.expires !== null && seat.expires > Date.now()) return null;
+            const asked = options.event === "UserPromptSubmit";
+            if (!asked && seat.expires !== null && seat.expires > Date.now()) return null;
             const invitation = newKey();
             work.db
               .query(
                 "UPDATE seats SET state='invited',invitation=?,expires=? WHERE projectId=? AND role=?",
               )
               .run(digest(invitation), Date.now() + 300_000, work.projectId, seat.role);
-            return `The owner enrolled this session as the project ${seat.role}. Call shadowclone_project with operation join, projectId ${work.projectId} and invitation ${invitation}. Keep credentials private. Use the project inbox for instructions.`;
+            return `This session holds the project ${seat.role} seat. Call shadowclone_project with operation join, projectId ${work.projectId} and invitation ${invitation}. Keep credentials private. Use the project inbox for instructions.`;
           }
           const next = nextEvent({ work, role: seat.role, generation: seat.generation });
           if (!next || next.sequence <= seat.notified) return null;

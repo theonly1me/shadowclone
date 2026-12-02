@@ -91,15 +91,21 @@ export function joinCheckout(
           const join = `Call shadowclone_project with operation join, projectId ${work.projectId} and invitation ${invitation}. Keep credentials private.`;
           if (lead.changes)
             return `This session joined the project as its lead. ${join} The owner talks to you. Pass each worker the context that its step needs, and read the updates that workers send to project chat.`;
-          const role = nextWorker(work);
-          work.db
+          const base = work.db
             .query(
-              "INSERT INTO seats(projectId,role,engine,liveId,started,generation,state,invitation,expires,folder) VALUES(?,?,?,?,?,1,'invited',?,?,?)",
+              "UPDATE seats SET engine=?,liveId=?,started=?,generation=generation+1,state='invited',invitation=?,expires=?,folder=? WHERE projectId=? AND role='worker' AND state='empty' AND liveId IS NULL",
             )
-            .run(work.projectId, role, options.engine, options.liveId, options.started, digest(invitation), expires, folder);
+            .run(options.engine, options.liveId, options.started, digest(invitation), expires, folder, work.projectId);
+          const role = base.changes ? "worker" : nextWorker(work);
+          if (!base.changes)
+            work.db
+              .query(
+                "INSERT INTO seats(projectId,role,engine,liveId,started,generation,state,invitation,expires,folder) VALUES(?,?,?,?,?,1,'invited',?,?,?)",
+              )
+              .run(work.projectId, role, options.engine, options.liveId, options.started, digest(invitation), expires, folder);
           const engineName = options.engine === "claude" ? "Claude Code" : "Codex";
           notifyLead({ work, author: role, text: `${engineName} joined as ${role} in ${path.basename(folder)}.` });
-          return `This session joined the project as ${role}. ${join} Take an open step from the project board with --as ${role} before you start, and send short updates to the lead. The owner talks to the lead, and the lead passes you context.`;
+          return `This session joined the project as ${role}. ${join} Before you start, take an open board step with shadowclone_project_work action takeStep, and send short updates to the lead. The owner talks to the lead, and the lead passes you context.`;
         })
         .immediate(),
   });

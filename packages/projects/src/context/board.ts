@@ -39,7 +39,7 @@ function settledClaims(options: { readonly work: Workspace; readonly steps: read
     const finished = options.steps.some((entry) => entry.done && entry.plan === claim.planFile && entry.step === claim.step);
     if (!finished) return true;
     options.work.db.query("DELETE FROM work.claims WHERE planFile=? AND step=?").run(claim.planFile, claim.step);
-    notifyLead({ work: options.work, author: claim.session, text: `${claim.session} finished "${claim.step}".` });
+    notifyLead({ work: options.work, author: claim.session, text: `${agentLabel(options.work)(claim.session)} finished "${claim.step}".` });
     return false;
   });
 }
@@ -52,10 +52,25 @@ export function settleBoard(options: Store & { readonly projectId: string }): vo
   });
 }
 
-function items(options: { readonly steps: readonly Step[]; readonly claims: readonly Claim[] }): BoardItem[] {
+const engineNames: Readonly<Record<string, string>> = { claude: "Claude Code", codex: "Codex", mcp: "IDE agent" };
+
+export function agentLabel(work: Workspace): (session: string) => string {
+  const seats = new Map(
+    work.db
+      .query<{ role: string; engine: string }, [string]>("SELECT role,engine FROM seats WHERE projectId=?")
+      .all(work.projectId)
+      .map((seat) => [seat.role, engineNames[seat.engine] ?? seat.engine]),
+  );
+  return (session) => {
+    const engine = seats.get(session);
+    return engine ? `${session} (${engine})` : session;
+  };
+}
+
+function items(options: { readonly steps: readonly Step[]; readonly claims: readonly Claim[]; readonly label: (session: string) => string }): BoardItem[] {
   return options.steps.map((entry) => {
     const claim = entry.done ? undefined : options.claims.find((candidate) => candidate.planFile === entry.plan && candidate.step === entry.step);
-    return { ...entry, claim: claim ? { session: claim.session, claimed: claim.claimed } : null };
+    return { ...entry, claim: claim ? { session: options.label(claim.session), claimed: claim.claimed } : null };
   });
 }
 
@@ -67,7 +82,7 @@ export function projectBoard(options: Store & { readonly projectId: string }): B
       work.db
         .transaction(() => {
           const steps = planSteps(contextDirectory(options));
-          return items({ steps, claims: settledClaims({ work, steps }) });
+          return items({ steps, claims: settledClaims({ work, steps }), label: agentLabel(work) });
         })
         .immediate(),
   });
@@ -83,44 +98,50 @@ function findStep(options: { readonly steps: readonly Step[]; readonly plan: str
   return only;
 }
 
-export function claimStep(
-  options: Store & { readonly projectId: string; readonly plan: string; readonly step: string; readonly session: string },
-) {
+type StepTarget = { readonly plan: string; readonly step: string };
+
+export function claimIn(options: StepTarget & { readonly work: Workspace; readonly directory: string; readonly session: string }) {
+  const { work } = options;
+  const steps = planSteps(options.directory);
+  const target = findStep({ steps, plan: options.plan, step: options.step });
+  const holder = settledClaims({ work, steps }).find((claim) => claim.planFile === target.plan && claim.step === target.step);
+  const session = projectText(options.session).slice(0, 120);
+  const label = agentLabel(work);
+  if (holder && holder.session !== session) return { claimed: false, plan: target.plan, step: target.step, by: label(holder.session) };
+  work.db
+    .query("INSERT OR REPLACE INTO work.claims(planFile,step,session,claimed) VALUES(?,?,?,?)")
+    .run(target.plan, target.step, session, new Date().toISOString());
+  if (!holder) notifyLead({ work, author: session, text: `${label(session)} took "${target.step}" in ${target.planTitle}.` });
+  return { claimed: true, plan: target.plan, step: target.step, by: label(session) };
+}
+
+export function releaseIn(options: StepTarget & { readonly work: Workspace; readonly directory: string; readonly session?: string }) {
+  const { work } = options;
+  const target = findStep({ steps: planSteps(options.directory), plan: options.plan, step: options.step });
+  const current = work.db
+    .query<{ session: string }, [string, string]>("SELECT session FROM work.claims WHERE planFile=? AND step=?")
+    .get(target.plan, target.step);
+  if (current && options.session !== undefined && current.session !== options.session)
+    throw new Error(`${agentLabel(work)(current.session)} holds "${target.step}". Only that agent or the owner can give it back.`);
+  if (current) {
+    work.db.query("DELETE FROM work.claims WHERE planFile=? AND step=?").run(target.plan, target.step);
+    notifyLead({ work, author: current.session, text: `${agentLabel(work)(current.session)} gave back "${target.step}".` });
+  }
+  return { released: current !== null, plan: target.plan, step: target.step };
+}
+
+export function claimStep(options: Store & StepTarget & { readonly projectId: string; readonly session: string }) {
   return withWorkspace({
     ...options,
     id: options.projectId,
-    run: (work) =>
-      work.db
-        .transaction(() => {
-          const steps = planSteps(contextDirectory(options));
-          const target = findStep({ steps, plan: options.plan, step: options.step });
-          const holder = settledClaims({ work, steps }).find((claim) => claim.planFile === target.plan && claim.step === target.step);
-          const session = projectText(options.session).slice(0, 120);
-          if (holder && holder.session !== session) return { claimed: false, plan: target.plan, step: target.step, by: holder.session };
-          work.db
-            .query("INSERT OR REPLACE INTO work.claims(planFile,step,session,claimed) VALUES(?,?,?,?)")
-            .run(target.plan, target.step, session, new Date().toISOString());
-          if (!holder) notifyLead({ work, author: session, text: `${session} took "${target.step}" in ${target.planTitle}.` });
-          return { claimed: true, plan: target.plan, step: target.step, by: session };
-        })
-        .immediate(),
+    run: (work) => work.db.transaction(() => claimIn({ ...options, work, directory: contextDirectory(options) })).immediate(),
   });
 }
 
-export function releaseStep(options: Store & { readonly projectId: string; readonly plan: string; readonly step: string }) {
+export function releaseStep(options: Store & StepTarget & { readonly projectId: string }) {
   return withWorkspace({
     ...options,
     id: options.projectId,
-    run: (work) =>
-      work.db
-        .transaction(() => {
-          const target = findStep({ steps: planSteps(contextDirectory(options)), plan: options.plan, step: options.step });
-          const holder = work.db
-            .query<{ session: string }, [string, string]>("DELETE FROM work.claims WHERE planFile=? AND step=? RETURNING session")
-            .get(target.plan, target.step);
-          if (holder) notifyLead({ work, author: holder.session, text: `${holder.session} gave back "${target.step}".` });
-          return { released: holder !== null, plan: target.plan, step: target.step };
-        })
-        .immediate(),
+    run: (work) => work.db.transaction(() => releaseIn({ ...options, work, directory: contextDirectory(options) })).immediate(),
   });
 }

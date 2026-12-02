@@ -56,7 +56,7 @@ export function updateAssignment(options: {
           "SELECT generation,state FROM seats WHERE projectId=? AND role=?",
         )
         .get(projectId, recipient);
-      if (!seat || seat.state === "empty") {
+      if (!seat || seat.state === "empty" || seat.state === "disconnected") {
         const ready = db
           .query<{ role: string }, [string]>(
             "SELECT role FROM seats WHERE projectId=? AND role!='lead' AND state!='empty' AND state!='disconnected' ORDER BY length(role), role",

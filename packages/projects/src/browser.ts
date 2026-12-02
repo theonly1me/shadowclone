@@ -64,6 +64,8 @@ const operations = [
     options: z.array(title).max(4).default([]),
   }),
   z.strictObject({ operation: z.literal("publish"), ...document, ...request }),
+  z.strictObject({ operation: z.literal("takeStep"), plan: z.string().max(240).default(""), step: z.string().min(1).max(400) }),
+  z.strictObject({ operation: z.literal("giveBackStep"), plan: z.string().max(240).default(""), step: z.string().min(1).max(400) }),
   z.strictObject({
     operation: z.literal("document"),
     documentId: id,
