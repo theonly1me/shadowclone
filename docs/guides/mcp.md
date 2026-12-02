@@ -112,4 +112,4 @@ Only the hub serves `shadowclone_pair`. It takes `operation`: `pair` with two `l
 
 An enrolled agent uses `shadowclone_project` to join, receive and acknowledge work. It uses `shadowclone_project_work` to read threads, assign steps, report results, ask questions and publish files. The local server handles both tools when connected to a hub. See the [Projects guide](projects.md).
 
-`shadowclone_project_context` finds the project that links the repository of the MCP server. Operation `here` returns the context path and the file list. Operation `read` returns one context file, for an agent whose sandbox blocks the context folder. It reads only files inside that project context.
+`shadowclone_project_context` finds the project that links the repository of the MCP server. Operation `here` returns the context path and the file list. Operation `read` returns one context file, for an agent whose sandbox blocks the context folder. It reads only files inside that project context. Operations `board`, `claim`, and `release` show the plan steps and take or give back a step for a named session.

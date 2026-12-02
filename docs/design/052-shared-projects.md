@@ -86,7 +86,7 @@ Both pages use the visual style of the local pages:
 
 ### Live work
 
-The live layer keeps the 051 sessions, threads, invitations, decisions, and document library. A live session in a linked checkout can join its project. The owner can send a session a task or a message, and one session can ask another. A later change can move the document library into the `files/` folder.
+The live layer keeps the 051 sessions, threads, invitations, and decisions. A live session in a linked checkout can join its project. The owner can send a session a task or a message, and one session can ask another. [053](053-project-board.md) moves the document library into the `files/` folder.
 
 ### Pages for people
 
@@ -113,8 +113,7 @@ A project page has four views. **Overview** shows where the project is, what nee
 - A private remote holds project text. Redaction runs before each write, so the remote receives redacted files only.
 - A plan artifact goes to the provider that already runs the agent. It starts private, and the skill never shares it. A host that cannot publish an artifact keeps the plan on the local machine.
 - One commit for each handoff and each owner edit keeps the history readable. Agent edits between handoffs land in the handoff commit.
-- Existing 051 projects keep their threads and their document library. Each one gets a context folder the next time it opens.
-- The local page shows the source of a `mermaid` block, because its security policy loads no script from the network. The plan artifact and the skill page draw the diagram.
+- Existing 051 projects keep their threads. Each one gets a context folder the next time it opens.
 - Settings shows the command or the agent prompt for each setting that an agent configures. The page changes only the learning model and the writing voice itself.
 
 ## Verification

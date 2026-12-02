@@ -16,7 +16,7 @@ A project holds the shared context and the live work of its sessions. Any agent 
 ## Gates
 
 1. Did you check for a project before task work? Run `shadowclone project here`, or call `shadowclone_project_context` with operation `here`.
-2. Did you read only the context files that the task needs?
+2. Did you read only the context files that the task needs, and take the plan step before you started it?
 3. Before you stop, did you write a handoff in `sessions/`?
 4. For live work, did you use the owner's selected role and project, and keep session credentials in the selected session?
 
@@ -28,8 +28,10 @@ A project holds the shared context and the live work of its sessions. Any agent 
 2. Read `project.md` in the context folder that it names. Then read only the plans, decisions, and handoffs that the task needs.
 3. If your sandbox blocks the context folder, call `shadowclone_project_context` with operation `read` and the relative file.
 4. Follow `instructions.md`. A rule there applies to every agent in the project.
-5. Keep the current plan in `plans/` up to date at each milestone. Write a decision with its date and reason at the top of `decisions.md`.
-6. Before you stop, write `sessions/<date>-<agent>-<slug>.md`: what changed, what is next, and the files that you read. Shadowclone commits it.
+5. Before you start a plan step, run `shadowclone project board`. Take an open step with `shadowclone project claim "<start of the step>" --as "<your agent name>"`. If another session took it, choose another step.
+6. When the step is done, check it in the plan (`- [x]`). Release a step that you stop without finishing: `shadowclone project release "<start of the step>"`.
+7. Keep the current plan in `plans/` up to date at each milestone. Write a decision with its date and reason at the top of `decisions.md`.
+8. Before you stop, write `sessions/<date>-<agent>-<slug>.md`: what changed, what is next, and the files that you read. Shadowclone commits it.
 
 ### Live work
 

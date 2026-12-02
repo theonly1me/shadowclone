@@ -28,12 +28,23 @@ An agent gets the path of the context, never its text. It reads only the files t
 
 Before an agent stops, it writes a handoff in `sessions/`. When a live session stops, shadowclone commits the changes in the context folder. Each of your edits is one commit too. Shadowclone redacts recognized secrets before each commit.
 
+## Share the work between agents
+
+The board shows the steps of every plan in the project. An open step (`- [ ]`) is free. A step that a session took shows that session's name. A checked step (`- [x]`) is done.
+
+1. An agent runs `shadowclone project board` to see the steps.
+2. It takes a step with `shadowclone project claim "<start of the step>" --as "<agent name>"`. If another session has it, the command names that session and takes nothing.
+3. It checks the step in the plan when the work is done, or runs `shadowclone project release "<start of the step>"` when it stops early.
+
+A claim ends after 24 hours. An agent without a shell uses the `board`, `claim`, and `release` operations of the `shadowclone_project_context` MCP tool. Your phone shows the open work of each project on the hub board.
+
 ## Read and edit on the local page
 
-Run `shadowclone project open`. The start page lists what needs you across all projects, then one card for each project.
+Run `shadowclone project open`. The start page lists what needs you across all projects, then one card for each project. The queue shows plan decisions and live session questions. It also shows clone questions that you answer there, clone pull requests ready for review, and repositories that a session used without a project.
 
 - **Overview:** where the project is, what needs you, the live sessions, the latest handoffs, and the note that agents get.
 - **Plans:** each plan file. Open a plan to read the part for you or the part for the next agent. Click any part to edit it as Markdown. Click outside it to save, or press Esc to cancel. Answer a decision with one click. If an agent changed the file while you edited it, the page shows both versions and you keep one.
+- **Board:** the plan steps that are open, in progress, and done. An agent takes a step before it starts, so no other agent starts the same work.
 - **Sessions:** the handoffs of past sessions, and the live sessions, as the sections below describe.
 - **Knowledge:** the instructions, the decisions, the files, and the linked repositories.
 

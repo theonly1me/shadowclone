@@ -55,7 +55,7 @@ cmux lets only processes inside cmux type into its terminals. So a message for a
 
 ## Use the session board
 
-In Claude, the answer to "what are my sessions doing?" opens the session board in the chat. It shows the live sessions of every machine that joined the hub. Claude renders MCP Apps on the web, on Desktop, and in its iOS and Android apps. ChatGPT also renders MCP Apps, but nobody has tested the board in ChatGPT yet.
+In Claude, the answer to "what are my sessions doing?" opens the session board in the chat. It shows the live sessions of every machine that joined the hub. Below them, it shows each project: its open plan steps, the steps that a session took, and the decisions that wait for you. Claude renders MCP Apps on the web, on Desktop, and in its iOS and Android apps. ChatGPT also renders MCP Apps, but nobody has tested the board in ChatGPT yet.
 
 - The card at the top is the newest session in the first group that has one: needs you, ready for you, then your turn. It shows the last message. For an idle session, type your reply in the box, and select **Send**. The board then shows the hub's answer, which starts with "Sent" or "Queued".
 - A session that waits for a permission answer has no reply box. Answer it in the terminal or in Remote Control.

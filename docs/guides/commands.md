@@ -114,3 +114,5 @@ Use `shadowclone project open [id]` for the local board. Use `shadowclone projec
 - `shadowclone project here`: print the note for this checkout, or say that no project links it.
 - `shadowclone project link <project> [remote]` and `project unlink <project> <remote>`: link a repository remote to a project, or remove the link. Without a remote, `link` uses the `origin` of this checkout.
 - `shadowclone project context <project>`: print the context folder, the linked remotes, and the files as JSON.
+- `shadowclone project board [project]`: list the plan steps that are open, taken, or done.
+- `shadowclone project claim <step> [--as <name>] [--plan <plan>] [--project <project>]` and `project release <step>`: take an open plan step so that no other agent starts it, or give it back.
