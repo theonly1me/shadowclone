@@ -9,7 +9,9 @@ export function orbitPath(radius: number): LineLoop {
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new BufferAttribute(positions, 3));
-  return new LineLoop(geometry, new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.6 }));
+  const ring = new LineLoop(geometry, new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.6, depthWrite: false }));
+  ring.renderOrder = -1;
+  return ring;
 }
 
 export function driftField(options: { readonly count: number; readonly spread: number }): Group {
@@ -27,6 +29,8 @@ export function driftField(options: { readonly count: number; readonly spread: n
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new BufferAttribute(positions, 3));
   const group = new Group();
-  group.add(new Points(geometry, new PointsMaterial({ color: 0xb6a2ee, size: 0.07, transparent: true, opacity: 0.8 })));
+  const points = new Points(geometry, new PointsMaterial({ color: 0xb6a2ee, size: 0.07, transparent: true, opacity: 0.8, depthWrite: false }));
+  points.renderOrder = -2;
+  group.add(points);
   return group;
 }

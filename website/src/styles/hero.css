@@ -12,10 +12,6 @@
     gap: 24px;
     min-height: min(820px, calc(100svh - 80px));
   }
-
-  .hero-stage {
-    margin-right: calc(-1 * max(0px, (100vw - var(--site-width, 1120px)) / 2));
-  }
 }
 
 .hero-copy {
@@ -46,19 +42,11 @@ html[data-theme="cutout"] .hero h1 {
 }
 
 .hero-lead {
-  max-width: 32em;
+  max-width: 26em;
   margin: 0;
   font-size: clamp(18px, 1.9vw, 21px);
   line-height: 1.5;
   color: var(--ink);
-}
-
-.hero-carry {
-  max-width: 34em;
-  margin: 0;
-  padding-left: 14px;
-  border-left: 4px solid var(--violet);
-  color: var(--ink-2);
 }
 
 .hero-actions {
@@ -90,11 +78,11 @@ html[data-theme="cutout"] .hero-actions .button {
 .hero-stage::before {
   content: "";
   position: absolute;
-  inset: 30% 0 28% 0;
+  inset: 16% -2% 14% -2%;
   background: var(--violet-deep);
-  clip-path: polygon(0 18%, 100% 0, 100% 78%, 0 100%);
-  opacity: 0.45;
-  transform: rotate(-8deg);
+  clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+  opacity: 0.4;
+  transform: rotate(-5deg);
 }
 
 .hero-stage canvas {
@@ -127,21 +115,6 @@ html[data-theme="cutout"] .hero-actions .button {
 
 .hero-stage[data-ready="true"] .hero-fallback {
   display: none;
-}
-
-.hero-caption {
-  position: absolute;
-  right: 4%;
-  bottom: 10%;
-  margin: 0;
-  padding: 4px 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-  background: #000;
-  border: 2px solid var(--violet-deep);
-  transform: rotate(-1deg);
 }
 
 .hero-copy > * {

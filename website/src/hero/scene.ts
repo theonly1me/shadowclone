@@ -30,8 +30,8 @@ type Card = {
   readonly angle: number;
 };
 
-const ringRadius = 3.1;
-const cardHeight = 1.4;
+const ringRadius = 3.2;
+const cardHeight = 1.75;
 const fieldOfView = 36;
 const ringHalfWidth = ringRadius + (cardHeight * cardAspect) / 2;
 
@@ -52,9 +52,11 @@ function makeCard(options: { readonly agent: string; readonly index: number }): 
   group.add(shadow, new Mesh(plane, face));
   const beam = new Line(
     new BufferGeometry().setFromPoints([new Vector3(), new Vector3()]),
-    new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.55 }),
+    new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.55, depthWrite: false }),
   );
-  const pulse = new Mesh(new PlaneGeometry(0.28, 0.28), new MeshBasicMaterial({ color: 0xffffff, transparent: true }));
+  beam.renderOrder = -1;
+  const pulse = new Mesh(new PlaneGeometry(0.28, 0.28), new MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false }));
+  pulse.renderOrder = -1;
   return { group, face, textures, beam, pulse, angle: (options.index / agents.length) * Math.PI * 2 };
 }
 
@@ -126,7 +128,7 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
       renderer.setSize(size.width, size.height, false);
       camera.aspect = size.width / Math.max(size.height, 1);
       const halfView = Math.tan(((fieldOfView / 2) * Math.PI) / 180) * Math.min(camera.aspect, 1.6);
-      const distance = Math.max(8.5, (ringHalfWidth / halfView) * 1.02);
+      const distance = Math.max(8.5, (ringHalfWidth / halfView) * 0.98);
       camera.position.set(0, distance * 0.34, distance);
       camera.lookAt(0, -0.2, 0);
       camera.updateProjectionMatrix();

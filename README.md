@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/shadowclone-banner.jpg" alt="shadowclone: Every coding agent works your way." width="1280">
+<img src="docs/assets/shadowclone-banner.jpg" alt="shadowclone: Teach one agent. Every agent knows." width="1280">
 
 [![npm](https://img.shields.io/npm/v/@shadowclone/cli)](https://www.npmjs.com/package/@shadowclone/cli)
 [![CI](https://img.shields.io/github/actions/workflow/status/theonly1me/shadowclone/ci.yml?branch=main&label=CI)](https://github.com/theonly1me/shadowclone/actions/workflows/ci.yml)
