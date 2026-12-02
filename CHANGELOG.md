@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.57](https://github.com/theonly1me/shadowclone/compare/v0.0.56...v0.0.57) (2026-12-02)
+
+
+### Features
+
+* add a three.js hero, lead with skills for every agent, and use the new favicon ([#318](https://github.com/theonly1me/shadowclone/issues/318)) ([d6a60c5](https://github.com/theonly1me/shadowclone/commit/d6a60c59baf43bd0b5369da5b5d3c0de3a57f857))
+* add the cutout lo-fi design library and move the product, website, and prototype to it ([#317](https://github.com/theonly1me/shadowclone/issues/317)) ([7a8955f](https://github.com/theonly1me/shadowclone/commit/7a8955f6e184548f0facb63d98f339c2c711439a))
+
 ## [0.0.56](https://github.com/theonly1me/shadowclone/compare/v0.0.55...v0.0.56) (2026-12-02)
 
 
