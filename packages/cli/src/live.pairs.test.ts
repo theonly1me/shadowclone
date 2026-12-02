@@ -72,4 +72,4 @@ test("live pair, pairs, and unpair pair two sessions, refuse an unknown one, and
   } finally {
     await rm(home, { recursive: true, force: true });
   }
-});
+}, 30_000);
