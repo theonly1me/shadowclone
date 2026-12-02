@@ -224,7 +224,7 @@ The project catalog stores the normalized remote of each linked repository, such
 
 When a session starts in a checkout whose remote no project links, the catalog stores that normalized remote until the owner links or dismisses it. The project database stores each step claim: the plan file, the step text, the session name that the agent gave, and the time. A claim ends after 24 hours.
 
-The hub board receives a short summary of each project. The summary has the project name, the text of up to five open steps, the claimed steps with their session names, and the number of open decisions. The hub sends it to the MCP client that the owner connected, such as the Claude app. Plans, documents, handoffs, and instructions stay on the machine.
+The hub board receives a short summary of each project. The summary has the project name and the text of up to five open steps. It also has the claimed steps with their session names, and the number of open decisions. The hub sends it to the MCP client that the owner connected, such as the Claude app. Plans, documents, handoffs, and instructions stay on the machine.
 
 The local page reads the clone records on the same machine to show clone questions and finished clone pull requests. An answer from the page goes to the clone inbox, as `shadowclone clone answer` does.
 
