@@ -19,7 +19,7 @@ export const projectTools = [
   {
     name: "shadowclone_project_work",
     description:
-      "Read the project goal and threads. A project has one lead and any number of workers. Workers take steps from the project board and the lead can assign a thread to one worker by its role. The owner talks to the lead, and the lead passes context to the workers. Ask the owner for scope changes. Claim and report in the assignment thread. Reply using its threadId and replyTo. Use the same requestId when retrying a write.",
+      "Read the project goal and threads. A project has one lead and any number of workers. Workers take board steps with takeStep and give them back with giveBackStep, under their role. The lead can assign a thread to one worker by its role. The owner talks to the lead, and the lead passes context to the workers. Ask the owner for scope changes. Claim and report in the assignment thread. Reply using its threadId and replyTo. Use the same requestId when retrying a write.",
     inputSchema: z.toJSONSchema(participantWork, { io: "input" }),
   },
   projectContextTool,

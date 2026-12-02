@@ -2,6 +2,7 @@ import { projectIndex, type Snapshot } from "@shadowclone/projects/browser";
 import type { z } from "zod";
 import { request } from "../api";
 import { escapeHtml, promptLine } from "./html";
+import { memberLabel } from "../memberLabel";
 import { liveSessionsFor } from "./liveMatch";
 import { projectLink } from "./route";
 
@@ -21,7 +22,9 @@ export function liveNowMarkup(options: {
   readonly snapshot: Snapshot;
   readonly index: Index;
 }): string {
-  const seats = options.snapshot.seats.filter((seat) => seat.liveId !== null);
+  const seats = options.snapshot.seats.filter(
+    (seat) => seat.liveId !== null || (seat.engine === "mcp" && seat.state === "connected"),
+  );
   const seated = new Set(seats.map((seat) => seat.liveId));
   const sessions = liveSessionsFor({ remotes: options.remotes, sessions: options.index.sessions }).filter(
     (session) => !seated.has(session.id),
@@ -30,7 +33,7 @@ export function liveNowMarkup(options: {
   const rows = [
     ...seats.map(
       (seat) =>
-        `<li><a href="${link}"><span class="live-dot"></span><strong>${engineName(seat.engine)}</strong></a><span class="muted">The ${seat.role}. ${escapeHtml(seat.state)}.</span></li>`,
+        `<li><a href="${link}"><span class="live-dot"></span><strong>${engineName(seat.engine)}</strong></a><span class="muted">${memberLabel(seat.role)}. ${escapeHtml(seat.state)}.</span></li>`,
     ),
     ...sessions.map(
       (session) =>
