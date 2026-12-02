@@ -1,10 +1,11 @@
-import { contextSummary, projectSnapshot } from "@shadowclone/projects/browser";
+import { contextSummary, projectIndex, projectSnapshot } from "@shadowclone/projects/browser";
 import { z } from "zod";
 import { request } from "../api";
 import { showError, slot } from "../projectWidgets";
 import { mountDocument } from "./doc/editor";
 import { needsMarkup, projectNeeds } from "./needs";
 import { renderBoard } from "./board";
+import { liveNowMarkup, watchLiveNow } from "./liveNow";
 import { handoffsMarkup, knowledgeMarkup, overviewMarkup, plansMarkup } from "./projectViews";
 import { type ProjectView, projectLink } from "./route";
 
@@ -63,14 +64,18 @@ export async function renderProject(options: {
   const decisions = new Map([
     [summary.projectId, snapshot.decisions.filter((decision) => decision.answer === null).length],
   ]);
-  if (options.view === "overview")
+  if (options.view === "overview") {
+    const live = { projectId: summary.projectId, remotes: summary.remotes, snapshot };
+    const index = await request({ path: "/api/projects", schema: projectIndex });
     body.innerHTML = overviewMarkup({
       summary,
-      snapshot,
+      liveNow: liveNowMarkup({ ...live, index }),
       needs: needsMarkup(
         projectNeeds({ summary, openQuestions: decisions.get(summary.projectId) ?? 0 }),
       ),
     });
+    watchLiveNow(live);
+  }
   if (options.view === "plans") body.innerHTML = plansMarkup(summary);
   if (options.view === "board") await renderBoard(options.id);
   if (options.view === "knowledge") {

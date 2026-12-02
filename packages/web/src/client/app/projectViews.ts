@@ -1,6 +1,6 @@
-import type { ContextSummary, Snapshot } from "@shadowclone/projects/browser";
+import type { ContextSummary } from "@shadowclone/projects/browser";
 import { escapeHtml, promptLine } from "./html";
-import { planLink, projectLink } from "./route";
+import { planLink } from "./route";
 
 const stageNames = ["plan", "build", "verify", "review", "merged"];
 
@@ -25,15 +25,11 @@ export function handoffsMarkup(options: {
 
 export function overviewMarkup(options: {
   readonly summary: ContextSummary;
-  readonly snapshot: Snapshot;
+  readonly liveNow: string;
   readonly needs: string;
 }): string {
-  const { summary, snapshot } = options;
-  const live = snapshot.seats.filter((seat) => seat.liveId !== null);
-  const liveRows = live.length
-    ? `<ul class="rows">${live.map((seat) => `<li><a href="${projectLink({ id: summary.projectId, view: "sessions" })}"><span class="live-dot"></span><strong>${seat.engine === "claude" ? "Claude Code" : seat.engine === "codex" ? "Codex" : "IDE agent"}</strong></a><span class="muted">The ${seat.role}. ${escapeHtml(seat.state)}.</span></li>`).join("")}</ul>`
-    : `<p class="muted">No live sessions. Open any agent in a linked repository to continue.</p>`;
-  return `<div class="project-grid"><div class="main-column">${options.needs ? `<section><h2>Needs you</h2><ul class="needs">${options.needs}</ul></section>` : ""}<section><h2>Live now</h2>${liveRows}</section><section><h2>Latest handoffs</h2>${handoffsMarkup({ summary, limit: 3 })}</section></div><aside class="side-column">${pointerMarkup(summary)}</aside></div>`;
+  const { summary } = options;
+  return `<div class="project-grid"><div class="main-column">${options.needs ? `<section><h2>Needs you</h2><ul class="needs">${options.needs}</ul></section>` : ""}<section><h2>Live now</h2><div id="live-now">${options.liveNow}</div></section><section><h2>Latest handoffs</h2>${handoffsMarkup({ summary, limit: 3 })}</section></div><aside class="side-column">${pointerMarkup(summary)}</aside></div>`;
 }
 
 export function plansMarkup(summary: ContextSummary): string {
