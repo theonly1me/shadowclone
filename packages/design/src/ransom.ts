@@ -9,7 +9,7 @@ export function letterStyle(options: { readonly code: number; readonly index: nu
   const hash = (options.code * 31 + options.index * 17) % 97;
   return {
     variant: hash % 6,
-    tilt: `${(((hash >> 1) % 7) - 3) * 1.6}deg`,
+    tilt: `${((((hash >> 1) % 7) - 3) * 1.6).toFixed(1)}deg`,
     lift: `${((hash >> 2) % 5) - 2}px`,
     delay: `${options.index * 16}ms`,
   };

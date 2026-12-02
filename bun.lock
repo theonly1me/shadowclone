@@ -279,6 +279,7 @@
       "name": "@shadowclone/tooling",
       "dependencies": {
         "@shadowclone/core": "workspace:*",
+        "@shadowclone/design": "workspace:*",
         "@shadowclone/skills": "workspace:*",
         "prettier": "3.10.1",
         "typescript": "~5.9",
