@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.55](https://github.com/theonly1me/shadowclone/compare/v0.0.54...v0.0.55) (2026-12-02)
+
+
+### Features
+
+* let one lead work with any number of agents in a project, and fix the project pages ([#313](https://github.com/theonly1me/shadowclone/issues/313)) ([fd83b9f](https://github.com/theonly1me/shadowclone/commit/fd83b9fe0f0875a779dee58a1f723717ff62bae2))
+
+
+### Documentation
+
+* put projects first in the readme with screenshots of the new pages ([#312](https://github.com/theonly1me/shadowclone/issues/312)) ([6fdadd1](https://github.com/theonly1me/shadowclone/commit/6fdadd1af029c829243435ed60cdaeded079c15f))
+
 ## [0.0.54](https://github.com/theonly1me/shadowclone/compare/v0.0.53...v0.0.54) (2026-12-02)
 
 
