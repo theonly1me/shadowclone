@@ -1,0 +1,127 @@
+.card {
+  background: var(--board-panel);
+  border: 2px solid var(--board-shadow);
+  border-radius: 0;
+  box-shadow: 5px 5px 0 var(--board-shadow);
+}
+
+:root:not([data-theme="light"]) .card {
+  border-color: #000000;
+}
+
+.card.needs-you {
+  border-left: 6px solid var(--board-accent);
+}
+
+.loud {
+  font-family: var(--cutout-font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.repository,
+.code,
+.age,
+.word,
+.brief-label,
+.notice,
+.status {
+  font-family: var(--cutout-font-mono);
+}
+
+.mark,
+.mark.needs-you,
+.mark.idle,
+.mark.working {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.row {
+  border-top: 2px dashed var(--board-line);
+}
+
+.reply textarea {
+  color: var(--board-text);
+  background: var(--board-background);
+  border: 2px solid var(--board-line);
+  border-radius: 0;
+}
+
+.reply textarea:focus-visible,
+.action:focus-visible {
+  outline: 3px solid var(--board-accent);
+  outline-offset: 2px;
+}
+
+.action {
+  font-family: var(--cutout-font-display);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000000;
+  background: var(--cutout-paper);
+  border: 2px solid #000000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--board-accent);
+  transform: skewX(-10deg);
+}
+
+.action.primary {
+  background: var(--board-accent);
+  box-shadow: 3px 3px 0 var(--board-text);
+}
+
+.action:active:not(:disabled) {
+  transform: skewX(-10deg) translate(2px, 2px) scale(0.98);
+  box-shadow: 1px 1px 0 var(--board-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover:not(:disabled) {
+    transform: skewX(-10deg) translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--board-accent);
+  }
+}
+
+.option {
+  border: 2px solid var(--board-line);
+  border-radius: 0;
+}
+
+.recommended-mark {
+  font-family: var(--cutout-font-mono);
+  color: #000000;
+  background: var(--cutout-lilac);
+  transform: skewX(-12deg);
+}
+
+.project {
+  border-left: 4px solid var(--board-accent);
+}
+
+.project h3 {
+  font-family: var(--cutout-font-display);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.notice,
+.status {
+  border: 2px solid var(--board-accent);
+  border-radius: 0;
+}
+
+.notice.fault,
+.status.fault {
+  border-color: var(--fault-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action,
+  .action:active:not(:disabled) {
+    transition: none;
+  }
+}
