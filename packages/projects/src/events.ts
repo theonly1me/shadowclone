@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { projectText } from "./content";
 import type { Actor, Role, Thread } from "./browser";
+import { isWorker } from "./fields";
 import type { Workspace } from "./database";
 export type WorkContext = Workspace & { actor: Actor; generation: number };
 export function event(options: {
@@ -29,12 +30,13 @@ export function event(options: {
     );
   return id;
 }
+export const leadOnly = "Send work and context to the lead. The lead passes it to the workers.";
 export function getThread(options: { work: WorkContext; id: string }): Thread {
   const thread = options.work.db
     .query<Thread, [string]>("SELECT * FROM work.threads WHERE id=?")
     .get(options.id);
   if (!thread) throw new Error("Unknown task thread.");
-  if (options.work.actor === "worker" && thread.recipient !== "worker")
-    throw new Error("This thread belongs to the lead.");
+  if (isWorker(options.work.actor) && thread.recipient !== options.work.actor)
+    throw new Error("This thread belongs to another member.");
   return thread;
 }

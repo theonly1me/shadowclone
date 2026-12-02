@@ -1,7 +1,8 @@
 import { changeGrant } from "./grant";
 import { projectText } from "./content";
 import { updateAssignment } from "./assignment";
-import { event, getThread, type WorkContext } from "./events";
+import { event, getThread, leadOnly, type WorkContext } from "./events";
+import { isWorker } from "./fields";
 import type { Action, Event } from "./browser";
 import { publishDocument, readDocument } from "./library";
 import { digest } from "./digest";
@@ -11,7 +12,19 @@ import { commitContext, ensureContext } from "./context/store";
 
 type WorkAction = Exclude<
   Action,
-  { operation: "invite" | "pair" | "start" | "attach" | "detach" | "archive" | "remove" | "rename" }
+  {
+    operation:
+      | "invite"
+      | "pair"
+      | "start"
+      | "attach"
+      | "detach"
+      | "addWorker"
+      | "removeWorker"
+      | "archive"
+      | "remove"
+      | "rename";
+  }
 >;
 
 function apply(options: { work: WorkContext; action: WorkAction }): unknown {
@@ -22,7 +35,7 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
       return changeGrant({ work, action });
     case "read": {
       const view = snapshot(work);
-      if (actor === "worker") {
+      if (isWorker(actor)) {
         const visible = new Set(view.threads.filter((t) => t.recipient === actor).map((t) => t.id));
         view.threads = view.threads.filter((t) => visible.has(t.id));
         view.events = view.events.filter((e) => visible.has(e.threadId));
@@ -85,6 +98,7 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
       return readDocument({ work, id: action.documentId, revision: action.revision });
     case "message": {
       const thread = getThread({ work, id: action.threadId });
+      if (actor === "owner" && isWorker(thread.recipient)) throw new Error(leadOnly);
       const source = action.replyTo
         ? db
             .query<{ author: string }, [string, string]>(
@@ -104,7 +118,7 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
           target:
             actor !== thread.recipient
               ? thread.recipient
-              : source?.author === "lead" && actor === "worker"
+              : source?.author === "lead" && isWorker(actor)
                 ? "lead"
                 : undefined,
         }),
@@ -186,19 +200,19 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
         source: document.id,
         target: "lead",
       });
-      const thread = db
-        .query<{ id: string }, []>(
-          "SELECT id FROM work.threads WHERE recipient='worker' AND state IN ('working','queued') ORDER BY rowid LIMIT 1",
+      const threads = db
+        .query<{ id: string; recipient: string }, []>(
+          "SELECT id,recipient FROM work.threads t WHERE recipient!='lead' AND state IN ('working','queued') AND rowid=(SELECT MIN(rowid) FROM work.threads u WHERE u.recipient=t.recipient AND u.state IN ('working','queued'))",
         )
-        .get();
-      if (thread)
+        .all();
+      for (const thread of threads)
         event({
           work,
           threadId: thread.id,
           kind: "accepted plan",
           text,
           source: document.id,
-          target: "worker",
+          target: thread.recipient,
         });
       return { documentId: document.id, revision: document.revision };
     }
@@ -213,7 +227,7 @@ function apply(options: { work: WorkContext; action: WorkAction }): unknown {
         kind: "document",
         text: document.title,
         source: document.id,
-        target: actor === "worker" ? "lead" : undefined,
+        target: isWorker(actor) ? "lead" : undefined,
       });
       return document;
     }

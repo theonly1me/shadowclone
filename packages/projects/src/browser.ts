@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { projectRole, projectEngine, documentKind } from "./fields";
-export { projectRole, projectEngine, documentKind } from "./fields";
+export { projectRole, projectEngine, documentKind, isWorker } from "./fields";
 export * from "./views";
 const title = z.string().trim().min(1).max(160);
 const text = z.string().trim().min(1).max(8000);
@@ -40,6 +40,7 @@ const operations = [
     operation: z.literal("assign"),
     title,
     text,
+    recipient: projectRole.optional(),
     documents,
     revision: z.number().int().positive().optional(),
     ...request,
@@ -115,6 +116,8 @@ export const ownerAction = z.discriminatedUnion("operation", [
     worker: z.string().regex(/^live-[a-f0-9]{8}$/),
   }),
   z.strictObject({ operation: z.literal("detach"), role: projectRole }),
+  z.strictObject({ operation: z.literal("addWorker"), engine: projectEngine }),
+  z.strictObject({ operation: z.literal("removeWorker"), role: projectRole }),
   z.strictObject({ operation: z.literal("start"), requestId: id.optional(), role: projectRole }),
   z.strictObject({ operation: z.literal("answer"), decisionId: id, text, ...request }),
   z.strictObject({ operation: z.literal("reassign"), ...thread, ...request }),

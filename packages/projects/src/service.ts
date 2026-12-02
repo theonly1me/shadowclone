@@ -8,6 +8,7 @@ import { createProject, listProjects, readProject, snapshot } from "./catalog";
 import { withWorkspace, type Store, type Workspace } from "./database";
 import { startSession, launchLocal, type Launcher } from "./launcher";
 import { disconnect, inviteIde } from "./membership";
+import { addWorker, removeWorker } from "./members";
 import { runWork } from "./work";
 import { projectText } from "./content";
 import { removeProject } from "./remove";
@@ -91,6 +92,20 @@ export async function ownerProject(
           { role: "worker", liveId: action.worker },
         ],
       });
+    case "addWorker":
+    case "removeWorker":
+      return withWorkspace({
+        ...options,
+        run: (work) =>
+          work.db
+            .transaction(() => {
+              requireActive(work);
+              if (action.operation === "addWorker") return addWorker({ work, engine: action.engine });
+              removeWorker({ work, role: action.role });
+              return snapshot(work);
+            })
+            .immediate(),
+      });
     case "detach":
     case "archive": {
       const result = withWorkspace({
@@ -99,8 +114,10 @@ export async function ownerProject(
           work.db
             .transaction(() => {
               if (action.operation === "archive") {
-                disconnect({ work, role: "lead" });
-                disconnect({ work, role: "worker" });
+                for (const { role } of work.db
+                  .query<{ role: string }, [string]>("SELECT role FROM seats WHERE projectId=?")
+                  .all(work.projectId))
+                  disconnect({ work, role });
                 work.db.query("UPDATE projects SET archived=1 WHERE id=?").run(work.projectId);
               } else {
                 requireActive(work);

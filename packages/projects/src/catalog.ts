@@ -35,7 +35,7 @@ export function snapshot(work: Workspace): Snapshot {
     project: readProject(work),
     seats: work.db
       .query<Seat, [string]>(
-        "SELECT role,engine,liveId,generation,state,terminal FROM seats WHERE projectId=? ORDER BY role",
+        "SELECT role,engine,liveId,generation,state,terminal FROM seats WHERE projectId=? ORDER BY role!='lead', length(role), role",
       )
       .all(work.projectId),
     threads: work.db.query<Thread, []>("SELECT * FROM work.threads ORDER BY rowid").all(),

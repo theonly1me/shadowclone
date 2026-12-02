@@ -52,7 +52,7 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
     const version = db
       .query<{ user_version: number }, []>("PRAGMA user_version")
       .get()?.user_version;
-    if (version !== 0 && version !== 1 && version !== 2 && version !== 3)
+    if (version !== 0 && version !== 1 && version !== 2 && version !== 3 && version !== 4)
       throw new Error("Unsupported Projects catalog version.");
     if (
       version === 0 &&
@@ -74,11 +74,18 @@ export function withCatalog<T>(options: Store & { run: (db: Database) => T }): T
       PRAGMA user_version=2;
     `),
       ).immediate();
-    if (version !== 3)
+    if (version !== 3 && version !== 4)
       db.transaction(() =>
         db.exec(`
       CREATE TABLE IF NOT EXISTS sightings(remote TEXT PRIMARY KEY, seen TEXT NOT NULL, dismissed INTEGER NOT NULL DEFAULT 0);
       PRAGMA user_version=3;
+    `),
+      ).immediate();
+    if (version !== 4)
+      db.transaction(() =>
+        db.exec(`
+      ALTER TABLE seats ADD COLUMN folder TEXT;
+      PRAGMA user_version=4;
     `),
       ).immediate();
     const changes = () => db.query<{ n: number }, []>("SELECT total_changes() AS n").get()?.n;

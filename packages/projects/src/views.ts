@@ -30,7 +30,7 @@ export const projectEvent = z.object({
   sequence: z.number(),
   id: z.uuid(),
   threadId: z.uuid(),
-  author: z.enum(["lead", "worker", "owner"]),
+  author: z.string(),
   kind: z.string(),
   text: z.string(),
   source: z.string().nullable(),

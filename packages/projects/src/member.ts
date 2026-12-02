@@ -7,6 +7,7 @@ import { synchronizePair } from "./binding";
 import { requireActive, requireLive, type ProjectContext } from "./service";
 import { workAction } from "./browser";
 import { runWork } from "./work";
+import { projectRole } from "./fields";
 
 const projectId = z.uuid();
 const key = z.string().regex(/^scproject_[a-f0-9]{64}$/);
@@ -30,7 +31,7 @@ export const memberInput = z.discriminatedUnion("operation", [
     seconds: z.number().int().min(1).max(45).default(30),
   }),
   z.strictObject({ operation: z.literal("ack"), ...member, eventId: z.uuid() }),
-  z.strictObject({ operation: z.literal("start"), requestId: z.uuid().optional(), ...member }),
+  z.strictObject({ operation: z.literal("start"), requestId: z.uuid().optional(), role: projectRole.refine((role) => role !== "lead", "Start a worker role.").default("worker"), ...member }),
 ]);
 export const participantWork = z.strictObject({ ...member, action: workAction });
 export async function projectWork(options: ProjectContext & { input: unknown }) {
@@ -65,12 +66,12 @@ export async function projectSession(
     return startSession({
       ...options,
       id,
-      role: "worker",
+      role: input.role,
       requestId: input.requestId,
       authorize: (work) => {
         requireActive(work);
         if (authenticate({ work, key: input.key, liveEnabled }).actor !== "lead")
-          throw new Error("Only the project lead can start its worker.");
+          throw new Error("Only the project lead can start a worker.");
       },
     });
   }

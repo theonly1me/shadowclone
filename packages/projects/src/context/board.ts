@@ -3,7 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { projectText } from "../content";
 import type { BoardItem } from "../contextViews";
-import { type Store, withWorkspace } from "../database";
+import { type Store, type Workspace, withWorkspace } from "../database";
+import { notifyLead } from "../members";
 import { listContextFiles } from "./files";
 import { contextDirectory } from "./store";
 
@@ -33,6 +34,24 @@ function liveClaims(db: Database): Claim[] {
   return db.query<Claim, []>("SELECT * FROM work.claims").all();
 }
 
+function settledClaims(options: { readonly work: Workspace; readonly steps: readonly Step[] }): Claim[] {
+  return liveClaims(options.work.db).filter((claim) => {
+    const finished = options.steps.some((entry) => entry.done && entry.plan === claim.planFile && entry.step === claim.step);
+    if (!finished) return true;
+    options.work.db.query("DELETE FROM work.claims WHERE planFile=? AND step=?").run(claim.planFile, claim.step);
+    notifyLead({ work: options.work, author: claim.session, text: `${claim.session} finished "${claim.step}".` });
+    return false;
+  });
+}
+
+export function settleBoard(options: Store & { readonly projectId: string }): void {
+  withWorkspace({
+    ...options,
+    id: options.projectId,
+    run: (work) => work.db.transaction(() => settledClaims({ work, steps: planSteps(contextDirectory(options)) })).immediate(),
+  });
+}
+
 function items(options: { readonly steps: readonly Step[]; readonly claims: readonly Claim[] }): BoardItem[] {
   return options.steps.map((entry) => {
     const claim = entry.done ? undefined : options.claims.find((candidate) => candidate.planFile === entry.plan && candidate.step === entry.step);
@@ -44,7 +63,13 @@ export function projectBoard(options: Store & { readonly projectId: string }): B
   return withWorkspace({
     ...options,
     id: options.projectId,
-    run: (work) => items({ steps: planSteps(contextDirectory(options)), claims: liveClaims(work.db) }),
+    run: (work) =>
+      work.db
+        .transaction(() => {
+          const steps = planSteps(contextDirectory(options));
+          return items({ steps, claims: settledClaims({ work, steps }) });
+        })
+        .immediate(),
   });
 }
 
@@ -67,13 +92,15 @@ export function claimStep(
     run: (work) =>
       work.db
         .transaction(() => {
-          const target = findStep({ steps: planSteps(contextDirectory(options)), plan: options.plan, step: options.step });
-          const holder = liveClaims(work.db).find((claim) => claim.planFile === target.plan && claim.step === target.step);
+          const steps = planSteps(contextDirectory(options));
+          const target = findStep({ steps, plan: options.plan, step: options.step });
+          const holder = settledClaims({ work, steps }).find((claim) => claim.planFile === target.plan && claim.step === target.step);
           const session = projectText(options.session).slice(0, 120);
           if (holder && holder.session !== session) return { claimed: false, plan: target.plan, step: target.step, by: holder.session };
           work.db
             .query("INSERT OR REPLACE INTO work.claims(planFile,step,session,claimed) VALUES(?,?,?,?)")
             .run(target.plan, target.step, session, new Date().toISOString());
+          if (!holder) notifyLead({ work, author: session, text: `${session} took "${target.step}" in ${target.planTitle}.` });
           return { claimed: true, plan: target.plan, step: target.step, by: session };
         })
         .immediate(),
@@ -84,10 +111,16 @@ export function releaseStep(options: Store & { readonly projectId: string; reado
   return withWorkspace({
     ...options,
     id: options.projectId,
-    run: (work) => {
-      const target = findStep({ steps: planSteps(contextDirectory(options)), plan: options.plan, step: options.step });
-      const deleted = work.db.query("DELETE FROM work.claims WHERE planFile=? AND step=?").run(target.plan, target.step);
-      return { released: deleted.changes > 0, plan: target.plan, step: target.step };
-    },
+    run: (work) =>
+      work.db
+        .transaction(() => {
+          const target = findStep({ steps: planSteps(contextDirectory(options)), plan: options.plan, step: options.step });
+          const holder = work.db
+            .query<{ session: string }, [string, string]>("DELETE FROM work.claims WHERE planFile=? AND step=? RETURNING session")
+            .get(target.plan, target.step);
+          if (holder) notifyLead({ work, author: holder.session, text: `${holder.session} gave back "${target.step}".` });
+          return { released: holder !== null, plan: target.plan, step: target.step };
+        })
+        .immediate(),
   });
 }

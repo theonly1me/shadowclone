@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import { existsSync, realpathSync } from "node:fs";
 import path from "node:path";
 import type { Event, Role, Engine } from "./browser";
@@ -17,6 +17,7 @@ type Grant = {
   expires: number | null;
   notified: number;
   root: string;
+  folder: string | null;
   terminal: string | null;
 };
 export const newKey = () => "scproject_" + randomBytes(32).toString("hex");
@@ -150,7 +151,7 @@ export function projectHook(options: Store & HookMember): string | null {
               seat.state !== "starting" ||
               !options.nonce ||
               options.terminal !== seat.terminal ||
-              realpathSync(options.cwd) !== found.root
+              realpathSync(options.cwd) !== (found.folder ?? found.root)
             )
               return null;
             const linked = work.db
@@ -169,6 +170,12 @@ export function projectHook(options: Store & HookMember): string | null {
             return null;
           }
           if (options.event === "SessionEnd") {
+            if (seat.role !== "lead")
+              work.db
+                .query(
+                  "INSERT INTO work.events(id,threadId,author,kind,text,target,created) VALUES(?,?,?,'update',?,'lead',?)",
+                )
+                .run(randomUUID(), work.projectId, seat.role, `${seat.role} ended its session.`, new Date().toISOString());
             work.db
               .query(
                 "UPDATE seats SET state='disconnected',member=NULL,invitation=NULL,expires=NULL WHERE projectId=? AND role=?",
@@ -178,7 +185,7 @@ export function projectHook(options: Store & HookMember): string | null {
           }
           if (!["SessionStart", "UserPromptSubmit", "PostToolUse", "Stop"].includes(options.event))
             return null;
-          if (seat.state === "disconnected" || realpathSync(options.cwd) !== found.root)
+          if (seat.state === "disconnected" || realpathSync(options.cwd) !== (seat.folder ?? found.root))
             return null;
           if (seat.member === null) {
             if (seat.expires !== null && seat.expires > Date.now()) return null;

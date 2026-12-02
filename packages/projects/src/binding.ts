@@ -12,13 +12,19 @@ function bind(options: {
 }) {
   const { work, bindings, pairs } = options;
   requireActive(work);
+  for (const { record } of bindings)
+    work.db
+      .query("DELETE FROM seats WHERE projectId=? AND liveId=? AND folder IS NOT NULL AND role NOT IN ('lead','worker')")
+      .run(work.projectId, record.id);
   const seats = work.db
     .query<Seat, [string]>("SELECT * FROM seats WHERE projectId=?")
     .all(work.projectId);
-  const selected = seats.map(
-    (seat) => bindings.find((b) => b.role === seat.role)?.record.id ?? seat.liveId,
-  );
-  if (selected[0] && selected[0] === selected[1]) throw new Error("Choose two different sessions.");
+  const selected = seats
+    .filter((seat) => seat.role === "lead" || seat.role === "worker")
+    .map((seat) => bindings.find((b) => b.role === seat.role)?.record.id ?? seat.liveId);
+  const chosen = bindings.map((b) => b.record.id);
+  if (new Set(chosen).size !== chosen.length || (selected[0] && selected[0] === selected[1]))
+    throw new Error("Choose two different sessions.");
   if (
     pairs.some(
       (pair) =>
@@ -58,7 +64,7 @@ export async function synchronizePair(options: ProjectContext & { id: string; bi
               if (options.bindings) bind({ work, bindings: options.bindings, pairs });
               return work.db
                 .query<{ liveId: string }, [string]>(
-                  "SELECT liveId FROM seats WHERE projectId=? AND liveId IS NOT NULL AND state!='disconnected'",
+                  "SELECT liveId FROM seats WHERE projectId=? AND role IN ('lead','worker') AND liveId IS NOT NULL AND state!='disconnected' ORDER BY role",
                 )
                 .all(work.projectId)
                 .map((s) => s.liveId);

@@ -7,7 +7,7 @@ import { localLive, livePaths, liveId, handleLiveHook } from "@shadowclone/live"
 import { createLocalProject, localProjects, ownerProject } from "./service";
 import { projectSession, projectWork } from "./member";
 import { projectHook } from "./membership";
-import type { Engine, Role } from "./browser";
+import type { Engine } from "./browser";
 
 export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
   const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), "projects-fixture-")));
@@ -29,7 +29,7 @@ export function projectFixture(lead: Exclude<Engine, "mcp"> = "claude") {
   const session = (input: unknown) => projectSession({ ...context, input });
   const work = (options: { key: string; action: unknown }) =>
     projectWork({ ...context, input: { projectId: project.id, ...options } });
-  function handle(role: Role) {
+  function handle(role: "lead" | "worker") {
     const engine = input[role],
       sessionId = crypto.randomUUID(),
       id = liveId({ engine, sessionId });

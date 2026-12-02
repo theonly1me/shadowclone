@@ -8,6 +8,7 @@ import { readOriginRemote } from "./remote";
 import { linkedRemotes, linkRemote, projectForRemote, unlinkRemote } from "./remotes";
 import { commitContext, contextDirectory, ensureContext } from "./store";
 import { noHandoffYet } from "./plainText";
+import { settleBoard } from "./board";
 import { projectState, summarizeHandoff, summarizePlan } from "./summary";
 import type { ContextSummary } from "../contextViews";
 
@@ -76,7 +77,9 @@ export function readContext(options: Store & { readonly projectId: string; reado
 
 export function recordHandoff(options: Store & { readonly cwd: string; readonly session: string }): string | null {
   const view = checkoutProject(options);
-  return view ? commitContext({ directory: view.directory, message: `Handoff from ${options.session}` }) : null;
+  if (!view) return null;
+  settleBoard({ ...options, projectId: view.projectId });
+  return commitContext({ directory: view.directory, message: `Handoff from ${options.session}` });
 }
 
 export function summarizeContext(options: Store & { readonly projectId: string }): ContextSummary {

@@ -26,14 +26,14 @@ for (const engine of ["claude", "codex"] as const) {
       await expect(
         f.work({ key: leadMember.key, action: { ...assign, text: "Other work" } }),
       ).rejects.toThrow("different action");
-      const second = threadResult.parse(
-        await f.owner({
-          operation: "thread",
-          requestId: crypto.randomUUID(),
-          title: "Timing",
-          recipient: "worker",
-        }),
-      );
+      const timing = {
+        operation: "thread",
+        requestId: crypto.randomUUID(),
+        title: "Timing",
+        recipient: "worker",
+      };
+      await expect(f.owner(timing)).rejects.toThrow("Send work and context to the lead");
+      const second = threadResult.parse(await f.work({ key: leadMember.key, action: timing }));
       const step = eventResult.parse(
         await f.session({ operation: "inbox", key: workerMember.key, projectId: f.project.id }),
       );
@@ -127,14 +127,13 @@ import os from "node:os";
 test("scope changes and reassignment keep stale results out of the current attempt", async () => {
   const f = projectFixture();
   try {
+    const lead = await f.handle("lead").enroll();
     const { key } = await f.handle("worker").enroll();
     const work = (action: unknown) => f.work({ key, action });
     const { threadId } = threadResult.parse(
-      await f.owner({
-        operation: "assign",
-        title: "Cart",
-        text: "Test empty cart",
-        requestId: crypto.randomUUID(),
+      await f.work({
+        key: lead.key,
+        action: { operation: "assign", title: "Cart", text: "Test empty cart", requestId: crypto.randomUUID() },
       }),
     );
     await work({ operation: "claim", threadId, requestId: crypto.randomUUID() });
