@@ -48,7 +48,7 @@ A project holds the shared context and the live work of its sessions. Any agent 
 7. A project has one lead and any number of workers. A Claude Code or Codex session that starts in a linked repository joins on its own. It joins as the lead if that seat is free, or else as a worker such as `worker-3`. Its start note gives the role and the invitation.
 8. As lead, you own the result. The owner talks to you. Pass each worker the context from the owner that its step needs, with work action `thread` or `assign` and the worker's role as `recipient`. Reuse the request ID when you retry the same action.
 9. As lead, read the updates that workers send to the project chat. Do not poll workers unless the owner asks. Use session operation `start` with a worker role only when the owner enabled local launch.
-10. As worker, take steps from the board with your role as the name, such as `--as worker-3`. Send the lead a short `message` in the project chat when you finish a step or when something blocks you. The board also tells the lead each time that you take, finish, or give back a step.
+10. As worker, take a board step with work action `takeStep`, and give one back with `giveBackStep`. The project records your role, such as `worker-3`, as the holder. Send the lead a short `message` in the project chat when you finish a step or when something blocks you. The board also tells the lead each time that you take, finish, or give back a step.
 11. As worker, read `inbox`, acknowledge the event with `ack`, then `claim` and `report` on its thread. Ask the lead, not the owner, for context.
 12. Send direct replies with `message`, the incoming thread ID, and `replyTo`. Use `ask` for an owner decision. Use `wait` for more messages during an active turn.
 

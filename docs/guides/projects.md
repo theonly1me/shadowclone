@@ -1,6 +1,6 @@
 # Projects
 
-A project keeps the context of one piece of work for every agent that you use. Start in Claude Code, continue in Codex or Cursor, and the next session starts where the last one stopped. Shadowclone is not a harness. Each agent stays in its own tool.
+A project keeps the context of one piece of work for every agent that you use. One lead and any number of Claude Code, Codex, and Cursor agents can work in it at the same time. A new session starts where the last one stopped. Shadowclone is not a harness. Each agent stays in its own tool.
 
 ## Start a project
 
@@ -33,7 +33,7 @@ Before an agent stops, it writes a handoff in `sessions/`. When a live session s
 The board shows the steps of every plan in the project. An open step (`- [ ]`) is free. A step that a session took shows that session's name. A checked step (`- [x]`) is done.
 
 1. An agent runs `shadowclone project board` to see the steps.
-2. It takes a step with `shadowclone project claim "<start of the step>" --as "<agent name>"`. If another session has it, the command names that session and takes nothing. A claim needs a session name, so that other agents know who took the step.
+2. It takes a step with `shadowclone project claim "<start of the step>" --as "<agent name>"`. If another session has it, the command names that session and takes nothing. A claim needs a session name, so that other agents know who took the step. The name is free text, so use it for agents outside the project. A project member takes a step with its member key instead (see below).
 3. It checks the step in the plan when the work is done, or runs `shadowclone project release "<start of the step>"` when it stops early.
 
 A claim ends after 24 hours. An agent without a shell uses the `board`, `claim`, and `release` operations of the `shadowclone_project_context` MCP tool. Your phone shows the open work of each project on the hub board.
@@ -55,8 +55,9 @@ Run `shadowclone project open`. The start page lists what needs you across all p
 A project has one lead and any number of workers. Each one can be Claude Code, Codex, or an IDE agent such as Cursor.
 
 - **You talk to the lead.** Give the lead your context and goals. The lead passes each worker the context that its step needs, and it owns the result.
-- **Workers join on their own.** Turn on live sessions. Then a Claude Code or Codex session that starts in a checkout of a linked repository joins as a new worker, such as `worker-3`. Its start note gives it the invitation. A worker can use its own checkout or worktree. If no session holds the lead seat, the first session of the lead's engine becomes the lead.
+- **Workers join on their own.** Turn on live sessions. Then a Claude Code or Codex session that starts in a checkout of a linked repository joins as a worker. It fills the empty first worker seat, or else gets a new one such as `worker-3`. Its start note gives it the invitation. If it misses the note, its next prompt brings a new invitation. A worker can use its own checkout or worktree. If no session holds the lead seat, the first session of the lead's engine becomes the lead.
 - **Add an IDE agent.** Select **Add an IDE agent worker** on the **Sessions** view, or run `shadowclone project add-worker <id> mcp`. Give the one-time code to the agent.
+- **Workers take steps under their role.** A worker uses the `takeStep` and `giveBackStep` actions of `shadowclone_project_work`. The project records its role and engine, such as `worker-3 (Codex)`, and only that worker or you can give the step back.
 - **Workers report on their own.** The lead gets a one-line update in project chat for each change. A change is a worker that joins, takes a step, finishes a step, gives a step back, or ends its session. The lead does not poll the workers unless you ask.
 - **Remove a worker.** Select **Remove** on an added worker. Its threads stay in the history.
 

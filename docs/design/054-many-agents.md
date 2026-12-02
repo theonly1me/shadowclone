@@ -14,7 +14,7 @@ A seat now belongs to a member. The member id is `lead`, `worker`, or `worker-<n
 
 ### How a worker joins
 
-- With live sessions on, a Claude Code or Codex session that starts in a checkout of a linked repository joins as a new worker. Its seat records the checkout folder, so a worker can work in another checkout or worktree of the repository.
+- With live sessions on, a Claude Code or Codex session that starts in a checkout of a linked repository joins as a worker. It fills the empty first worker seat, or else gets a new seat. If the session misses the invitation, its next prompt brings a new one. Its seat records the checkout folder, so a worker can work in another checkout or worktree of the repository.
 - The owner adds an MCP worker on the Sessions page or with `shadowclone project add-worker`, then gives its one-time code to Cursor or another MCP client.
 - If the lead seat is empty, the first session of the lead's engine joins as the lead. The owner can also attach a session, start one, or give the code to an IDE agent.
 
@@ -22,7 +22,7 @@ A worker that ends its session leaves the project and gives back the board steps
 
 ### How work and context move
 
-- Workers take steps from the board. The lead can also send a thread to one named worker.
+- Workers take steps from the board with their member key, so the claim holds their role. The board shows the role and the engine, such as `worker-3 (Codex)`. The lead can also send a thread to one named worker.
 - Each worker sends updates to the lead without a request. An update goes when the worker takes a step, gives a step back, finishes a step, or ends its session. Each update is one short line in the project chat.
 - The owner sends context and messages to the lead only. The lead passes to each worker the context that it needs.
 - The lead does not poll the workers unless the owner asks.

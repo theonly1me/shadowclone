@@ -11,7 +11,7 @@
 
 </div>
 
-**One project, every coding agent.** Plan in Claude Code, build in Codex, fix in Cursor. Each agent finds the same plans, decisions, and handoffs, and continues where the last one stopped. You do not explain the work again to each new session.
+**One project, every coding agent, all at once.** Talk to one lead agent, and let any number of Claude Code, Codex, and Cursor agents work beside it. Each agent finds the same plans, decisions, and handoffs, and takes its own step from a shared board. You do not explain the work again to each new session.
 
 **Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have: Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.
 
