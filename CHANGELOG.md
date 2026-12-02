@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.58](https://github.com/theonly1me/shadowclone/compare/v0.0.57...v0.0.58) (2026-12-02)
+
+
+### Fixes
+
+* shorten home paths, show worker questions once, keep build naming, and clean up project commands ([#321](https://github.com/theonly1me/shadowclone/issues/321)) ([0fbfce5](https://github.com/theonly1me/shadowclone/commit/0fbfce5070304fee3332d71271c083d9410c5288))
+
+
+### Documentation
+
+* correct the hermes agent and pstack comparison rows ([#322](https://github.com/theonly1me/shadowclone/issues/322)) ([4588ae3](https://github.com/theonly1me/shadowclone/commit/4588ae3088863514898c5ae9f855ee20eb6652f8))
+
 ## [0.0.57](https://github.com/theonly1me/shadowclone/compare/v0.0.56...v0.0.57) (2026-12-02)
 
 
