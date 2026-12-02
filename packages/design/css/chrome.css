@@ -19,7 +19,10 @@ html[data-theme="cutout"] .brand {
 
 html[data-theme="cutout"] .logo img,
 html[data-theme="cutout"] .brand img {
-  filter: grayscale(1) brightness(2.2);
+  width: 28px;
+  height: 28px;
+  filter: none;
+  box-shadow: 3px 3px 0 #fff;
 }
 
 html[data-theme="cutout"] .bar-nav a,

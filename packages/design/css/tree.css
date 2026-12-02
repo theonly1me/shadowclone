@@ -149,5 +149,5 @@ html[data-theme="cutout"] .skill-list-item.equipped {
 }
 
 html[data-theme="cutout"] .map-node-root .map-node-mark {
-  filter: brightness(0);
+  filter: none;
 }

@@ -5,7 +5,7 @@ export function shell({ section, body }) {
   const link = (name, label, href) => `<a href="${href}"${section === name ? ' aria-current="page"' : ""}>${label}</a>`;
   return `
     <header class="bar">
-      <a class="logo" href="#/"><img src="mark.svg" alt="" />shadowclone</a>
+      <a class="logo" href="#/"><img src="favicon.svg" alt="" />shadowclone</a>
       <nav class="bar-nav">
         ${link("projects", count ? `Projects <span class="count">${count}</span>` : "Projects", "#/")}
         ${link("skills", "Skills", "/skills/")}
