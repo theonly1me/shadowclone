@@ -75,7 +75,7 @@ shadowclone project claim "Return Retry-After" --as "Codex"
 
 **Works in every agent.** With live sessions on, Claude Code and Codex get the project note at start. Any other agent runs `shadowclone project here`, or you paste `shadowclone resume "<name>"`. An agent in a sandbox uses the `shadowclone_project_context` MCP tool. See the [Projects guide](docs/guides/projects.md).
 
-In the same project, a lead can delegate steps to a worker on this machine. In Rex, cmux, T3 Code or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code.
+In the same project, one lead can work with any number of workers on this machine. In Rex, cmux, T3 Code or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code.
 
 ## Skills that make every agent work your way
 
