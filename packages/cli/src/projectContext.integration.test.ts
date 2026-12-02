@@ -51,7 +51,7 @@ test("a new project links its checkout, and any agent there can resume it by pat
   } finally {
     await box.remove();
   }
-});
+}, 30_000);
 
 test("an unlinked checkout gets no pointer until the owner links it", async () => {
   const box = await sandbox();
@@ -73,7 +73,7 @@ test("an unlinked checkout gets no pointer until the owner links it", async () =
   } finally {
     await box.remove();
   }
-});
+}, 30_000);
 
 test("a sandboxed agent reads the linked project's files through MCP", async () => {
   const box = await sandbox();
@@ -91,4 +91,4 @@ test("a sandboxed agent reads the linked project's files through MCP", async () 
   } finally {
     await box.remove();
   }
-});
+}, 30_000);

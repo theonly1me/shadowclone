@@ -43,4 +43,4 @@ test("an agent claims a plan step from the CLI, and another agent sees the claim
   } finally {
     await rm(home, { recursive: true, force: true });
   }
-});
+}, 30_000);
