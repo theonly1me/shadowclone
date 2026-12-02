@@ -10,6 +10,7 @@ import {
   MeshBasicMaterial,
   PerspectiveCamera,
   PlaneGeometry,
+  Quaternion,
   Scene,
   SRGBColorSpace,
   Vector3,
@@ -54,7 +55,6 @@ function makeCard(options: { readonly agent: string; readonly index: number }): 
     new LineBasicMaterial({ color: 0x9a7bff, transparent: true, opacity: 0.55 }),
   );
   const pulse = new Mesh(new PlaneGeometry(0.28, 0.28), new MeshBasicMaterial({ color: 0xffffff, transparent: true }));
-  pulse.rotation.z = Math.PI / 4;
   return { group, face, textures, beam, pulse, angle: (options.index / agents.length) * Math.PI * 2 };
 }
 
@@ -85,7 +85,8 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
   const cards = agents.map((agent, index) => makeCard({ agent, index }));
   for (const card of cards) world.add(card.beam, card.pulse, card.group);
   const position = new Vector3();
-  const facing = new Vector3();
+  const facing = new Quaternion();
+  const worldTurn = new Quaternion();
 
   function render(frame: { readonly timeline: Timeline; readonly pointerX: number; readonly pointerY: number }): void {
     const { timeline } = frame;
@@ -94,14 +95,16 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
     drift.rotation.y = timeline.seconds * 0.03 + frame.pointerX * 0.12;
     crystal.rotation.set(timeline.seconds * 0.21, timeline.seconds * 0.34, 0);
     crystal.scale.setScalar((0.9 + 0.1 * timeline.intro(0)) * (1 + 0.06 * timeline.beat));
-    camera.getWorldPosition(facing);
+    world.updateMatrixWorld();
+    world.getWorldQuaternion(worldTurn);
+    facing.copy(worldTurn).invert().multiply(camera.quaternion);
     cards.forEach((card, index) => {
       const arrive = timeline.intro(index + 1);
       const radius = ringRadius * arrive;
       position.set(Math.cos(card.angle) * radius, Math.sin(timeline.seconds * 0.7 + index) * 0.16, Math.sin(card.angle) * radius);
       card.group.position.copy(position);
       card.group.scale.setScalar(0.62 + 0.38 * arrive + 0.05 * timeline.glow(index));
-      card.group.lookAt(world.worldToLocal(facing.clone()));
+      card.group.quaternion.copy(facing);
       card.group.rotateZ(index % 2 ? 0.05 : -0.05);
       card.face.opacity = arrive;
       const lit = timeline.glow(index) > 0.15 ? (timeline.syncs(index) % sharedSkills.length) + 1 : 0;
@@ -111,7 +114,8 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
       const along = pulseProgress({ timeline, index });
       card.pulse.visible = along !== null;
       card.pulse.position.copy(position).multiplyScalar(along ?? 0);
-      card.pulse.lookAt(world.worldToLocal(facing.clone()));
+      card.pulse.quaternion.copy(facing);
+      card.pulse.rotateZ(Math.PI / 4);
     });
     renderer.render(scene, camera);
   }
