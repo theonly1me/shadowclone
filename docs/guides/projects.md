@@ -55,7 +55,7 @@ Run `shadowclone project open`. The start page lists what needs you across all p
 A project has one lead and any number of workers. Each one can be Claude Code, Codex, or an IDE agent such as Cursor.
 
 - **You talk to the lead.** Give the lead your context and goals. The lead passes each worker the context that its step needs, and it owns the result.
-- **Workers join on their own.** Turn on live sessions. Then a Claude Code or Codex session that starts in a checkout of a linked repository joins as a new worker, such as `worker-3`. Its start note gives it the invitation. A worker can use its own checkout or worktree.
+- **Workers join on their own.** Turn on live sessions. Then a Claude Code or Codex session that starts in a checkout of a linked repository joins as a new worker, such as `worker-3`. Its start note gives it the invitation. A worker can use its own checkout or worktree. If no session holds the lead seat, the first session of the lead's engine becomes the lead.
 - **Add an IDE agent.** Select **Add an IDE agent worker** on the **Sessions** view, or run `shadowclone project add-worker <id> mcp`. Give the one-time code to the agent.
 - **Workers report on their own.** The lead gets a one-line update in project chat for each change. A change is a worker that joins, takes a step, finishes a step, gives a step back, or ends its session. The lead does not poll the workers unless you ask.
 - **Remove a worker.** Select **Remove** on an added worker. Its threads stay in the history.
