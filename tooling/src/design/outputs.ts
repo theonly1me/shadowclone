@@ -36,8 +36,11 @@ export async function designOutputs(): Promise<readonly DesignOutput[]> {
     embeddedLicenses.map(async (name) => ({ name, text: await Bun.file(path.join(fontsFolder, name)).text() })),
   );
   const folders = ["packages/hub/src/board/view", "skills/plan-with-review-page/assets/fonts", "skills/guided-pr-review/assets/fonts"];
+  const favicon = await Bun.file(path.join(workspaceRoot, "packages/design/assets/favicon.svg")).text();
   return [
     { file: "packages/hub/src/board/view/fonts.css", text: `${faces}\n\n${tokens}` },
+    { file: "packages/web/src/client/assets/favicon.svg", text: favicon },
+    { file: "prototype/favicon.svg", text: favicon },
     { file: "skills/plan-with-review-page/assets/fonts/cutout.mjs", text: template },
     { file: "skills/guided-pr-review/assets/fonts/cutout.mjs", text: template },
     ...folders.flatMap((folder) => licenses.map((license) => ({ file: `${folder}/${license.name}`, text: license.text }))),

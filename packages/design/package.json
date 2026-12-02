@@ -7,7 +7,8 @@
     "./browser": "./src/browser.ts",
     "./cutout.css": "./css/cutout.css",
     "./css/*": "./css/*",
-    "./fonts/*": "./fonts/*"
+    "./fonts/*": "./fonts/*",
+    "./assets/*": "./assets/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

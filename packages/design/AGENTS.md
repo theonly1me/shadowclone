@@ -9,7 +9,7 @@ Holds the Cutout lo-fi look that the product, the prototype, the website, the hu
 - Package name: `@shadowclone/design`
 - Workspace dependencies: none
 - External dependencies: none
-- Export subpaths: `.`, `./browser`, `./cutout.css`, `./css/*`, `./fonts/*`
+- Export subpaths: `.`, `./browser`, `./cutout.css`, `./css/*`, `./fonts/*`, `./assets/*`
 
 <!-- package-facts:end -->
 
@@ -30,6 +30,7 @@ Holds the Cutout lo-fi look that the product, the prototype, the website, the hu
 - `css/pick.css`: the custom dropdown.
 - `src/ransom.ts`: `watchHeadings`, `cutHeadings`, `restoreHeadings`, `ransomWords`, and `letterStyle`. It sets letter styles through the DOM, so a page with `style-src 'self'` allows them.
 - `src/pick.ts`: `watchSelects` and `skinSelects`.
+- `assets/favicon.svg`: the browser icon. `bun run design` copies it into the product and the prototype.
 - `src/browser.ts`: the `./browser` entry for the product. It loads `cutout.css` and exports the scripts.
 
 ## Rules
