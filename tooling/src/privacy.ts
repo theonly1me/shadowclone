@@ -43,7 +43,8 @@ const allowedUrlPrefixes = [
   "example.com/",
   "github.com/theonly1me/shadowclone",
   "openfontlicense.org",
-  "github.com/JulietaUla/Montserrat",
+  "github.com/googlefonts/AntonFont",
+  "scripts.sil.org/OFL",
 ];
 const allowedEmailDomains = ["example.com", "example.org", "example.net"];
 const emailPattern = /\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b/g;
