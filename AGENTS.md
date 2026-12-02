@@ -9,6 +9,8 @@ Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-
 - `packages/*`: the `@shadowclone/<name>` packages, with dependencies in the [architecture](docs/architecture/README.md).
 - `skills/`, `preferences/`, `plugins/`: bundled content that installers find at the root.
 - `evals/`, `tooling/`: private workspaces for evaluations and repository checks.
+- `website/`: the shadowclone.co site. Netlify builds it from `netlify.toml`. It takes its look from `packages/design`.
+- `prototype/`: the clickable design prototype, built from the same design library.
 
 ## Package rules
 
