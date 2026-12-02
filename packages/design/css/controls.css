@@ -1,0 +1,282 @@
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] .bar-nav a:not([aria-current="page"]):hover,
+  html[data-theme="cutout"] .prototype-nav a:not([aria-current="page"]):hover,
+  html[data-theme="cutout"] .bar nav a:not([aria-current="page"]):hover,
+  html[data-theme="cutout"] .tabs a:not([aria-current="page"]):hover,
+  html[data-theme="cutout"] .settings-nav a:not([aria-current="page"]):hover {
+    color: #fff;
+    background: transparent;
+    transform: skewX(-12deg) translateY(-1px);
+  }
+}
+
+html[data-theme="cutout"] button,
+html[data-theme="cutout"] .button,
+html[data-theme="cutout"] .quiet-button,
+html[data-theme="cutout"] .primary-button {
+  height: 36px;
+  padding: 0 16px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--paper-warm);
+  border: 2px solid #000;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--violet);
+  transform: skewX(-10deg);
+  transition: transform 140ms var(--press), box-shadow 140ms var(--press), background-color 140ms ease;
+}
+
+html[data-theme="cutout"] .button-primary,
+html[data-theme="cutout"] .primary-button {
+  color: #000;
+  background: var(--violet);
+  box-shadow: 3px 3px 0 #fff;
+}
+
+html[data-theme="cutout"] .button-outline {
+  color: var(--ink);
+  background: transparent;
+  border-color: currentColor;
+  box-shadow: 3px 3px 0 var(--violet-deep);
+}
+
+html[data-theme="cutout"] .button-ghost {
+  color: var(--lilac);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="cutout"] :is(button, .button, .quiet-button, .primary-button):active {
+  transform: skewX(-10deg) translate(2px, 2px) scale(0.98);
+  box-shadow: 1px 1px 0 var(--violet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] :where(button:not(.switch, .choice, .chip), .button, .quiet-button):hover,
+  html[data-theme="cutout"] .button-primary:hover,
+  html[data-theme="cutout"] .primary-button:hover {
+    transform: skewX(-10deg) translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--violet);
+  }
+
+  html[data-theme="cutout"] .button-primary:hover,
+  html[data-theme="cutout"] .primary-button:hover {
+    background: var(--lilac);
+    box-shadow: 5px 5px 0 #fff;
+  }
+
+  html[data-theme="cutout"] .button-outline:hover {
+    background: rgba(154, 123, 255, 0.12);
+  }
+
+  html[data-theme="cutout"] .button-ghost:hover {
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+  }
+}
+
+html[data-theme="cutout"] .needs-item .button-outline {
+  color: #000;
+  box-shadow: 3px 3px 0 var(--violet);
+}
+
+html[data-theme="cutout"] .tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-warm);
+  background: #000;
+  border: 0;
+  border-radius: 0;
+  transform: rotate(-2deg);
+}
+
+html[data-theme="cutout"] .count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: #000;
+  background: var(--violet);
+  border-radius: 0;
+  clip-path: polygon(50% 0, 61% 30%, 98% 20%, 72% 50%, 98% 80%, 61% 70%, 50% 100%, 39% 70%, 2% 80%, 28% 50%, 2% 20%, 39% 30%);
+}
+
+html[data-theme="cutout"] .project-card .count {
+  min-width: 0;
+  height: auto;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  clip-path: none;
+  transform: skewX(-10deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] .project-list li .project-card:hover {
+    transform: rotate(0deg) translateY(-3px);
+  }
+}
+
+html[data-theme="cutout"] .live-dot {
+  background: var(--violet);
+  box-shadow: 0 0 0 3px rgba(154, 123, 255, 0.3);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+html[data-theme="cutout"] .copy-button {
+  height: 28px;
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] .doc .button-ghost:hover,
+  html[data-theme="cutout"] .doc .add-block:hover {
+    color: #000;
+  }
+}
+
+html[data-theme="cutout"] .stages .mark {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+html[data-theme="cutout"] .stages li.is-current .mark,
+html[data-theme="cutout"] .stages li.is-done .mark {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+html[data-theme="cutout"] .switch,
+html[data-theme="cutout"] .switch:active {
+  width: 50px;
+  height: 26px;
+  padding: 0;
+  background: #000;
+  border: 2px solid var(--paper-warm);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--violet-deep);
+  transform: skewX(-12deg);
+}
+
+html[data-theme="cutout"] .switch span {
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 16px;
+  border-radius: 0;
+  background: var(--paper-warm);
+  transform: none;
+  transition: transform 160ms var(--press), background-color 160ms ease;
+}
+
+html[data-theme="cutout"] .switch[aria-checked="true"] {
+  background: var(--violet);
+  border-color: #000;
+  box-shadow: 3px 3px 0 #fff;
+}
+
+html[data-theme="cutout"] .switch[aria-checked="true"] span {
+  background: #000;
+  transform: translateX(24px);
+}
+
+html[data-theme="cutout"] input,
+html[data-theme="cutout"] select,
+html[data-theme="cutout"] textarea {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: #000;
+  border: 2px solid var(--line-strong);
+  border-radius: 0;
+}
+
+html[data-theme="cutout"] :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+html[data-theme="cutout"] .toast {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--paper-warm);
+  border: 3px solid #000;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--violet);
+  transform: rotate(-1.5deg);
+}
+
+html[data-theme="cutout"] .empty {
+  font-family: var(--font-mono);
+  color: var(--paper-warm);
+  border: 2px dashed var(--violet-deep);
+  border-radius: 0;
+}
+
+html[data-theme="cutout"] .stages {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] :is(.map-node-skill, .map-node-category):hover .map-node-gem {
+    fill: var(--lilac);
+    stroke: #000;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] .doc .choice:hover {
+    border-color: var(--violet);
+    background: rgba(154, 123, 255, 0.12);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] .doc-block:hover {
+    background: rgba(154, 123, 255, 0.07);
+    border-color: rgba(75, 47, 176, 0.45);
+  }
+
+  html[data-theme="cutout"] .doc-block:has(.decision):hover {
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+html[data-theme="cutout"] select.is-skinned {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="cutout"] .pick-trigger:hover {
+    border-color: var(--violet);
+    background: #000;
+    transform: none;
+    box-shadow: 3px 3px 0 var(--violet);
+  }
+}

@@ -1,5 +1,6 @@
 export const packageNames = [
   "core",
+  "design",
   "redact",
   "agents",
   "sessions",
@@ -31,6 +32,7 @@ export type PackageLayout = {
 export const packageLayout: PackageLayout = {
   allowedDependencies: {
     core: [],
+    design: [],
     redact: ["core"],
     agents: ["core", "redact"],
     sessions: ["core", "redact"],
@@ -56,7 +58,7 @@ export const packageLayout: PackageLayout = {
     live: ["core", "redact"],
     briefs: ["core", "redact", "agents", "live"],
     projects: ["core", "redact", "live"],
-    web: ["projects", "core", "redact", "agents", "skills", "environment", "builds", "learning", "clones"],
+    web: ["projects", "core", "redact", "agents", "skills", "environment", "builds", "learning", "clones", "design"],
     mcp: [
       "projects",
       "core",
@@ -69,7 +71,7 @@ export const packageLayout: PackageLayout = {
       "clones",
       "live",
     ],
-    hub: ["core", "redact", "clones", "live", "mcp"],
+    hub: ["core", "redact", "clones", "live", "mcp", "design"],
     cli: [
       "projects",
       "core",

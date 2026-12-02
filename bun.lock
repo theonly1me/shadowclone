@@ -125,6 +125,9 @@
         "zod": "^4.6.7",
       },
     },
+    "packages/design": {
+      "name": "@shadowclone/design",
+    },
     "packages/environment": {
       "name": "@shadowclone/environment",
       "dependencies": {
@@ -460,6 +463,8 @@
     "@shadowclone/clones": ["@shadowclone/clones@workspace:packages/clones"],
 
     "@shadowclone/core": ["@shadowclone/core@workspace:packages/core"],
+
+    "@shadowclone/design": ["@shadowclone/design@workspace:packages/design"],
 
     "@shadowclone/environment": ["@shadowclone/environment@workspace:packages/environment"],
 

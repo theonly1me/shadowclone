@@ -1,0 +1,153 @@
+html[data-theme="cutout"] .constellation {
+  background: #000;
+  border-bottom: 3px solid var(--violet);
+}
+
+html[data-theme="cutout"] .frame {
+  --card: var(--night-2);
+  --card-solid: var(--night-2);
+}
+
+html[data-theme="cutout"] .frame h2 {
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+html[data-theme="cutout"] .constellation {
+  background:
+    radial-gradient(rgba(182, 162, 238, 0.12) 1px, transparent 1.6px) 0 0 / 10px 10px,
+    radial-gradient(circle at 30% 70%, rgba(75, 47, 176, 0.28), transparent 55%),
+    #050408;
+  border: 3px solid #000;
+  border-radius: 0;
+  clip-path: var(--cut-card);
+  filter: drop-shadow(6px 6px 0 var(--violet-deep));
+}
+
+html[data-theme="cutout"] .constellation .starfield {
+  display: none;
+}
+
+html[data-theme="cutout"] .map-link {
+  stroke: var(--violet);
+  stroke-width: 2.5;
+  stroke-opacity: 0.85;
+}
+
+html[data-theme="cutout"] .map-link.sibling {
+  stroke: var(--lilac);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+}
+
+html[data-theme="cutout"] .map-node-gem,
+html[data-theme="cutout"] .map-node circle {
+  rx: 0;
+  fill: #000;
+  stroke: var(--paper-warm);
+  stroke-width: 2;
+}
+
+html[data-theme="cutout"] .map-node.equipped .map-node-gem {
+  fill: var(--paper-warm);
+  stroke: #000;
+  filter: drop-shadow(3px 3px 0 var(--violet));
+}
+
+html[data-theme="cutout"] .map-node-category .map-node-gem {
+  fill: var(--violet);
+  stroke: #000;
+  filter: drop-shadow(3px 3px 0 #000);
+}
+
+html[data-theme="cutout"] .map-node-category.partial .map-node-gem {
+  fill: var(--violet-deep);
+  stroke: var(--lilac);
+}
+
+html[data-theme="cutout"] .map-node-source .map-node-gem {
+  fill: #fff;
+  stroke: #000;
+  filter: drop-shadow(4px 4px 0 var(--violet));
+}
+
+html[data-theme="cutout"] .map-node-root circle {
+  fill: var(--violet);
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+html[data-theme="cutout"] .map-node-icon {
+  color: var(--paper-warm);
+}
+
+html[data-theme="cutout"] :is(.map-node.equipped, .map-node-category, .map-node-source) .map-node-icon {
+  color: #000;
+}
+
+html[data-theme="cutout"] .map-node text {
+  fill: var(--paper-warm);
+  font: 600 13px "Archivo", system-ui, sans-serif;
+  stroke: #000;
+  stroke-width: 6px;
+}
+
+html[data-theme="cutout"] :is(.map-node-category, .map-node-source, .map-node-root) text {
+  fill: #fff;
+  font: 400 16px "Anton", "Arial Narrow", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme="cutout"] .map-node-category text {
+  fill: var(--lilac);
+}
+
+html[data-theme="cutout"] .map-node-skill.active text {
+  fill: var(--violet);
+}
+
+html[data-theme="cutout"] .map-node-skill.active .map-node-hit,
+html[data-theme="cutout"] .map-node-skill:focus-visible .map-node-hit {
+  stroke: var(--violet);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  rx: 0;
+}
+
+html[data-theme="cutout"] .map-collapse circle {
+  fill: #000;
+  stroke: var(--violet);
+  stroke-width: 2;
+}
+
+html[data-theme="cutout"] .map-collapse path {
+  stroke: var(--violet);
+  stroke-width: 2.5;
+}
+
+html[data-theme="cutout"] .skill-list-item {
+  height: auto;
+  color: var(--ink-dark);
+  background: var(--paper-warm);
+  border: 2px solid #000;
+  transform: none;
+  text-transform: none;
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+html[data-theme="cutout"] .skill-list-item.equipped {
+  background: var(--lilac);
+}
+
+html[data-theme="cutout"] .map-node-root .map-node-mark {
+  filter: brightness(0);
+}

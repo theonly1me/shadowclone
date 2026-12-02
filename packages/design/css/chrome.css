@@ -1,0 +1,90 @@
+html[data-theme="cutout"] .bar {
+  position: relative;
+  background: #000;
+  border-bottom: 0;
+  box-shadow: 0 6px 0 var(--violet), 0 12px 0 #000;
+  margin-bottom: 14px;
+}
+
+html[data-theme="cutout"] .logo,
+html[data-theme="cutout"] .brand {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+  color: #fff;
+}
+
+html[data-theme="cutout"] .logo img,
+html[data-theme="cutout"] .brand img {
+  filter: grayscale(1) brightness(2.2);
+}
+
+html[data-theme="cutout"] .bar-nav a,
+html[data-theme="cutout"] .prototype-nav a,
+html[data-theme="cutout"] .bar nav a,
+html[data-theme="cutout"] .tabs a,
+html[data-theme="cutout"] .settings-nav a {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: transparent;
+  border-radius: 0;
+  transform: skewX(-12deg);
+  transition: transform 160ms var(--press), color 160ms ease, background-color 160ms ease;
+}
+
+html[data-theme="cutout"] .bar-nav a[aria-current="page"],
+html[data-theme="cutout"] .prototype-nav a[aria-current="page"],
+html[data-theme="cutout"] .bar nav a[aria-current="page"],
+html[data-theme="cutout"] .tabs a[aria-current="page"],
+html[data-theme="cutout"] .settings-nav a[aria-current="page"] {
+  color: #000;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--violet);
+  transform: skewX(-12deg) rotate(-2deg);
+}
+
+html[data-theme="cutout"] .tabs {
+  gap: 10px;
+  border-bottom: 3px solid #000;
+  box-shadow: 0 3px 0 var(--violet-deep);
+  padding-bottom: 10px;
+}
+
+@media (max-width: 640px) {
+  html[data-theme="cutout"] .bar {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  html[data-theme="cutout"] .logo,
+  html[data-theme="cutout"] .brand {
+    font-size: 18px;
+  }
+
+  html[data-theme="cutout"] .bar-nav,
+  html[data-theme="cutout"] .bar nav {
+    gap: 2px;
+  }
+
+  html[data-theme="cutout"] .bar-nav a,
+  html[data-theme="cutout"] .prototype-nav a,
+  html[data-theme="cutout"] .bar nav a {
+    padding: 4px 8px;
+    font-size: 14px;
+  }
+
+  html[data-theme="cutout"] .bar-nav .count {
+    display: none;
+  }
+
+  html[data-theme="cutout"] .needs-item {
+    transform: none;
+  }
+}

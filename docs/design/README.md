@@ -51,3 +51,4 @@ Start a new decision with the [template](template.md), or extend the relevant re
 | [052: Shared projects](052-shared-projects.md) | A lasting context store for any agent, linked repositories, editable plans, and the 051 live layer |
 | [053: Project board](053-project-board.md) | A board of plan steps with claims, unlinked repository suggestions, clone items, and the hub board |
 | [054: Many agents](054-many-agents.md) | One lead and any number of workers, with automatic join and automatic updates to the lead |
+| [055: Design library](055-design-library.md) | One package holds the Cutout lo-fi look for the product, prototype, website, hub board, and skill pages |

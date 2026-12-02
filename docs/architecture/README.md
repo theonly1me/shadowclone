@@ -9,6 +9,7 @@ The repository is a Bun workspace. Each package is `@shadowclone/<name>` and has
 | Package                                               | Purpose                                              |
 | ----------------------------------------------------- | ---------------------------------------------------- |
 | [`core`](../../packages/core/AGENTS.md)               | Files, processes, ownership, configuration, identity |
+| [`design`](../../packages/design/AGENTS.md)           | The shared look: tokens, fonts, components           |
 | [`redact`](../../packages/redact/AGENTS.md)           | Secret scrubbing                                     |
 | [`agents`](../../packages/agents/AGENTS.md)           | Run agent CLIs without a terminal                    |
 | [`sessions`](../../packages/sessions/AGENTS.md)       | Transcripts, event index, redacted text              |

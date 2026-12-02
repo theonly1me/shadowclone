@@ -1,0 +1,147 @@
+html[data-theme="cutout"] .picker {
+  background: #000;
+  border: 2px solid var(--violet);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--violet-deep);
+}
+
+html[data-theme="cutout"] .picker button {
+  height: 28px;
+  font-size: 12px;
+  padding: 0 10px;
+  box-shadow: none;
+}
+
+html[data-theme="cutout"] .picker button[aria-pressed="true"] {
+  background: var(--violet);
+}
+
+.pick {
+  display: none;
+}
+
+html[data-theme="cutout"] .pick {
+  position: relative;
+  display: inline-block;
+  min-width: 220px;
+  width: 100%;
+  max-width: 360px;
+}
+
+html[data-theme="cutout"] .pick-trigger,
+html[data-theme="cutout"] .pick-trigger:active {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  color: var(--ink);
+  background: #000;
+  border: 2px solid var(--line-strong);
+  box-shadow: 3px 3px 0 var(--violet-deep);
+  transform: none;
+}
+
+html[data-theme="cutout"] .pick-trigger[aria-expanded="true"] {
+  border-color: var(--violet);
+  box-shadow: 3px 3px 0 var(--violet);
+}
+
+html[data-theme="cutout"] .pick-value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+html[data-theme="cutout"] .pick-caret {
+  flex-shrink: 0;
+  width: 12px;
+  height: 9px;
+  background: var(--violet);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: transform 160ms var(--press);
+}
+
+html[data-theme="cutout"] .pick-trigger[aria-expanded="true"] .pick-caret {
+  transform: rotate(180deg);
+}
+
+html[data-theme="cutout"] .pick-menu {
+  position: absolute;
+  z-index: 60;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #000;
+  border: 2px solid var(--violet);
+  box-shadow: 6px 6px 0 var(--violet-deep);
+  transform-origin: top left;
+  transition: opacity 140ms var(--press), transform 140ms var(--press);
+}
+
+html[data-theme="cutout"] .pick-menu:not([hidden]) {
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-4px) scaleY(0.96);
+  }
+}
+
+html[data-theme="cutout"] .pick-menu [role="option"] {
+  position: relative;
+  padding: 9px 12px 9px 30px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--paper-warm);
+  cursor: pointer;
+  outline: none;
+}
+
+html[data-theme="cutout"] .pick-menu [role="option"]::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border: 2px solid var(--ink-3);
+  transform: rotate(45deg);
+}
+
+html[data-theme="cutout"] .pick-menu [aria-selected="true"]::before {
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+html[data-theme="cutout"] .pick-menu [role="option"]:is(:hover, :focus-visible) {
+  color: #000;
+  background: var(--lilac);
+  transform: skewX(-8deg);
+}
+
+html[data-theme="cutout"] .pick-menu [role="option"]:is(:hover, :focus-visible)::before {
+  border-color: #000;
+}
+
+html[data-theme="cutout"] .pick-menu [aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="cutout"] .pick-menu,
+  html[data-theme="cutout"] .pick-caret {
+    transition: none;
+  }
+}

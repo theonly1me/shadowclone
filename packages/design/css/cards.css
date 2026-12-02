@@ -1,0 +1,126 @@
+html[data-theme="cutout"] h3,
+html[data-theme="cutout"] .project-card-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html[data-theme="cutout"] .needs,
+html[data-theme="cutout"] .rows,
+html[data-theme="cutout"] .plan-rows,
+html[data-theme="cutout"] .live-list {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  gap: 12px;
+}
+
+html[data-theme="cutout"] .needs-item {
+  position: relative;
+  color: var(--ink-dark);
+  background: var(--paper-warm);
+  border: 0;
+  clip-path: var(--cut);
+  padding: 14px 18px;
+  filter: drop-shadow(5px 5px 0 var(--violet-deep));
+  transform: rotate(-0.35deg);
+}
+
+html[data-theme="cutout"] .needs-item:nth-child(even) {
+  background: var(--paper-shade);
+  transform: rotate(0.3deg);
+}
+
+html[data-theme="cutout"] .needs-item + .needs-item {
+  margin-top: 12px;
+  border-top: 0;
+}
+
+html[data-theme="cutout"] .needs-title {
+  font-weight: 700;
+}
+
+html[data-theme="cutout"] .project-list {
+  gap: 22px;
+}
+
+html[data-theme="cutout"] .project-card {
+  color: var(--ink-dark);
+  background: var(--paper-warm);
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--cut-card);
+  filter: drop-shadow(6px 6px 0 var(--violet-deep));
+  transition: transform 200ms var(--press);
+}
+
+html[data-theme="cutout"] .project-list li:nth-child(3n + 1) .project-card { transform: rotate(-0.8deg); }
+
+html[data-theme="cutout"] .project-list li:nth-child(3n + 2) .project-card { transform: rotate(0.6deg); }
+
+html[data-theme="cutout"] .project-list li:nth-child(3n) .project-card { transform: rotate(-0.3deg); }
+
+html[data-theme="cutout"] .project-card:active {
+  transform: scale(0.99);
+}
+
+html[data-theme="cutout"] .project-card-name {
+  font-size: 26px;
+  color: #000;
+}
+
+html[data-theme="cutout"] .constellation line {
+  stroke: var(--violet);
+  stroke-width: 2;
+}
+
+html[data-theme="cutout"] .constellation circle {
+  fill: #fff;
+}
+
+html[data-theme="cutout"] .constellation circle.is-lead {
+  fill: var(--violet);
+}
+
+html[data-theme="cutout"] .rows li,
+html[data-theme="cutout"] .live-card,
+html[data-theme="cutout"] .past-list li {
+  border-top: 2px dashed var(--line-strong);
+}
+
+html[data-theme="cutout"] .rows a,
+html[data-theme="cutout"] .crumb a {
+  text-decoration-color: var(--violet);
+  text-decoration-thickness: 2px;
+}
+
+html[data-theme="cutout"] .pointer h2,
+html[data-theme="cutout"] .box h2 {
+  margin-top: -26px;
+}
+
+html[data-theme="cutout"] pre,
+html[data-theme="cutout"] .pointer-note,
+html[data-theme="cutout"] .prompt-line,
+html[data-theme="cutout"] .copy-line {
+  font-family: var(--font-mono);
+  color: var(--lilac);
+  background: #000;
+  border: 2px dashed var(--violet-deep);
+  border-radius: 0;
+}
+
+html[data-theme="cutout"] code {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="cutout"] body::before {
+    animation: none;
+  }
+
+  html[data-theme="cutout"] .ransom .r {
+    animation: none;
+  }
+}

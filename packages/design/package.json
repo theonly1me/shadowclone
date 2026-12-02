@@ -1,0 +1,15 @@
+{
+  "name": "@shadowclone/design",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./cutout.css": "./css/cutout.css",
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  }
+}
