@@ -11,6 +11,7 @@ export async function answerHub(options: {
   readonly message: ToNode;
   readonly node: CloneNode;
   readonly live?: LiveSessions;
+  readonly projectsDirectory?: string;
 }): Promise<unknown> {
   const { message, node, live } = options;
 
@@ -23,7 +24,7 @@ export async function answerHub(options: {
   }
 
   return (
-    (await createSessionsTools({ node, ...(live === undefined ? {} : { live }) }).run(
+    (await createSessionsTools({ node, ...(live === undefined ? {} : { live }), ...(options.projectsDirectory === undefined ? {} : { projectsDirectory: options.projectsDirectory }), }).run(
       message.params,
     )) ?? textResult({ value: "Unknown tool.", isError: true })
   );
@@ -33,6 +34,7 @@ function connectOnce(options: {
   readonly link: NodeLink;
   readonly node: CloneNode;
   readonly live?: LiveSessions;
+  readonly projectsDirectory?: string;
   readonly signal: AbortSignal;
   readonly log: (line: string) => void;
 }): Promise<boolean> {
@@ -57,6 +59,7 @@ function connectOnce(options: {
           message: message.data,
           node,
           ...(options.live === undefined ? {} : { live: options.live }),
+          ...(options.projectsDirectory === undefined ? {} : { projectsDirectory: options.projectsDirectory }),
         })
           .then((result) =>
             socket.send(JSON.stringify({ type: "result", id: message.data.id, result })),
@@ -91,6 +94,7 @@ export async function runNodeLink(options: {
   readonly link: NodeLink;
   readonly node: CloneNode;
   readonly live?: LiveSessions;
+  readonly projectsDirectory?: string;
   readonly signal: AbortSignal;
   readonly log: (line: string) => void;
   readonly wait?: (milliseconds: number) => Promise<void>;

@@ -1,9 +1,11 @@
 :root {
   color-scheme: light dark;
   --signal-amber: #9a5b00;
-  --turn-indigo: #3b4cca;
-  --working-teal: #0b6e66;
+  --turn-indigo: #6b4fc9;
+  --working-teal: #1f7a62;
   --fault-red: #b42318;
+  --board-accent: #6b4fc9;
+  --board-on-accent: #ffffff;
   --board-background: var(--color-background-primary, #ffffff);
   --board-text: var(--color-text-primary, #1f1f1f);
   --board-quiet: var(--color-text-secondary, #5c5c5c);
@@ -14,9 +16,11 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --signal-amber: #f5b451;
-    --turn-indigo: #a3adff;
-    --working-teal: #4fd1c5;
-    --fault-red: #fda29b;
+    --turn-indigo: #b6a2ee;
+    --working-teal: #8dd0bd;
+    --fault-red: #ef8f86;
+    --board-accent: #b6a2ee;
+    --board-on-accent: #15101f;
     --board-background: var(--color-background-primary, #1f1f1f);
     --board-text: var(--color-text-primary, #f2f2f2);
     --board-quiet: var(--color-text-secondary, #b3b3b3);
@@ -27,9 +31,11 @@
 
 :root[data-theme="dark"] {
   --signal-amber: #f5b451;
-  --turn-indigo: #a3adff;
-  --working-teal: #4fd1c5;
-  --fault-red: #fda29b;
+  --turn-indigo: #b6a2ee;
+  --working-teal: #8dd0bd;
+  --fault-red: #ef8f86;
+  --board-accent: #b6a2ee;
+  --board-on-accent: #15101f;
   --board-background: var(--color-background-primary, #1f1f1f);
   --board-text: var(--color-text-primary, #f2f2f2);
   --board-quiet: var(--color-text-secondary, #b3b3b3);
@@ -45,7 +51,7 @@ body {
   margin: 0;
   background: var(--board-background);
   color: var(--board-text);
-  font-family: var(--font-sans, system-ui, sans-serif);
+  font-family: "Montserrat", var(--font-sans, system-ui, sans-serif);
   font-size: 15px;
   line-height: 1.45;
 }
@@ -61,14 +67,17 @@ body {
 
 h1 {
   margin: 0;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 h2 {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--board-quiet);
 }
 

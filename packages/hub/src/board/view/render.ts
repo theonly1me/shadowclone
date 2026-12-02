@@ -1,4 +1,5 @@
 import type { FleetBoard, FleetSession } from "../schema";
+import { projectsHeadline, projectsSection } from "./projects";
 import { button, element, section } from "./elements";
 import {
   canPair,
@@ -64,6 +65,7 @@ function inlineBoard(context: Context): HTMLElement[] {
           }),
         ]),
     ...rows({ context, sessions: others }),
+    ...projectsHeadline(board),
     ...notices(context),
     ...(state.canFullscreen
       ? [button({ label: "Open the board", onClick: actions.fullscreen })]
@@ -93,6 +95,7 @@ function fullBoard(context: Context): HTMLElement[] {
       section({ title: group.title, children: rows({ context, sessions: group.sessions }) }),
     ),
     pairsSection(context),
+    ...projectsSection(board),
     ...(ended === null ? [] : [element({ tag: "p", className: "quiet", text: ended })]),
   ];
 }

@@ -34,6 +34,7 @@ export function createHub(options: {
   readonly store: HubStore;
   readonly node: CloneNode;
   readonly live?: LiveSessions;
+  readonly projectsDirectory?: string;
   readonly hostName: string;
   readonly links: NodeLinks;
   readonly log: (line: string) => void;
@@ -43,6 +44,7 @@ export function createHub(options: {
     hostName,
     local: options.node,
     ...(options.live === undefined ? {} : { live: options.live }),
+    ...(options.projectsDirectory === undefined ? {} : { projectsDirectory: options.projectsDirectory }),
     links: options.links,
     store,
   });

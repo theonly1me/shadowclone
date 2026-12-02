@@ -1,3 +1,4 @@
+import { projectStore } from "@shadowclone/projects";
 import path from "node:path";
 import { clonesPaths, hostProcesses, localNode } from "@shadowclone/clones";
 import {
@@ -46,6 +47,7 @@ const operations: Readonly<Record<string, (arguments_: readonly string[]) => Pro
       paths: hubPaths(),
       node: localNode({ paths: clonesPaths() }),
       live: machineLive(),
+      projectsDirectory: projectStore().directory,
       signal: stopSignal(),
       log: timestamped,
       ...(port === undefined ? {} : { port }),

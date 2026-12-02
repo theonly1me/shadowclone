@@ -84,7 +84,7 @@ export function endedText(board: FleetBoard): string | null {
 }
 
 export function emptyText(board: FleetBoard): string | null {
-  if (board.sessions.length > 0) {
+  if (board.sessions.length > 0 || board.projects.length > 0) {
     return null;
   }
 

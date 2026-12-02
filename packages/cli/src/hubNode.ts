@@ -1,3 +1,4 @@
+import { projectStore } from "@shadowclone/projects";
 import path from "node:path";
 import os from "node:os";
 import { clonesPaths, localNode } from "@shadowclone/clones";
@@ -77,6 +78,7 @@ export const nodeOperations: Readonly<
       link,
       node: localNode({ paths: clonesPaths() }),
       live: machineLive(),
+      projectsDirectory: projectStore().directory,
       signal: stopSignal(),
       log: timestamped,
     });

@@ -1,0 +1,46 @@
+.action:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.action:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--board-line);
+  border-radius: var(--border-radius-lg, 12px);
+  background: var(--board-panel);
+}
+
+.project h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.project .steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.project .taken {
+  color: var(--board-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action {
+    transition: none;
+  }
+
+  .action:active:not(:disabled) {
+    transform: none;
+  }
+}

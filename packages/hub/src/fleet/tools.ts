@@ -37,6 +37,7 @@ export type Fleet = {
   readonly hostName: string;
   readonly local: CloneNode;
   readonly live?: LiveSessions;
+  readonly projectsDirectory?: string;
   readonly links: NodeLinks;
   readonly store: HubStore;
 };
@@ -52,6 +53,7 @@ async function runOn(options: {
     const result = await createSessionsTools({
       node: fleet.local,
       ...(fleet.live === undefined ? {} : { live: fleet.live }),
+      ...(fleet.projectsDirectory === undefined ? {} : { projectsDirectory: fleet.projectsDirectory }),
     }).run(params);
     const parsed = toolResultSchema.safeParse(result);
 

@@ -4,6 +4,7 @@ import { toolText } from "../cloneSetup";
 import { isRecord } from "../protocol";
 import { cloneInputSchema, sessionsInputSchema } from "../sessionsTools";
 import { controlClone } from "./control";
+import { boardProjects, projectsMetaKey } from "./projects";
 import { readSessions, type SessionsAnswer } from "./read";
 
 function failure(error: unknown) {
@@ -13,16 +14,21 @@ function failure(error: unknown) {
   });
 }
 
-function sessionsResult(answer: SessionsAnswer) {
+function sessionsResult(options: { readonly answer: SessionsAnswer; readonly projectsDirectory?: string }) {
+  const { answer } = options;
+  const projects =
+    options.projectsDirectory !== undefined && answer.board?.kind === "list" ? boardProjects(options.projectsDirectory) : null;
   return {
     ...toolText({ value: answer.value }),
     ...(answer.board === undefined ? {} : { structuredContent: answer.board }),
+    ...(projects === null ? {} : { _meta: { [projectsMetaKey]: projects } }),
   };
 }
 
 export function createSessionsTools(context: {
   readonly node: CloneNode;
   readonly live?: LiveSessions;
+  readonly projectsDirectory?: string;
 }) {
   return {
     run: async (params: unknown) => {
@@ -35,7 +41,7 @@ export function createSessionsTools(context: {
 
         return input.success
           ? readSessions({ ...context, input: input.data })
-              .then(sessionsResult)
+              .then((answer) => sessionsResult({ answer, projectsDirectory: context.projectsDirectory }))
               .catch(failure)
           : toolText({ value: "Use operation list, or get with a clone id.", isError: true });
       }

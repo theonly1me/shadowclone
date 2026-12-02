@@ -45,6 +45,7 @@ function board(options: {
     ],
     sessions: [...options.sessions],
     pairs: [],
+    projects: [],
   };
 }
 

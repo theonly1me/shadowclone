@@ -71,6 +71,7 @@ describe("the hub merges the board rows of every node", () => {
           row({ id: "live-00000002", state: "working", node: "work" }),
         ],
         pairs: [],
+        projects: [],
       });
       expect(listed.text).toContain("Node old:\nNo clones on this machine.");
       expect(listed.text).toContain("Node laptop: offline, last seen never.");

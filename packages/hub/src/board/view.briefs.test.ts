@@ -82,6 +82,7 @@ describe("briefs on the session board", () => {
         hub: "studio",
         nodes: [],
         pairs: [],
+        projects: [],
         sessions: [session({ id: "live-00000002", state: "idle", brief: finished })],
       }),
     ).toEqual(["1 session is ready for you."]);

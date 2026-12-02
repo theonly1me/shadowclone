@@ -1,5 +1,6 @@
 import { boardDetailSchema, boardListSchema } from "@shadowclone/live/board";
-import type { FleetBoard, FleetNode, FleetPair, FleetSession } from "../board/schema";
+import { z } from "zod";
+import { boardProjectSchema, type FleetBoard, type FleetNode, type FleetPair, type FleetProject, type FleetSession } from "../board/schema";
 import type { ToolResult } from "./protocol";
 
 export type NodeAnswer =
@@ -10,7 +11,15 @@ type NodeRows = {
   readonly node: FleetNode;
   readonly sessions: readonly FleetSession[];
   readonly pairs: readonly FleetPair[];
+  readonly projects?: readonly FleetProject[];
 };
+
+const projectsMetaKey = "shadowclone/projects";
+
+function projectsOf(options: { readonly name: string; readonly result: ToolResult }): FleetProject[] {
+  const parsed = z.array(boardProjectSchema).safeParse(options.result._meta?.[projectsMetaKey]);
+  return parsed.success ? parsed.data.map((project) => ({ ...project, node: options.name })) : [];
+}
 
 function resultText(result: ToolResult): string {
   return result.content.map((part) => part.text).join("\n");
@@ -55,6 +64,7 @@ function rowsOf(answer: NodeAnswer): NodeRows {
     },
     sessions: board.data.sessions.map((session) => ({ ...session, node: name })),
     pairs: board.data.pairs.map((pair) => ({ ...pair, node: name })),
+    projects: projectsOf({ name, result: answer.result }),
   };
 }
 
@@ -70,6 +80,7 @@ export function fleetBoard(options: {
     nodes: rows.map((entry) => entry.node),
     sessions: rows.flatMap((entry) => entry.sessions),
     pairs: rows.flatMap((entry) => entry.pairs),
+    projects: rows.flatMap((entry) => entry.projects ?? []),
   };
 }
 
