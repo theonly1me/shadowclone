@@ -38,7 +38,7 @@ html[data-theme="cutout"] textarea {
   font-family: var(--font-body);
   color: var(--ink);
   background: #000;
-  border: 2px solid var(--line-strong);
+  border: 2px solid var(--ink-3);
   border-radius: 0;
 }
 

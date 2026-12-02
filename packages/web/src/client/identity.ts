@@ -1,26 +1,19 @@
 import { buildNameResultSchema } from "../buildNameProtocol";
 import { request } from "./api";
 import { createBuildNamer, type NamerState } from "./buildNamer";
-import { create, element } from "./dom";
+import { create, element, reportError } from "./dom";
+import { type EditorSettings, editorSettingsSchema } from "../editorSettingsProtocol";
 import { editor, equipped } from "./state";
 
-const namingSetting = "shadowclone-build-naming";
+let namingOn = true;
 
 function namingEnabled(): boolean {
-  try {
-    return localStorage.getItem(namingSetting) !== "off";
-  } catch {
-    return true;
-  }
+  return namingOn;
 }
 
-function saveNamingEnabled(enabled: boolean): void {
-  try {
-    if (enabled) localStorage.removeItem(namingSetting);
-    else localStorage.setItem(namingSetting, "off");
-  } catch {
-    return;
-  }
+function applyNaming(settings: EditorSettings): void {
+  namingOn = settings.buildNaming;
+  updateName();
 }
 
 const descriptions: Record<Exclude<NamerState["status"], "ready" | "failed">, string> = {
@@ -93,9 +86,11 @@ function updateName(): void {
 export function initializeIdentity(): void {
   element("retry-name").addEventListener("click", () => namer.retry());
   element("toggle-naming").addEventListener("click", () => {
-    saveNamingEnabled(!namingEnabled());
-    updateName();
+    request({ path: "/api/editor-settings", schema: editorSettingsSchema, body: { buildNaming: !namingOn } })
+      .then(applyNaming)
+      .catch(reportError);
   });
+  request({ path: "/api/editor-settings", schema: editorSettingsSchema }).then(applyNaming).catch(reportError);
   renderName(namer.state());
 }
 

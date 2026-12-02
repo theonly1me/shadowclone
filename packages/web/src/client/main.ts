@@ -1,3 +1,4 @@
+import "./zodWithoutEval";
 import { watchHeadings, watchSelects } from "@shadowclone/design/browser";
 import "./cutoutProduct.css";
 import { buildViewSchema } from "../protocol";

@@ -79,6 +79,7 @@ Eligible source text crosses the shared redaction boundary before learning or co
 | `~/.shadowclone/learning-notice.json`   | Titles of rules that triage applied or discarded, revision identifiers, and when the next session received them                                        |
 | `~/.shadowclone/learning-triage.json`   | Learning keys and record fingerprints that triage deferred, so it does not ask about them again                                                        |
 | `~/.shadowclone/review-notice.json`     | A fingerprint of the proposals that the last session start announced                                                                                   |
+| `~/.shadowclone/editor.json`            | Local editor settings, such as whether build naming is on                                                                                              |
 | `~/.shadowclone/builds/learning-*/`     | Private skills for repositories whose learnings stay out of the repository                                                                             |
 | `~/.shadowclone/skill-proposals/`       | Proposed edits and conflicts with redacted supporting passages and required decisions                                                                  |
 | Other files under `~/.shadowclone/`     | Revisions, installation ownership, original-library snapshots, and learning and skill ledgers                                                          |

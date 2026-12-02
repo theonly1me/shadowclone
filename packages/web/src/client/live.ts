@@ -1,3 +1,4 @@
+import { withHomeShortened } from "./app/homePaths";
 import { showProjectInvite } from "./projectInvite";
 import { addWorkerRow, withRemove } from "./memberControls";
 import { filePanel } from "./projectFiles";
@@ -152,7 +153,7 @@ async function refresh() {
   ]);
   if (version !== scheduled) return;
   current = view;
-  slot("directory").textContent = view.project.root;
+  slot("directory").textContent = withHomeShortened(view.project.root);
   for (const control of ["compose", "new-thread", "publish"])
     slot(control).hidden = Boolean(view.project.archived);
   changed({

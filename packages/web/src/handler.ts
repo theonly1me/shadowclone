@@ -8,6 +8,7 @@ import { createModelActions } from "./modelActions";
 import type { GenerationEngine } from "./generationEngine";
 import { authorizeBrowserRequest, browserJson } from "./security";
 import { learningModelCatalog, saveLearningModel } from "@shadowclone/learning";
+import { readEditorSettings, saveEditorSettings } from "./editorSettings";
 import { type BuildContext, buildScopeSchema, undoRevision } from "@shadowclone/environment";
 
 const previewRequestSchema = z.strictObject({ previewId: z.uuid() });
@@ -50,6 +51,9 @@ export function createBrowserHandler(
       if (request.method === "GET" && url.pathname === "/api/learning-models") {
         return browserJson({ body: await learningModelCatalog(context.paths) });
       }
+      if (request.method === "GET" && url.pathname === "/api/editor-settings") {
+        return browserJson({ body: await readEditorSettings(context.paths) });
+      }
       if (request.method === "GET" && url.pathname === "/api/build") {
         const scope = buildScopeSchema.parse(url.searchParams.get("scope") ?? "global");
         const revisionId = await lastBuildRevision({ ...context, scope });
@@ -82,6 +86,9 @@ export function createBrowserHandler(
       }
 
       const body: unknown = await request.json();
+      if (url.pathname === "/api/editor-settings") {
+        return browserJson({ body: await saveEditorSettings({ paths: context.paths, input: body }) });
+      }
       if (url.pathname === "/api/learning-model") {
         await saveLearningModel({ paths: context.paths, input: body });
         return browserJson({ body: { saved: true } });

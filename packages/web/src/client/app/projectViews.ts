@@ -1,4 +1,5 @@
 import type { ContextSummary } from "@shadowclone/projects/browser";
+import { withHomeShortened } from "./homePaths";
 import { escapeHtml, promptLine } from "./html";
 import { planLink } from "./route";
 
@@ -9,7 +10,7 @@ function stageLabel(stage: string): string {
 }
 
 export function pointerMarkup(summary: ContextSummary): string {
-  const note = summary.pointer;
+  const note = withHomeShortened(summary.pointer);
   return `<section class="card pointer"><h2>How agents find this project</h2><p class="muted">An agent that starts in a linked repository gets this note. It reads the files it needs. Nothing goes into its prompt.</p><pre class="pointer-note">${escapeHtml(note)}</pre><p class="muted small">For an agent without the shadowclone plugin, paste this line:</p>${promptLine(`shadowclone resume ${summary.name}`)}</section>`;
 }
 
@@ -44,5 +45,5 @@ export function knowledgeMarkup(summary: ContextSummary): string {
   const remotes = summary.remotes.length
     ? `<ul class="rows">${summary.remotes.map((remote) => `<li class="remote-row"><code>${escapeHtml(remote)}</code><button class="button-ghost" data-unlink="${escapeHtml(remote)}">Unlink</button></li>`).join("")}</ul>`
     : `<p class="muted">No linked repositories. Sessions in a linked repository get this project.</p>`;
-  return `<section><h2>Instructions for every agent</h2><div id="instructions-doc"></div></section><section><h2>Decisions</h2><div id="decisions-doc"></div></section><div class="two-columns"><section><h2>Files</h2>${files.length ? `<ul class="rows">${files.map((file) => `<li><code>${escapeHtml(file)}</code></li>`).join("")}</ul>` : `<p class="muted">Designs, images, and references go in <code>files/</code>.</p>`}</section><section><h2>Linked repos</h2>${remotes}<form id="link-form" class="link-form"><input name="remote" placeholder="github.com/owner/repository" required /><button class="button-outline">Link</button></form><p class="muted small">Or run this in a checkout:</p>${promptLine(`shadowclone project link "${summary.name}"`)}</section></div><p class="muted small">Context folder: <code>${escapeHtml(summary.directory)}</code></p>`;
+  return `<section><h2>Instructions for every agent</h2><div id="instructions-doc"></div></section><section><h2>Decisions</h2><div id="decisions-doc"></div></section><div class="two-columns"><section><h2>Files</h2>${files.length ? `<ul class="rows">${files.map((file) => `<li><code>${escapeHtml(file)}</code></li>`).join("")}</ul>` : `<p class="muted">Designs, images, and references go in <code>files/</code>.</p>`}</section><section><h2>Linked repos</h2>${remotes}<form id="link-form" class="link-form"><input name="remote" placeholder="github.com/owner/repository" required /><button class="button-outline">Link</button></form><p class="muted small">Or run this in a checkout:</p>${promptLine(`shadowclone project link "${summary.name}"`)}</section></div><p class="muted small">Context folder: <code>${escapeHtml(withHomeShortened(summary.directory))}</code></p>`;
 }

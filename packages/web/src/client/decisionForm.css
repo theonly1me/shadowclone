@@ -1,0 +1,19 @@
+html[data-theme="cutout"] .decision-form {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+html[data-theme="cutout"] .decision-form > p {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+html[data-theme="cutout"] .decision-form label {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink-2);
+}

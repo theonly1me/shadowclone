@@ -45,7 +45,7 @@ html[data-theme="cutout"] .pick-trigger:active {
   text-align: left;
   color: var(--ink);
   background: #000;
-  border: 2px solid var(--line-strong);
+  border: 2px solid var(--ink-3);
   box-shadow: 3px 3px 0 var(--violet-deep);
   transform: none;
 }

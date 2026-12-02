@@ -175,10 +175,13 @@ export function decisionsPanel(options: { view: Snapshot; mutate: Mutate }) {
   return open.length
     ? open.map((d) => {
         const form = element("form"),
-          label = element("label", d.question),
+          label = element("label", "Or write your answer"),
           input = element("input");
+        form.className = "decision-form";
         input.required = true;
+        input.placeholder = "Your answer";
         label.append(input);
+        form.append(element("p", d.question));
         const choices: unknown = JSON.parse(d.choices);
         if (Array.isArray(choices))
           for (const choice of choices)
