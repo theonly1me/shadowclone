@@ -37,7 +37,7 @@ Hermes Agent from Nous Research is its own agent. You start it with the `hermes`
 - **Storage.** Skills are `SKILL.md` files in `~/.hermes/skills/`. They follow the agentskills.io format.
 - **Cloud.** Hermes runs on your machine, a VPS, a GPU cluster, or serverless infrastructure. You reach it through its CLI, Telegram, Discord, Slack, WhatsApp, Signal, or email.
 - **Reviews.** Not stated.
-- **Difference.** Hermes learns inside its own agent loop, whichever model runs it. shadowclone learns from the agents that you already use, such as Claude Code and Codex. Then it gives them the result.
+- **Difference.** shadowclone learns from the agents that you already use, such as Claude Code and Codex. Then it gives them the result. Hermes learns inside its own agent loop, whichever model runs it.
 
 Sources: [repository](https://github.com/NousResearch/hermes-agent), [providers documentation](https://hermes-agent.nousresearch.com/docs/integrations/providers), [skills documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills).
 
