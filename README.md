@@ -1,21 +1,23 @@
 <div align="center">
 
-<img src="docs/assets/shadowclone-banner.jpg" alt="shadowclone: One project, every coding agent, all at once." width="1280">
+<img src="docs/assets/shadowclone-banner.jpg" alt="shadowclone: Every coding agent works your way." width="1280">
 
 [![npm](https://img.shields.io/npm/v/@shadowclone/cli)](https://www.npmjs.com/package/@shadowclone/cli)
 [![CI](https://img.shields.io/github/actions/workflow/status/theonly1me/shadowclone/ci.yml?branch=main&label=CI)](https://github.com/theonly1me/shadowclone/actions/workflows/ci.yml)
 [![license](https://img.shields.io/github/license/theonly1me/shadowclone)](LICENSE)
 [![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dtheonly1me%252Fshadowclone%26metric%3Dtrust)](https://hol.org/registry/plugins/theonly1me%2Fshadowclone)
 
-[Quick start](#quick-start) · [Projects](#one-project-for-every-agent) · [Skills](#skills-that-make-every-agent-work-your-way) · [Clones](#a-clone-works-while-you-are-away) · [Reviews](#reviews-on-your-machine-and-on-github) · [Compare](#how-shadowclone-compares-to-other-tools) · [Privacy](#privacy) · [Docs](#docs)
+[Quick start](#quick-start) · [Skills](#skills-that-make-every-agent-work-your-way) · [Projects](#one-project-for-every-agent) · [Clones](#a-clone-works-while-you-are-away) · [Reviews](#reviews-on-your-machine-and-on-github) · [Compare](#how-shadowclone-compares-to-other-tools) · [Privacy](#privacy) · [Docs](#docs)
 
 </div>
 
-**One project, every coding agent, all at once.** Talk to one lead agent, and let any number of Claude Code, Codex, and Cursor agents work beside it. Each agent finds the same plans, decisions, and handoffs, and takes its own step from a shared board. You do not explain the work again to each new session.
+**Every coding agent works your way.** shadowclone keeps one set of skills and instructions current for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode. It learns from your corrections and updates the skills in the background. Switch agents, and the work still follows your rules.
+
+**Projects carry it across agents.** One lead and any number of agents share the same plans, decisions, and handoffs, and each one takes its own step from a shared board. You do not explain the work again to each new session.
 
 **Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have: Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.
 
-![Your projects: what needs you, and every project with its last handoff](docs/assets/projects-home.jpg)
+![The skill map, with skills grouped by category and the details of one skill](docs/assets/agent-builds.jpg)
 
 ## Quick start
 
@@ -52,9 +54,22 @@ To add the plugin, run `/plugin install shadowclone@shadowclone` after `/plugin 
 
 </details>
 
+## Skills that make every agent work your way
+
+**Start with a build.** shadowclone includes 15 workflow skills for planning, debugging, implementation, verification, and review. Pick skills on the skill map and select **Equip**. The same skills reach all six agents. Browse them in [`skills/`](skills/), or [install them without the CLI](docs/guides/skills.md#install-skills-without-shadowclone).
+
+
+**Choose where skills apply.** Use a personal build, a private build for one repository, or a shared build that a team commits. Pi can use any model it supports. See [Agent builds](docs/guides/agent-builds.md).
+
+**Learn from corrections.** If you allow it, shadowclone reads your past sessions and turns repeated corrections into skills and short native instructions. Repository rules stay in their repository. Every rule is a file that you can read, edit, and undo. See the [learning guide](docs/guides/learning.md).
+
+**Keep guidance current.** Background learning reviews new rules after each session. With automatic maintenance on, it applies lasting guidance and discards rules that a skill already covers. You can review and undo each change.
+
 ## One project for every agent
 
 A project is like a Claude Project that every coding agent can use. shadowclone is not a new agent or a new harness. Each agent stays in its own tool, and the project follows the work.
+
+![Your projects: what needs you, and every project with its last handoff](docs/assets/projects-home.jpg)
 
 **Every agent knows where the work is.** A project keeps its context in a private Git folder on your machine. The folder holds what the project is, its rules, its plans, its decisions, and a handoff from each session. An agent in a linked repository gets a short note with the path of that folder. It reads only the files that its task needs.
 
@@ -76,18 +91,6 @@ shadowclone project claim "Return Retry-After" --as "Codex"
 **Works in every agent.** With live sessions on, Claude Code and Codex get the project note at start. Any other agent runs `shadowclone project here`, or you paste `shadowclone resume "<name>"`. An agent in a sandbox uses the `shadowclone_project_context` MCP tool. See the [Projects guide](docs/guides/projects.md).
 
 In the same project, one lead can work with any number of workers on this machine. In Rex, cmux, T3 Code or another local MCP client, select **IDE agent (MCP)** and give that agent its one-time join code.
-
-## Skills that make every agent work your way
-
-**Start with a build.** shadowclone includes 15 workflow skills for planning, debugging, implementation, verification, and review. Pick skills on the skill map and select **Equip**. The same skills reach all six agents. Browse them in [`skills/`](skills/), or [install them without the CLI](docs/guides/skills.md#install-skills-without-shadowclone).
-
-![The skill map, with skills grouped by category and the details of one skill](docs/assets/agent-builds.jpg)
-
-**Choose where skills apply.** Use a personal build, a private build for one repository, or a shared build that a team commits. Pi can use any model it supports. See [Agent builds](docs/guides/agent-builds.md).
-
-**Learn from corrections.** If you allow it, shadowclone reads your past sessions and turns repeated corrections into skills and short native instructions. Repository rules stay in their repository. Every rule is a file that you can read, edit, and undo. See the [learning guide](docs/guides/learning.md).
-
-**Keep guidance current.** Background learning reviews new rules after each session. With automatic maintenance on, it applies lasting guidance and discards rules that a skill already covers. You can review and undo each change.
 
 ## A clone works while you are away
 
