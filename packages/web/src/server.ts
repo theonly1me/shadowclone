@@ -1,3 +1,5 @@
+import path from "node:path";
+import mermaidScript from "mermaid/dist/mermaid.min.js" with { type: "file" };
 import projects from "./client/projects.html";
 import page from "./client/index.html";
 import { createBrowserHandler } from "./handler";
@@ -32,6 +34,12 @@ export function serveBuildWizard(
         page: projects,
         entryRoute: "/projects",
         directory: import.meta.dir,
+      }),
+      "/assets/mermaid.js": new Response(Bun.file(path.resolve(import.meta.dir, mermaidScript)), {
+        headers: {
+          "Content-Type": "text/javascript; charset=utf-8",
+          "X-Content-Type-Options": "nosniff",
+        },
       }),
     },
     fetch: handler,
