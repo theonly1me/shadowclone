@@ -2,7 +2,7 @@
 
 shadowclone maintains portable coding-agent skills from consented sessions and memory. It delivers skills and small native instruction sections.
 
-Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-handling/SKILL.md` before you change capture, storage, model access, or user actions. Read a package `AGENTS.md` before you change that package.
+Follow `CONTRIBUTING.md` when you edit code or prose. Read `.claude/skills/data-handling/SKILL.md` before you change capture, storage, model access, or user actions. Read `.claude/skills/ui-design/SKILL.md` before you change a page that a person sees. Read a package `AGENTS.md` before you change that package.
 
 ## Layout
 

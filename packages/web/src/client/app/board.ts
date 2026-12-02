@@ -5,6 +5,8 @@ import { showError, slot } from "../projectWidgets";
 import { escapeHtml, promptLine } from "./html";
 import { planLink } from "./route";
 
+const bound = new WeakSet<HTMLElement>();
+
 function age(claimed: string): string {
   const minutes = Math.max(1, Math.round((Date.now() - Date.parse(claimed)) / 60_000));
   return minutes < 60 ? `${minutes} min ago` : `${Math.round(minutes / 60)} h ago`;
@@ -44,17 +46,20 @@ export async function renderBoard(projectId: string): Promise<void> {
   const done = items.filter((item) => item.done);
   const body = slot("project-body");
   body.innerHTML = `<p class="muted">Open steps come from the plans. An agent takes a step before it starts, so no other agent starts the same work. Any agent can see this board.</p><div class="work-board">${column({ title: "Open", items: open, projectId, empty: "No open steps." })}${column({ title: "In progress", items: taken, projectId, empty: "Nobody has taken a step." })}${column({ title: "Done", items: done, projectId, empty: "No finished steps yet." })}</div><p class="muted small">An agent takes a step with:</p>${promptLine('shadowclone project claim "<start of the step>" --as "<agent name>"')}`;
+  if (bound.has(body)) return;
+  bound.add(body);
   body.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest("[data-claim], [data-release]");
     if (!(button instanceof HTMLButtonElement)) return;
+    button.disabled = true;
     const operation = button.hasAttribute("data-claim") ? "claimStep" : "releaseStep";
     request({
       path: endpoint,
       body: { operation, plan: button.dataset.plan ?? "", step: button.dataset.step ?? "" },
       schema: z.unknown(),
     })
-      .then(() => location.reload())
+      .then(() => renderBoard(projectId))
       .catch(showError);
   });
 }

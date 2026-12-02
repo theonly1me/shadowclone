@@ -78,7 +78,6 @@ section > h2 {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
-  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {

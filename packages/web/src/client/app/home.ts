@@ -48,13 +48,21 @@ function card(options: { readonly summary: ContextSummary; readonly waiting: num
   return `<li><a class="project-card" href="${projectLink({ id: summary.projectId })}"><span class="project-card-top"><strong>${escapeHtml(summary.name)}</strong>${waiting ? `<span class="badge">${waiting} for you</span>` : ""}</span><span>${escapeHtml(summary.state ?? summary.goal)}</span><span class="muted small">${latest ? `Last handoff: ${escapeHtml(latest.title)}. ` : ""}${repos}.</span></a></li>`;
 }
 
+const bound = new WeakSet<HTMLElement>();
+
 function bindQueue(): void {
-  slot("needs").addEventListener("click", (event) => {
+  const queue = slot("needs");
+  if (bound.has(queue)) return;
+  bound.add(queue);
+  queue.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest("button");
     if (!(button instanceof HTMLButtonElement)) return;
     const { clone, question, answerText, suggestLink, suggestDismiss } = button.dataset;
-    const done = () => location.reload();
+    button.disabled = true;
+    const done = () => {
+      renderHome().catch(showError);
+    };
     if (clone && question && answerText) {
       request({
         path: "/api/clones/answer",
