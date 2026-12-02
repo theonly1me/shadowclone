@@ -30,7 +30,8 @@ export async function bundleCode(options: {
     outdir: assetsDirectory,
     minify: true,
     target: "browser",
-    naming: "[name].[ext]",
+    splitting: true,
+    naming: { entry: "[name].[ext]", chunk: "[name]-[hash].[ext]" },
   });
   requireSuccess({ outcome: scripts, entry: scriptEntry });
 }

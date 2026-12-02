@@ -3,8 +3,8 @@ import path from "node:path";
 const mainSectionsInPageOrder = [
   "hero",
   "start",
-  "projects",
   "skills",
+  "projects",
   "clones",
   "reviews",
   "results",

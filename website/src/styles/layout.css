@@ -149,3 +149,7 @@ html[data-theme="cutout"] :is(.hero, .section, .footer-inner) > * {
     font-size: 16px;
   }
 }
+
+html[data-theme="cutout"] {
+  overflow-x: clip;
+}

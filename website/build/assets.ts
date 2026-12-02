@@ -21,7 +21,7 @@ export async function copyStaticFiles(options: {
   );
 
   await cp(
-    path.join(options.rootDirectory, "packages", "web", "src", "client", "assets", "shadowclone-mark.svg"),
+    path.join(options.rootDirectory, "packages", "design", "assets", "favicon.svg"),
     path.join(options.outputDirectory, "favicon.svg"),
   );
 }

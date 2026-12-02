@@ -1,0 +1,46 @@
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid #000;
+  box-shadow: 8px 8px 0 var(--violet-deep);
+  transform: rotate(-0.5deg);
+}
+
+.shot:nth-of-type(even) img {
+  transform: rotate(0.5deg);
+}
+
+.shot figcaption {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+html[data-theme="cutout"] .shot-hero {
+  margin-top: 28px;
+}
+
+html[data-theme="cutout"] .shot-hero img {
+  box-shadow: 10px 10px 0 var(--violet), 20px 20px 0 #000;
+  transform: rotate(-1deg);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-block: 32px 48px;
+  }
+
+  html[data-theme="cutout"] .hero-actions .button {
+    width: 100%;
+  }
+
+  html[data-theme="cutout"] .shot-hero img {
+    box-shadow: 6px 6px 0 var(--violet), 12px 12px 0 #000;
+  }
+}

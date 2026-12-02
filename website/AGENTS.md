@@ -8,7 +8,7 @@ Builds the static marketing site for shadowclone.co. The site uses the Cutout lo
 
 - Package name: `@shadowclone/website`
 - Workspace dependencies: `@shadowclone/design`
-- External dependencies: none
+- External dependencies: `three`
 - Export subpaths: none
 
 <!-- package-facts:end -->
@@ -20,6 +20,7 @@ Builds the static marketing site for shadowclone.co. The site uses the Cutout lo
 - `src/sections/`: one file for each section, in the order that `build/page.ts` lists.
 - `src/styles/`: the layout of the site. Colors, fonts, and components come from `@shadowclone/design`.
 - `src/main.ts` and `src/scripts/`: the ransom title and the copy buttons.
+- `src/hero/`: the three.js hero. `index.ts` loads `scene.ts` only when WebGL works, pauses when the hero leaves the screen, and draws one still frame under reduced motion. `timeline.ts` holds the timing, with the shared ease-out curve.
 
 ## Rules
 
