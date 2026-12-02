@@ -36,7 +36,7 @@ The web package reads the local clone records. An open clone question appears in
 
 ### Documents in the context folder
 
-The live layer writes each published document revision to `files/library/<kind>/<id>/<revision>.md` inside the context folder, and commits it. Revisions stay immutable, and the edit check stays the same. When a project opens, shadowclone moves an existing `library/` folder into that place once.
+The live layer writes each published document revision to `files/library/<kind>/<id>/<revision>.md` inside the context folder, and commits it. Revisions stay immutable, and the edit check stays the same. The first time a project reads or writes a document, shadowclone moves an existing `library/` folder into that place once.
 
 ### Diagrams on the local page
 

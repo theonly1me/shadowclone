@@ -34,6 +34,9 @@ test("an agent claims a plan step from the CLI, and another agent sees the claim
     const reply = await command({ args: ["mcp"], input: `${JSON.stringify(request)}\n` });
     expect(reply.output).toContain('\\"claimed\\":false');
     expect(reply.output).toContain("Claude Code");
+    const unnamed = await command({ args: ["project", "claim", "Return Retry"] });
+    expect(unnamed.exitCode).not.toBe(0);
+    expect(unnamed.error).toContain("Name your session with --as");
     expect((await command({ args: ["project", "board"] })).output).toBe(
       "[done] Add the limiter. (plans/limits.md)\n[claimed by Claude Code] Return Retry-After. (plans/limits.md)",
     );

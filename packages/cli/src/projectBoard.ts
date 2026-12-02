@@ -51,10 +51,12 @@ export function projectBoardCommand(args: readonly string[]): boolean {
   const target = { ...projectStore(), projectId: projectId(named.get("--project")), plan: named.get("--plan") ?? "", step };
   if (operation === "release") {
     const released = releaseStep(target);
-    console.log(`Released "${released.step}" in ${released.plan}.`);
+    console.log(released.released ? `Released "${released.step}" in ${released.plan}.` : `"${released.step}" was not claimed.`);
     return true;
   }
-  const result = claimStep({ ...target, session: named.get("--as") ?? process.env.SHADOWCLONE_SESSION_NAME ?? "An agent" });
+  const session = named.get("--as") ?? process.env.SHADOWCLONE_SESSION_NAME;
+  if (!session) throw new Error('Name your session with --as, for example --as "Codex in kitebird-api", so that other agents know who took the step.');
+  const result = claimStep({ ...target, session });
   if (!result.claimed) throw new Error(`"${result.step}" is already claimed by ${result.by}. Choose another open step.`);
   console.log(`Claimed "${result.step}" in ${result.plan} as ${result.by}.`);
   return true;

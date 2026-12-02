@@ -33,7 +33,7 @@ Before an agent stops, it writes a handoff in `sessions/`. When a live session s
 The board shows the steps of every plan in the project. An open step (`- [ ]`) is free. A step that a session took shows that session's name. A checked step (`- [x]`) is done.
 
 1. An agent runs `shadowclone project board` to see the steps.
-2. It takes a step with `shadowclone project claim "<start of the step>" --as "<agent name>"`. If another session has it, the command names that session and takes nothing.
+2. It takes a step with `shadowclone project claim "<start of the step>" --as "<agent name>"`. If another session has it, the command names that session and takes nothing. A claim needs a session name, so that other agents know who took the step.
 3. It checks the step in the plan when the work is done, or runs `shadowclone project release "<start of the step>"` when it stops early.
 
 A claim ends after 24 hours. An agent without a shell uses the `board`, `claim`, and `release` operations of the `shadowclone_project_context` MCP tool. Your phone shows the open work of each project on the hub board.

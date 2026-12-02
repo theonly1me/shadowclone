@@ -86,8 +86,8 @@ export function releaseStep(options: Store & { readonly projectId: string; reado
     id: options.projectId,
     run: (work) => {
       const target = findStep({ steps: planSteps(contextDirectory(options)), plan: options.plan, step: options.step });
-      work.db.query("DELETE FROM work.claims WHERE planFile=? AND step=?").run(target.plan, target.step);
-      return { released: true, plan: target.plan, step: target.step };
+      const deleted = work.db.query("DELETE FROM work.claims WHERE planFile=? AND step=?").run(target.plan, target.step);
+      return { released: deleted.changes > 0, plan: target.plan, step: target.step };
     },
   });
 }
