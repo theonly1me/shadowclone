@@ -22,8 +22,6 @@ html[data-theme="cutout"] .brand img {
   width: 28px;
   height: 28px;
   filter: none;
-  border: 2px solid #e5e4ed;
-  box-shadow: 3px 3px 0 #e5e4ed;
 }
 
 html[data-theme="cutout"] .bar-nav a,
