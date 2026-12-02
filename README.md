@@ -147,13 +147,13 @@ The agent prepares the skills repository and workflows. Then it gives you one li
 
 ## How shadowclone compares to other tools
 
-shadowclone gives one set of skills to the agents that you already use, on your machine and on GitHub. The table uses each project's own pages, checked on 12 October 2026. "Not stated" means that those pages do not answer the question.
+shadowclone gives one set of skills to the agents that you already use, on your machine and on GitHub. The table uses each project's own pages, checked on 2 December 2026. "Not stated" means that those pages do not answer the question.
 
 | Tool                                                                   | What it is                                                                                   | Agents                                                | Learns from your sessions              | Same guidance in the cloud      | Reviews pull requests                 |
 | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------------- | ------------------------------- | ------------------------------------- |
 | shadowclone                                                            | Skills, instructions, learning, and a GitHub Actions bot for the agents that you already use | Claude Code, Codex, Cursor, Pi, Antigravity, OpenCode | Yes, from the sessions that you allow  | Yes, clones and a bot           | Yes, locally, guided, and on GitHub   |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack)           | A skill and principle pack                                                                   | Cursor                                                | No. You run `/reflect` to edit a skill | Not stated                      | Yes, `/interrogate` and Comment Sicko |
-| [Hermes Agent](https://github.com/NousResearch/hermes-agent)           | Its own agent with a learning loop                                                           | Hermes only                                           | Yes, it writes skills after tasks      | Yes, on a server with chat apps | Not stated                            |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack)           | A skill and principle pack                                                                   | Cursor and Claude Code                                | No. You run `/reflect` to edit a skill | Not stated                      | Yes, `/interrogate` and Comment Sicko |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent)           | Its own agent with a learning loop                                                           | Hermes, on any model and provider that you pick       | Yes, it writes skills after tasks      | Yes, on a server with chat apps | Not stated                            |
 | [Claude Code auto memory](https://code.claude.com/docs/en/memory)      | Built-in notes from corrections                                                              | Claude Code                                           | Yes, notes from your corrections       | No. Memory stays on one machine | No                                    |
 | [Claude Subconscious](https://github.com/letta-ai/claude-subconscious) | A background Letta agent                                                                     | Claude Code                                           | Yes, through a Letta agent             | Not stated                      | No                                    |
 | [imprint](https://github.com/n33kos/imprint)                           | A plugin that trains one profile                                                             | Claude Code                                           | Yes, when you run `/imprint:train`     | Not stated                      | No                                    |
@@ -180,10 +180,10 @@ Each project keeps its plans, decisions, and handoffs in a private Git folder. A
 Across 24 fixed tasks, shadowclone learning scored above existing user skills on all four models. Scores measure preference adherence on synthetic tasks. See [setups, methods, and limits](evals.md).
 
 | Setup                                  | GPT 6.1 Sol | GPT 6 Luna | Claude Sonnet 5.5 | Claude Opus 5.5 |
-| -------------------------------------- | ----------: | ---------: | ----------------: | --------------: |
-| Agent alone                            |       77.3% |      59.0% |             56.5% |           53.2% |
-| Existing user skills                   |       85.2% |      80.6% |             76.4% |           73.6% |
-| Existing skills + shadowclone learning |       89.4% |      83.3% |             90.0% |           82.9% |
+| -------------------------------------- | ----------- | ---------- | ----------------- | --------------- |
+| Agent alone                            | 77.3%       | 59.0%      | 56.5%             | 53.2%           |
+| Existing user skills                   | 85.2%       | 80.6%      | 76.4%             | 73.6%           |
+| Existing skills + shadowclone learning | 89.4%       | 83.3%      | 90.0%             | 82.9%           |
 
 ## Privacy
 
