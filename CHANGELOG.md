@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.54](https://github.com/theonly1me/shadowclone/compare/v0.0.53...v0.0.54) (2026-12-02)
+
+
+### Features
+
+* add a project board with step claims, and show project work on the hub board ([#311](https://github.com/theonly1me/shadowclone/issues/311)) ([1521bf7](https://github.com/theonly1me/shadowclone/commit/1521bf7b1c910c80c6efe6f60777601443cc6ce0))
+* share project context across agents and center the local pages on projects ([#310](https://github.com/theonly1me/shadowclone/issues/310)) ([4b7a830](https://github.com/theonly1me/shadowclone/commit/4b7a830d71a3e1fe63efbd32f93168111026f335))
+
+
+### Documentation
+
+* add the shared projects design and its prototype ([#308](https://github.com/theonly1me/shadowclone/issues/308)) ([27e0a1c](https://github.com/theonly1me/shadowclone/commit/27e0a1ce15ccf82bd43b992a06a002e1699888f6))
+
 ## [0.0.53](https://github.com/theonly1me/shadowclone/compare/v0.0.52...v0.0.53) (2026-11-29)
 
 
