@@ -48,7 +48,7 @@ Run `shadowclone project open`. The start page lists what needs you across all p
 - **Sessions:** the handoffs of past sessions, and the live sessions, as the sections below describe.
 - **Knowledge:** the instructions, the decisions, the files, and the linked repositories.
 
-![A completed worker thread, the owner decision, and the accepted plan revision](../assets/local-projects.png)
+![The Sessions view: the lead and its workers, and project chat with the updates that workers send](../assets/project-sessions.jpg)
 
 ## Work with many agents at once
 
