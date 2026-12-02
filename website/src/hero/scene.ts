@@ -30,8 +30,9 @@ type Card = {
   readonly angle: number;
 };
 
-const ringRadius = 3.2;
-const cardHeight = 1.75;
+const ringTilt = (17 * Math.PI) / 180;
+const ringRadius = 3.9;
+const cardHeight = 1.8;
 const fieldOfView = 36;
 const ringHalfWidth = ringRadius + (cardHeight * cardAspect) / 2;
 
@@ -77,8 +78,11 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
   const light = new DirectionalLight(0xffffff, 2.4);
   light.position.set(3, 5, 6);
   scene.add(light);
+  const tilt = new Group();
+  tilt.rotation.z = ringTilt;
+  scene.add(tilt);
   const world = new Group();
-  scene.add(world);
+  tilt.add(world);
   const drift = driftField({ count: 140, spread: 6.5 });
   scene.add(drift);
   world.add(orbitPath(ringRadius));
@@ -93,7 +97,7 @@ export function createHeroScene(options: { readonly canvas: HTMLCanvasElement; r
   function render(frame: { readonly timeline: Timeline; readonly pointerX: number; readonly pointerY: number }): void {
     const { timeline } = frame;
     world.rotation.y = timeline.spin + frame.pointerX * 0.28;
-    world.rotation.x = frame.pointerY * 0.1;
+    tilt.rotation.x = frame.pointerY * 0.1;
     drift.rotation.y = timeline.seconds * 0.03 + frame.pointerX * 0.12;
     crystal.rotation.set(timeline.seconds * 0.21, timeline.seconds * 0.34, 0);
     crystal.scale.setScalar((0.9 + 0.1 * timeline.intro(0)) * (1 + 0.06 * timeline.beat));

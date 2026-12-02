@@ -1,5 +1,7 @@
 # shadowclone plugin
 
+Teach one agent, and every agent knows. Correct one agent, and every agent learns. Switch agents, and the work picks up where it stopped.
+
 This plugin includes setup, clones and local Projects. Ask “Use shadowclone Projects and have Codex check my work.” The Projects skill uses the agent in your current IDE. [Projects guide](https://github.com/theonly1me/shadowclone/blob/main/docs/guides/projects.md).
 
 ## Use

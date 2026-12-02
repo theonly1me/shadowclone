@@ -72,23 +72,13 @@ html[data-theme="cutout"] .hero-actions .button {
 .hero-stage {
   position: relative;
   min-width: 0;
-  height: clamp(380px, 58vw, 660px);
-}
-
-.hero-stage::before {
-  content: "";
-  position: absolute;
-  inset: 16% -2% 14% -2%;
-  background: var(--violet-deep);
-  clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
-  opacity: 0.4;
-  transform: rotate(-5deg);
+  height: clamp(420px, 62vw, 720px);
 }
 
 .hero-stage canvas {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 auto 0 0;
+  width: 118%;
   height: 100%;
   opacity: 0;
   transition: opacity 600ms var(--press);

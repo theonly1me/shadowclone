@@ -9,7 +9,7 @@
       "name": "shadowclone",
       "source": "./plugins/shadowclone",
       "strict": true,
-      "description": "Set up and maintain portable coding-agent skills with explicit local consent"
+      "description": "Teach one agent, and every agent knows: shared skills and projects for Claude Code, Codex, Cursor, and more"
     }
   ]
 }

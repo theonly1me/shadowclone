@@ -11,9 +11,11 @@
 
 </div>
 
-**Every coding agent works your way.** shadowclone keeps one set of skills and instructions current for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode. It learns from your corrections and updates the skills in the background. Switch agents, and the work still follows your rules.
+**Still copying prompts between Claude and Codex? Teach one agent. Every agent knows.**
 
-**Projects carry it across agents.** One lead and any number of agents share the same plans, decisions, and handoffs, and each one takes its own step from a shared board. You do not explain the work again to each new session.
+**Correct one agent, and every agent learns.** shadowclone keeps one set of skills and instructions current for Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode. It learns from your corrections and updates the skills in the background.
+
+**Switch agents, and the work picks up where it stopped.** Projects share the same plans, decisions, and handoffs with every agent. One lead and any number of agents work at the same time, and each one takes its own step from a shared board.
 
 **Free and open source.** shadowclone runs on your machine, under the MIT license. It needs no account and no server. It works with the agents and subscriptions that you already have: Claude Code, Codex, Cursor, Pi, Antigravity, and OpenCode.
 
