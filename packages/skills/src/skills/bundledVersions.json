@@ -175,7 +175,17 @@
       "52b9ebfdb21a9787574c058893f25a931ab82f9171329d2c24b379c7a1cced0b"
     ],
     "assets/fonts/OFL.txt": ["7876b22fa9b03f6e2d0fe93ac3cd3ade2da9bc6048f92121e0c560f53e770476"],
-    "assets/theme.mjs": ["d542120663798deaac905310f738c794087e20a33869d27c2babaed2362e4658"]
+    "assets/theme.mjs": [
+      "d542120663798deaac905310f738c794087e20a33869d27c2babaed2362e4658",
+      "6d61e1ff54ef4a35c4876844af6c4dbed650be2270a83a8ac27104c5de5e7859"
+    ],
+    "assets/fonts/cutout.mjs": ["a1019c909c14b9d2a30f7d05a182d3dad4b1812629e05e03c52407013f28bfa2"],
+    "assets/fonts/OFL-anton.txt": [
+      "d6b5e44ce7f6923902ea612751588d25923746493859d3f2cbd7826636f69b46"
+    ],
+    "assets/fonts/OFL-plex-mono.txt": [
+      "db37434349ae1b473c9af8caa034a9dedc514330d2eeb099fc0cf007f8ba30ff"
+    ]
   },
   "plan-with-review-page": {
     "assets/review-page.html": [
@@ -199,8 +209,18 @@
     ],
     "assets/fonts/OFL.txt": ["7876b22fa9b03f6e2d0fe93ac3cd3ade2da9bc6048f92121e0c560f53e770476"],
     "assets/markdown.mjs": ["5d81093ad21e822f2cc7cfe18fb1918afb08a653609a6e058e32bf4fe56471c0"],
-    "assets/style.mjs": ["457aba9b5c29759f0f97b4e412f8fb959b5a0e7b8e6f6c31962d1d0bc40fcb93"],
-    "scripts/render.mjs": ["6cb22a2d33a6b17a802f87ba41e3525ea0cc906f30dbfd789cdae367b15d1ba6"]
+    "assets/style.mjs": [
+      "457aba9b5c29759f0f97b4e412f8fb959b5a0e7b8e6f6c31962d1d0bc40fcb93",
+      "ad69e49e796bb392fdbbd6d6d070b975c4a39f83b9e58ab6e924ec6d4119798a"
+    ],
+    "scripts/render.mjs": ["6cb22a2d33a6b17a802f87ba41e3525ea0cc906f30dbfd789cdae367b15d1ba6"],
+    "assets/fonts/cutout.mjs": ["a1019c909c14b9d2a30f7d05a182d3dad4b1812629e05e03c52407013f28bfa2"],
+    "assets/fonts/OFL-anton.txt": [
+      "d6b5e44ce7f6923902ea612751588d25923746493859d3f2cbd7826636f69b46"
+    ],
+    "assets/fonts/OFL-plex-mono.txt": [
+      "db37434349ae1b473c9af8caa034a9dedc514330d2eeb099fc0cf007f8ba30ff"
+    ]
   },
   "prove-regression-tests": {
     "SKILL.md": [
