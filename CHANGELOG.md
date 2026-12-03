@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.59](https://github.com/theonly1me/shadowclone/compare/v0.0.58...v0.0.59) (2026-12-03)
+
+
+### Features
+
+* let projects reference folders and threads, and join sessions only on request ([#329](https://github.com/theonly1me/shadowclone/issues/329)) ([5838a9f](https://github.com/theonly1me/shadowclone/commit/5838a9fb779754a64f2bcca31cb8b06ac65841ed))
+
+
+### Fixes
+
+* advertise an object schema for the project context tool so claude code loads the shadowclone tools ([#326](https://github.com/theonly1me/shadowclone/issues/326)) ([f03339d](https://github.com/theonly1me/shadowclone/commit/f03339dc96f3cc089c76575f8a3fc8bf55481331))
+* show white text in plan page code blocks and file lists, and stop wide blocks from widening the page ([#327](https://github.com/theonly1me/shadowclone/issues/327)) ([8b53aaf](https://github.com/theonly1me/shadowclone/commit/8b53aafd6e7c22ffd9d0bf294c9146bffc439ecf))
+
 ## [0.0.58](https://github.com/theonly1me/shadowclone/compare/v0.0.57...v0.0.58) (2026-12-02)
 
 
