@@ -54,6 +54,17 @@ test("advertises the context, preference, bot, session, peer, and ask tools with
   });
 });
 
+test("gives every tool an object input schema without a top-level union, so Claude Code loads the tool list", () => {
+  const tools = [...preferenceTools, ...botTools, ...cloneSetupTools, ...sessionsTools, ...projectTools, peerTool, askTool];
+  const schemas = tools.map((tool) => ({
+    name: tool.name,
+    type: tool.inputSchema.type,
+    unions: ["oneOf", "anyOf", "allOf"].filter((key) => key in tool.inputSchema),
+  }));
+
+  expect(schemas).toEqual(tools.map((tool) => ({ name: tool.name, type: "object", unions: [] })));
+});
+
 test("returns the scoped context through the context tool", () => {
   const response = handleMcpRequest({
     request: {
