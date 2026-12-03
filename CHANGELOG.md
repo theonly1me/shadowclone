@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.60](https://github.com/theonly1me/shadowclone/compare/v0.0.59...v0.0.60) (2026-12-03)
+
+
+### Fixes
+
+* remove the vigilante lock entry for the deleted remote reader ([#330](https://github.com/theonly1me/shadowclone/issues/330)) ([fae3dea](https://github.com/theonly1me/shadowclone/commit/fae3deaefb2bbdaac5dc9f2eac0ebf020dae0cbb))
+
 ## [0.0.59](https://github.com/theonly1me/shadowclone/compare/v0.0.58...v0.0.59) (2026-12-03)
 
 
