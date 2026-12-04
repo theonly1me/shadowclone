@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.61](https://github.com/theonly1me/shadowclone/compare/v0.0.60...v0.0.61) (2026-12-04)
+
+
+### Fixes
+
+* keep projects to the lead and the workers it starts ([#333](https://github.com/theonly1me/shadowclone/issues/333)) ([df96475](https://github.com/theonly1me/shadowclone/commit/df9647540726b46989f012f05aebe1d8eaa4534b))
+
 ## [0.0.60](https://github.com/theonly1me/shadowclone/compare/v0.0.59...v0.0.60) (2026-12-03)
 
 
