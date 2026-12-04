@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.63](https://github.com/theonly1me/shadowclone/compare/v0.0.62...v0.0.63) (2026-12-04)
+
+
+### Features
+
+* describe shadowclone as a control plane for coding agents ([#342](https://github.com/theonly1me/shadowclone/issues/342)) ([0ff5234](https://github.com/theonly1me/shadowclone/commit/0ff523460100e702d4dd4c060a9c883089c38111))
+
 ## [0.0.62](https://github.com/theonly1me/shadowclone/compare/v0.0.61...v0.0.62) (2026-12-04)
 
 
