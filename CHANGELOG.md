@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.0.62](https://github.com/theonly1me/shadowclone/compare/v0.0.61...v0.0.62) (2026-12-04)
+
+
+### Fixes
+
+* answer an mcp tool call that fails with an error that carries its request id ([#337](https://github.com/theonly1me/shadowclone/issues/337)) ([bde6fa6](https://github.com/theonly1me/shadowclone/commit/bde6fa6a1316799b0f00a4de90cf9908eee9c81b))
+* keep a skill whose copied files differ during sync and update the other skills ([#336](https://github.com/theonly1me/shadowclone/issues/336)) ([88f2430](https://github.com/theonly1me/shadowclone/commit/88f2430b606be1a69a69b6e92808d2fd389e862b))
+* tell the agent to make duplicate plan step text unique before it claims the step ([#339](https://github.com/theonly1me/shadowclone/issues/339)) ([da84333](https://github.com/theonly1me/shadowclone/commit/da843333baa80cf5add43bc7ffc32feb6c587ac1))
+* write a plan into a shadowclone project only for a seat holder or a project the owner named ([#340](https://github.com/theonly1me/shadowclone/issues/340)) ([30ae2e6](https://github.com/theonly1me/shadowclone/commit/30ae2e6805e312e504d874f21462f79762582a64))
+
 ## [0.0.61](https://github.com/theonly1me/shadowclone/compare/v0.0.60...v0.0.61) (2026-12-04)
 
 
