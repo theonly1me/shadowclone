@@ -79,13 +79,17 @@ h1#_top {
 }
 
 .sl-markdown-content table {
-  display: table;
-  width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
 }
 
 .sl-markdown-content :is(th, td) {
+  padding: 0.55rem 0.8rem;
   border: 1px solid var(--sl-color-gray-5);
+}
+
+.sl-markdown-content td code {
+  overflow-wrap: anywhere;
 }
 
 .sl-markdown-content th {
