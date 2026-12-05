@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.65](https://github.com/theonly1me/shadowclone/compare/v0.0.64...v0.0.65) (2026-12-05)
+
+
+### Fixes
+
+* pad docs table cells and open docs diagrams at full size ([#346](https://github.com/theonly1me/shadowclone/issues/346)) ([21c442e](https://github.com/theonly1me/shadowclone/commit/21c442ea3e93c6bc8e13fada23d1bcaf88b6517c))
+
 ## [0.0.64](https://github.com/theonly1me/shadowclone/compare/v0.0.63...v0.0.64) (2026-12-04)
 
 
