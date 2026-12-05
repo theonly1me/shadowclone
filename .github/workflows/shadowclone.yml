@@ -161,7 +161,7 @@ jobs:
                 labels: ['shadowclone:managed'],
               });
             }
-      - uses: anthropics/claude-code-action@5a856893345e332afa621934082d8c660c26d689
+      - uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412
         if: steps.validate.outputs.allowed == 'true'
         env:
           SHADOWCLONE_ENTITY: ${{ steps.validate.outputs.entity }}
