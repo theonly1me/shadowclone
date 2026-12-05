@@ -29,7 +29,7 @@ shadowclone is not a coding agent, a model, a harness, or a hosted service. shad
 ### Surfaces
 
 1. **README and `docs/`.** The README leads with the story and the three parts. The quick start ends with one next step for each part. `docs/README.md` groups the guides by part. The comparison table moves to the comparison guide.
-2. **Docs site.** `docs-site/` builds `docs.shadowclone.co` with Astro Starlight. A copy step reads `docs/` at build time, so the Markdown in `docs/` stays the one source. The site uses the Cutout look and its own security policy. Table cells have padding on all sides, and a wide table scrolls inside its own box.
+2. **Docs site.** `docs-site/` builds `docs.shadowclone.co` with Astro Starlight. A copy step reads `docs/` at build time, so the Markdown in `docs/` stays the one source. The site uses the Cutout look and its own security policy. Table cells have padding on all sides, and a wide table scrolls inside its own box. A diagram opens at full size in a dialog that scrolls in both directions.
 3. **Website.** The hero title is plain text. The new three.js scene shows six agents under three stacked planes, one for each part, and plays one short scene for each part. The page leaves out the comparison table.
 4. **Prototype and product.** The local pages get an Overview page at `/overview`, with one panel for each part. Each panel shows a count and links to its page. The mark and the bar open it, and the commands open the same pages as before. The bar becomes Overview, Skills, Projects, and Settings. The package and plugin descriptions use the story.
 
@@ -48,5 +48,5 @@ The design record, the overview, and the motivation come first, because every ot
 
 - A search for the old tagline outside `CHANGELOG.md` and `docs/design/` finds nothing.
 - The website, the docs site, the prototype, and the product build. Screenshots at 1280 and 390 pixels show no sideways scroll.
-- On the docs site, no table text touches a border.
+- On the docs site, no table text touches a border. A click on a diagram opens it at its natural size, and Escape closes it.
 - Each claim in the overview maps to a command in `shadowclone --help` or to a guide.

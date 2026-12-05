@@ -20,6 +20,7 @@ Builds the documentation site for docs.shadowclone.co from the Markdown in `docs
 - `scripts/headers.ts`: writes `dist/_headers` after the build. Its content security policy allows each inline script of the output by its hash.
 - `src/styles/theme.css`: maps the Starlight colors and fonts to the Cutout tokens.
 - `src/components/`: the Starlight overrides. The site has one dark theme, so the theme provider and the theme select render nothing. `MarkdownContent.astro` draws Mermaid blocks as images.
+- `src/client/`: the browser code. `diagrams.ts` draws each diagram, and `diagramViewer.ts` opens a diagram at full size in a dialog.
 
 ## Rules
 
