@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.66](https://github.com/theonly1me/shadowclone/compare/v0.0.65...v0.0.66) (2026-12-07)
+
+
+### Fixes
+
+* update unedited skill files when sync keeps an edited SKILL.md ([#351](https://github.com/theonly1me/shadowclone/issues/351)) ([aa7136b](https://github.com/theonly1me/shadowclone/commit/aa7136bc2f19573a0b09c53056ef8bd76cf5598d))
+
 ## [0.0.65](https://github.com/theonly1me/shadowclone/compare/v0.0.64...v0.0.65) (2026-12-07)
 
 
