@@ -60,7 +60,8 @@ h3, h4 { font-family: var(--cutout-font-display); font-weight: 400; letter-spaci
 code, .meta, .eyebrow, .decision-id, th { font-family: var(--cutout-font-mono); }
 .panel, .decision, .diagram, .files, .code, .scroll { border: 2px solid #000; box-shadow: 6px 6px 0 var(--cutout-violet-deep); }
 .tabs button, .copy { font-family: var(--cutout-font-display); font-weight: 400; letter-spacing: 0.05em; text-transform: uppercase; transform: skewX(-12deg); border: 2px solid transparent; }
-.tabs button[aria-selected="true"] { color: #000; background: #fff; box-shadow: 4px 4px 0 var(--cutout-violet); }
+.tabs button { height: 38px; padding: 0 14px; font-size: 17px; letter-spacing: 0.04em; -webkit-font-smoothing: antialiased; }
+.tabs button[aria-selected="true"] { color: #000; background: #fff; font-weight: 400; box-shadow: 4px 4px 0 var(--cutout-violet); }
 .copy { color: #000; background: var(--cutout-paper); border-color: #000; box-shadow: 3px 3px 0 var(--cutout-violet); }
 .decision { background: var(--cutout-ink); }
 .option { border: 2px solid rgba(236, 229, 216, 0.28); }
