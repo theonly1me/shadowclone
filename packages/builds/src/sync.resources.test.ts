@@ -3,8 +3,9 @@ import { cp, mkdtemp, realpath } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { seedSkillsDirectory } from "@shadowclone/core";
+import { publishEnvironmentRevision } from "@shadowclone/environment";
 import { renderBuildSkillSync, syncBuildSkills } from "./sync";
-import { addedLine, installedBuild } from "./syncFixtures";
+import { addedLine, copyPath, installedBuild, skillRoots } from "./syncFixtures";
 
 async function packageWithNewScript(): Promise<string> {
   const directory = await realpath(await mkdtemp(path.join(os.tmpdir(), "shadowclone-package-")));
@@ -36,4 +37,32 @@ test("a script copy that shadowclone did not write is kept and named, and other 
   ]);
   expect(synced.updates.some((update) => update.filePath.includes("verify-and-review"))).toBeFalse();
   expect(await Bun.file(foreignScript).text()).toBe("export const mine = true;\n");
+});
+
+test("an edited SKILL.md is kept, and a fixed script still reaches every copy", async () => {
+  const setup = await installedBuild();
+  const packaged = await packageWithNewScript();
+  const editedCopies = skillRoots.map((root) => copyPath({ home: setup.home, root }));
+
+  for (const copy of editedCopies) {
+    await Bun.write(copy, `${await Bun.file(copy).text()}\nMy own rule.\n`);
+  }
+
+  const synced = await syncBuildSkills({ state: setup.state, packagedSkillsDirectory: packaged });
+
+  await publishEnvironmentRevision({ paths: setup.paths, updates: synced.updates, state: synced.state });
+
+  for (const root of skillRoots) {
+    expect(await Bun.file(path.join(setup.home, root, "verify-and-review/scripts/check.mjs")).text()).toBe(
+      "export {};\n",
+    );
+    expect(await Bun.file(copyPath({ home: setup.home, root })).text()).toEndWith("\nMy own rule.\n");
+  }
+
+  expect(renderBuildSkillSync(synced)).toEqual([
+    "Updated the files you did not edit in verify-and-review to the bundled version (3 copies).",
+    ...editedCopies.map(
+      (copy) => `Kept your edited copy of verify-and-review at ${copy}. Review it in shadowclone wizard.`,
+    ),
+  ]);
 });

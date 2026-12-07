@@ -12,7 +12,7 @@ import {
   type RetiredSkillChange,
 } from "./retired";
 import { retireBuildSkills } from "./retirement";
-import { changedOutsideBundle, installedFiles } from "./sync";
+import { changedOutsideBundle, installedFiles } from "./installedFiles";
 
 type Migration = {
   readonly state: EnvironmentState;

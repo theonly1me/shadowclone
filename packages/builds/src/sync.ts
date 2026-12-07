@@ -1,16 +1,19 @@
 import path from "node:path";
 import type { FileUpdate } from "@shadowclone/changes";
-import {
-  type EnvironmentArtifact,
-  type EnvironmentState,
-  skillResourceChanges,
-} from "@shadowclone/environment";
-import { fingerprint, readLocalFile, seedSkillsDirectory } from "@shadowclone/core";
-import { parseSkillDocument, isBundledVersion, loadSeedLibrary } from "@shadowclone/skills";
+import { type EnvironmentState, skillResourceChanges } from "@shadowclone/environment";
+import { fingerprint, seedSkillsDirectory } from "@shadowclone/core";
+import { parseSkillDocument, loadSeedLibrary } from "@shadowclone/skills";
 import { skillClassification } from "./classification";
+import { changedOutsideBundle, installedFiles } from "./installedFiles";
+
+type UpdatedSkill = {
+  readonly name: string;
+  readonly copies: number;
+  readonly files: "all" | "unedited";
+};
 
 export type BuildSkillSyncReport = {
-  readonly updated: readonly { readonly name: string; readonly copies: number }[];
+  readonly updated: readonly UpdatedSkill[];
   readonly kept: readonly { readonly name: string; readonly filePath: string }[];
 };
 
@@ -19,58 +22,6 @@ type BuildSkillSync = BuildSkillSyncReport & {
   readonly updates: readonly FileUpdate[];
 };
 
-type InstalledFile = {
-  readonly artifact: EnvironmentArtifact;
-  readonly bundledFile: string | null;
-  readonly text: string | null;
-};
-
-export async function installedFiles(options: {
-  readonly copies: readonly EnvironmentArtifact[];
-  readonly resources: readonly EnvironmentArtifact[];
-}): Promise<readonly InstalledFile[]> {
-  const directories = options.copies.map((copy) => path.dirname(copy.filePath));
-
-  return Promise.all(
-    [...options.copies, ...options.resources].map(async (artifact) => {
-      const directory = directories.find((candidate) =>
-        artifact.filePath.startsWith(`${candidate}${path.sep}`),
-      );
-
-      return {
-        artifact,
-        bundledFile:
-          artifact.kind === "skill"
-            ? "SKILL.md"
-            : directory === undefined
-              ? null
-              : path.relative(directory, artifact.filePath).split(path.sep).join("/"),
-        text: await readLocalFile({
-          filePath: artifact.filePath,
-          encoding: artifact.kind === "resource" ? "base64" : "utf8",
-        }),
-      };
-    }),
-  );
-}
-
-export function changedOutsideBundle(options: {
-  readonly skill: string;
-  readonly file: InstalledFile;
-}): boolean {
-  const { bundledFile, text } = options.file;
-
-  return (
-    text !== null &&
-    (bundledFile === null ||
-      !isBundledVersion({
-        skill: options.skill,
-        file: bundledFile,
-        fingerprint: fingerprint(text),
-      }))
-  );
-}
-
 export async function syncBuildSkills(options: {
   readonly state: EnvironmentState;
   readonly packagedSkillsDirectory?: string;
@@ -78,7 +29,7 @@ export async function syncBuildSkills(options: {
   const packagedDirectory = options.packagedSkillsDirectory ?? (await seedSkillsDirectory());
   const packagedIds = new Set((await loadSeedLibrary()).skills.map((skill) => skill.id));
   const updates: FileUpdate[] = [];
-  const updated: { name: string; copies: number }[] = [];
+  const updated: UpdatedSkill[] = [];
   const kept: { name: string; filePath: string }[] = [];
   let artifacts = [...options.state.artifacts];
 
@@ -104,15 +55,20 @@ export async function syncBuildSkills(options: {
             artifact.buildEntryId === entryId,
         ),
       });
-      const changed = files.filter((file) => changedOutsideBundle({ skill: entryId, file }));
+      const changed = files
+        .filter((file) => changedOutsideBundle({ skill: entryId, file }))
+        .map(({ artifact }) => ({ kind: artifact.kind, name: artifact.name, filePath: artifact.filePath }));
+      const editedSkillFiles = changed.filter((file) => file.kind === "skill");
 
-      if (changed.length > 0) {
-        kept.push(
-          ...changed.map(({ artifact }) => ({ name: artifact.name, filePath: artifact.filePath })),
-        );
+      if (changed.length > editedSkillFiles.length) {
+        kept.push(...changed.map(({ name, filePath }) => ({ name, filePath })));
 
         continue;
       }
+
+      kept.push(...editedSkillFiles.map(({ name, filePath }) => ({ name, filePath })));
+
+      const keepsSkillFile = editedSkillFiles.length > 0;
 
       const packagedText = await Bun.file(path.join(packagedDirectory, entryId, "SKILL.md")).text();
       const resources = await skillResourceChanges({
@@ -130,7 +86,10 @@ export async function syncBuildSkills(options: {
       }
       const entryUpdates = [
         ...files
-          .filter((file) => file.artifact.kind === "skill" && file.text !== packagedText)
+          .filter(
+            (file) =>
+              !keepsSkillFile && file.artifact.kind === "skill" && file.text !== packagedText,
+          )
           .map((file) => ({
             filePath: file.artifact.filePath,
             previous: file.text,
@@ -142,7 +101,7 @@ export async function syncBuildSkills(options: {
       const appliesWhen = skillClassification(packagedText).appliesWhen ?? undefined;
 
       artifacts = artifacts.map((artifact) =>
-        copies.includes(artifact)
+        !keepsSkillFile && copies.includes(artifact)
           ? { ...artifact, fingerprint: fingerprint(packagedText), description, appliesWhen }
           : artifact,
       );
@@ -165,6 +124,7 @@ export async function syncBuildSkills(options: {
                 update.filePath.startsWith(`${path.dirname(copy.filePath)}${path.sep}`),
             ),
           ).length,
+          files: keepsSkillFile ? "unedited" : "all",
         });
       }
     }
@@ -175,10 +135,13 @@ export async function syncBuildSkills(options: {
 
 export function renderBuildSkillSync(report: BuildSkillSyncReport): readonly string[] {
   return [
-    ...report.updated.map(
-      (entry) =>
-        `Updated ${entry.name} to the bundled version (${entry.copies} cop${entry.copies === 1 ? "y" : "ies"}).`,
-    ),
+    ...report.updated.map((entry) => {
+      const copies = `${entry.copies} cop${entry.copies === 1 ? "y" : "ies"}`;
+
+      return entry.files === "all"
+        ? `Updated ${entry.name} to the bundled version (${copies}).`
+        : `Updated the files you did not edit in ${entry.name} to the bundled version (${copies}).`;
+    }),
     ...report.kept.map(
       (entry) =>
         `Kept your edited copy of ${entry.name} at ${entry.filePath}. Review it in shadowclone wizard.`,

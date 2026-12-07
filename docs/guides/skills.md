@@ -47,7 +47,7 @@ Native routing lists each equipped skill as `- <moment>: <skill>`, with the mome
 
 ## Sync
 
-`shadowclone sync` copies a changed maintained skill to its other locations, refreshes native routing, and keeps conflicting edits for your review. Only `sync` updates bundled skills, so run it after you upgrade.
+`shadowclone sync` copies a changed maintained skill to its other locations, refreshes native routing, and keeps conflicting edits for your review. Only `sync` updates bundled skills, so run it after you upgrade. If you edited the `SKILL.md` of a bundled skill, sync keeps your edit and still updates its scripts and assets.
 
 If a registered repository folder no longer exists, such as a removed Codex worktree, `sync` removes its registration and names the folder. It also stops tracking the skills that shadowclone published inside that folder. Automatic learning does the same without output. `shadowclone undo` restores the registration.
 

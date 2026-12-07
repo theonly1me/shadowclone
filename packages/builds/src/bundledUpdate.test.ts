@@ -48,7 +48,7 @@ test("skill maintenance leaves an older bundled copy alone, and sync updates it"
   }
 
   expect(await updateBundledSkills(setup.paths)).toEqual({
-    updated: [{ name: "verify-and-review", copies: 3 }],
+    updated: [{ name: "verify-and-review", copies: 3, files: "all" }],
     kept: [],
     retired: [],
     alwaysOn: [],

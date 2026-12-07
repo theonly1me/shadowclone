@@ -27,7 +27,7 @@ test("an unedited installed skill takes the newer bundled version in every copy"
     expect(await Bun.file(copyPath({ home: setup.home, root })).text()).toEndWith(addedLine);
   }
 
-  expect(synced.updated).toEqual([{ name: "verify-and-review", copies: 3 }]);
+  expect(synced.updated).toEqual([{ name: "verify-and-review", copies: 3, files: "all" }]);
   expect(synced.kept).toEqual([]);
   expect(renderBuildSkillSync(synced)).toEqual([
     "Updated verify-and-review to the bundled version (3 copies).",
