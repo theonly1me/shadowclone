@@ -20,7 +20,7 @@
     "@shadowclone/projects": "workspace:*",
     "@shadowclone/redact": "workspace:*",
     "@shadowclone/skills": "workspace:*",
-    "mermaid": "12.4.1",
+    "mermaid": "13.0.0",
     "zod": "^4.6.7"
   }
 }

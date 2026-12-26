@@ -9,9 +9,9 @@
     "test": "bun test scripts"
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.2",
+    "@astrojs/starlight": "0.43.4",
     "@shadowclone/design": "workspace:*",
-    "astro": "7.4.14",
-    "mermaid": "12.4.1"
+    "astro": "7.5.3",
+    "mermaid": "13.0.0"
   }
 }
